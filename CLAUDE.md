@@ -28,6 +28,7 @@ impressum/, privacy/   legal pages, each an index.html served at /impressum/ and
 quick-call/       booking page with the Cal.com calendar, built like the legal pages; linked from nowhere (see "Booking page")
 css/style.css     all styles (fonts and theme variables at the top)
 js/main.js        all behaviour (no dependencies)
+css/lab.css, js/lab.js   design lab panel, next-gen branch only (see "Design lab")
 fonts/            Poppins, self-hosted (woff2, Latin and Latin Extended subsets)
 images/           photos, favicons, link-preview image (og.jpg), diagram, client logos
 licenses/         licences of the Poppins font and the Tabler icons
@@ -61,7 +62,7 @@ There is no template or build step, so some things exist in several files. Chang
 
 ## Styling conventions
 
-- **Theme values** (colours, font, card shadow, gutter) are CSS variables in `:root` at the top of `style.css`. Change the accent colour there, for example. A colour used in more than one place gets a variable too, even when it is the same in both themes (`--icon-on-accent`).
+- **Theme values** (colours, fonts, weights, font sizes, line heights, spacing density, card shadow, gutter) are CSS variables in `:root` at the top of `style.css`. Change the accent colour there, for example. A colour used in more than one place gets a variable too, even when it is the same in both themes (`--icon-on-accent`).
 - **Dark mode** follows the visitor's device setting (`prefers-color-scheme`); there is no switch on the page. The dark values override the same variables in the `@media (prefers-color-scheme: dark)` block right below `:root`, so components only use the variables (`--ink`, `--on-accent`, `--bg-card`, …) instead of hard-coded `#000`/`#fff`. The few fixed colours are the same in both themes on purpose: white text and dots on the hero photos, the black menu bar on phones, the white icon circle on a hovered service card and the light footer text. A few image-specific tweaks sit next to their components: on desktop the hero photo is narrower and starts below the nav, so the light title sits on the grey page instead of the light wall in the photo, and the About and 404 photos are dimmed slightly. `images/pricing-cycle.svg` and the client logos carry their own dark colours in a `<style>` block, and the booking calendar gets its dark colours from its embed snippet (see "Booking page"). Every dark text colour pair passes WCAG AA (4.5:1). A `darkreader-lock` meta tag stops the Dark Reader extension darkening the page a second time.
 - **Class names** describe what a thing is: `block`, `block_part`, `block--variant` (e.g. `service-card`, `service-card_icon`, `btn--primary`).
 - **State classes** set by JavaScript start with `is-` (`is-sticky`, `is-visible`, `is-leaving`, `is-open`, `is-animating`, `is-active`, `is-revealed`).
@@ -198,6 +199,19 @@ Icons are inline SVG with class `icon`; they take their size from `font-size` an
 An icon that looks off-centre although it is centred gets an offset `viewBox` instead of extra CSS: the coffee cup's `viewBox="-1 0 24 24"` moves it one unit right, so the cup and its handle look balanced in the circle.
 
 Don't mix in icons from other sets (Font Awesome, Flaticon, …): that's how the page ended up with three different styles before.
+
+## Design lab (next-gen branch only)
+
+The `next-gen` branch is for trying a redesign. `js/lab.js` adds a floating panel to every page (top right, below the menu bar; × hides it to a round "Aa" button) with drop-downs for the heading font, weight and size, the body font, weight and size, and the density. The live site's values are marked "(current)", and with every option on "current" the pages are identical to `dev`. Choices and the hidden state are remembered in `localStorage` across reloads and pages; Reset goes back to the live values.
+
+The panel only sets the variables at the top of `style.css`:
+
+- `--font` (body) and `--font-heading` (headings, hero titles, the big numbers and the logo). Poppins is self-hosted; the other candidates load from Google Fonts when picked, only on this branch. A font that wins gets self-hosted before release.
+- `--weight-shift-body` and `--weight-shift-heading`: added to every weight in the stylesheet, so the panel picks the section titles' weight (600 today) or the copy's (400) and every other heading or label moves by the same step.
+- `--size-heading` and `--size-body` multiply every font size: the panel picks the section titles' size (40px on desktop today) or the copy's (16px), and every other heading or text size scales by the same factor. Icons, the logo and the menu links keep their size; the contact form's fields never go below 16px, so iPhones don't zoom in.
+- `--density` scales the space around and between blocks (section padding, margins, gaps, `--gutter`); `--density-inner`, half as strong, the padding inside cards, buttons, the footer and the contact dialog. `--leading` and `--leading-heading` are the line heights that each density step changes a little. The menu bar and the hero layout don't scale: other rules depend on their sizes, so the bar also keeps a fixed line height.
+
+`css/lab.css` and `js/lab.js`, their two lines in each `.html` page (marked "design lab, next-gen branch only") and this section never go to `master`.
 
 ## Behaviour (js/main.js)
 
