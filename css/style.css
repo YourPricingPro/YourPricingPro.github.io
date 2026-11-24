@@ -1094,13 +1094,14 @@ button {
 }
 
 /* Four in a row on tablets leaves 75px for a number; "$200M+" is 122px at 30px and ran into
- * the next icon. A smaller circle, gap and number make room for it */
+ * the next icon. A smaller circle, gap and number make room for it, and the label shrinks with it */
 @media (768px <= width < 992px) {
 	.stats_grid { column-gap: calc(16px * var(--density)); }
 	.stat_icon { width: 50px; height: 50px; }
 	.stat_icon .icon { font-size: 25px; }
 	.stat_text { width: calc(100% - 50px); padding-left: 10px; }
 	.stat_number { font-size: calc(24px * var(--size-heading)); }
+	.stat_label { font-size: calc(15px * var(--size-body) - 1px); } /* a step down with the number */
 }
 
 /* About: photo on the left, intro + details on the right from lg; one column below that
