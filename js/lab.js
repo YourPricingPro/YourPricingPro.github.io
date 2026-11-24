@@ -83,9 +83,9 @@
 	// Saved combinations, one button each under the panel's title. A profile sets every
 	// drop-down; Reset still goes back to DEFAULTS, the live site.
 	const PROFILES = [
-		{ headingFont: 'Albert Sans', headingWeight: 700, headingSize: 44, bodyFont: 'Albert Sans', bodyWeight: 400, bodySize: 16, density: 'snug' },
+		{ headingFont: 'Poppins', headingWeight: 600, headingSize: 36, bodyFont: 'Poppins', bodyWeight: 400, bodySize: 15, density: 'snug' },
 		{ headingFont: 'Inter', headingWeight: 500, headingSize: 44, bodyFont: 'Figtree', bodyWeight: 300, bodySize: 17, density: 'snug' },
-		{ headingFont: 'Poppins', headingWeight: 600, headingSize: 40, bodyFont: 'Poppins', bodyWeight: 400, bodySize: 15, density: 'snug' },
+		{ headingFont: 'Albert Sans', headingWeight: 700, headingSize: 44, bodyFont: 'Albert Sans', bodyWeight: 400, bodySize: 16, density: 'snug' },
 	];
 
 
