@@ -1093,6 +1093,16 @@ button {
 	color: var(--accent);
 }
 
+/* Four in a row on tablets leaves 75px for a number; "$200M+" is 122px at 30px and ran into
+ * the next icon. A smaller circle, gap and number make room for it */
+@media (768px <= width < 992px) {
+	.stats_grid { column-gap: calc(16px * var(--density)); }
+	.stat_icon { width: 50px; height: 50px; }
+	.stat_icon .icon { font-size: 25px; }
+	.stat_text { width: calc(100% - 50px); padding-left: 10px; }
+	.stat_number { font-size: calc(24px * var(--size-heading)); }
+}
+
 /* About: photo on the left, intro + details on the right from lg; one column below that
  * (the tight head-and-shoulders photo gets too narrow in two columns at md) */
 .about {
