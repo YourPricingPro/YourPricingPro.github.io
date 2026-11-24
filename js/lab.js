@@ -6,7 +6,7 @@
  * --density, --leading*), so with every option on "current" the page is exactly the live site. The choices
  * and whether the panel is hidden are remembered in localStorage across reloads and pages.
  *
- *   1. Options     fonts, weights, sizes, densities; the live site's values are marked "current"
+ *   1. Options     fonts, weights, sizes, densities, profiles; the live site's values are marked "current"
  *   2. Settings    load, save, apply to the page
  *   3. Panel       markup and events
  */
@@ -79,6 +79,14 @@
 		density: 'current',
 		hidden: false,
 	};
+
+	// Saved combinations, one button each under the panel's title. A profile sets every
+	// drop-down; Reset still goes back to DEFAULTS, the live site.
+	const PROFILES = [
+		{ headingFont: 'Albert Sans', headingWeight: 700, headingSize: 44, bodyFont: 'Albert Sans', bodyWeight: 400, bodySize: 16, density: 'snug' },
+		{ headingFont: 'Inter', headingWeight: 500, headingSize: 44, bodyFont: 'Figtree', bodyWeight: 300, bodySize: 17, density: 'snug' },
+		{ headingFont: 'Poppins', headingWeight: 600, headingSize: 40, bodyFont: 'Poppins', bodyWeight: 400, bodySize: 15, density: 'snug' },
+	];
 
 
 	/* 2. Settings -------------------------------------------------------- */
@@ -166,6 +174,9 @@
 				<button class="lab_btn" type="button" data-lab-reset title="Back to the live site's settings">Reset</button>
 				<button class="lab_btn lab_btn--icon" type="button" data-lab-hide aria-label="Hide the design lab" title="Hide">&times;</button>
 			</header>
+			<div class="lab_profiles" role="group" aria-label="Profiles">
+				${PROFILES.map((_, i) => `<button class="lab_btn lab_profile" type="button" data-lab-profile="${i}" aria-pressed="false" title="Profile ${i + 1}">${i + 1}</button>`).join('')}
+			</div>
 			${field('Heading font', 'headingFont', fontOptions())}
 			${field('Heading weight', 'headingWeight', weightOptions(HEADING_WEIGHTS, HEADING_REF), 'Section titles; other headings move by the same step')}
 			${field('Heading size', 'headingSize', sizeOptions(HEADING_SIZES, HEADING_SIZE_REF), 'Section titles on desktop; other headings scale with them')}
@@ -178,11 +189,20 @@
 	let settings = load();
 	const selects = [...panel.querySelectorAll('[data-lab-key]')];
 	const showBtn = panel.querySelector('[data-lab-show]');
+	const profileBtns = [...panel.querySelectorAll('[data-lab-profile]')];
+
+	// A profile's button stays pressed while every setting matches it
+	const matches = (profile) => Object.keys(profile).every((key) => settings[key] === profile[key]);
 
 	const render = () => {
 		selects.forEach((sel) => { sel.value = String(settings[sel.dataset.labKey]); });
 		panel.classList.toggle('is-hidden', settings.hidden);
 		showBtn.setAttribute('aria-expanded', String(!settings.hidden));
+		profileBtns.forEach((btn) => {
+			const on = matches(PROFILES[btn.dataset.labProfile]);
+			btn.classList.toggle('is-active', on);
+			btn.setAttribute('aria-pressed', String(on));
+		});
 	};
 
 	const update = (changes) => {
@@ -198,6 +218,7 @@
 	}));
 
 	panel.querySelector('[data-lab-reset]').addEventListener('click', () => update({ ...DEFAULTS, hidden: false }));
+	profileBtns.forEach((btn) => btn.addEventListener('click', () => update(PROFILES[btn.dataset.labProfile])));
 	panel.querySelector('[data-lab-hide]').addEventListener('click', () => { update({ hidden: true }); showBtn.focus(); });
 	showBtn.addEventListener('click', () => update({ hidden: false }));
 

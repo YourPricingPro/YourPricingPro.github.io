@@ -76,6 +76,24 @@
 	line-height: 1.1;
 }
 
+/* Profile buttons 1–3; the one matching the current settings is filled orange */
+.lab_profiles {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+}
+
+.lab_profile {
+	padding: 4px 0;
+	font-weight: 600;
+}
+
+.lab_profile.is-active {
+	color: #1f2124;
+	background: #fd7e14;
+	border-color: #fd7e14;
+}
+
 .lab_field { display: grid; gap: 4px; }
 
 .lab_label {
