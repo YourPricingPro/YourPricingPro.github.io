@@ -1296,6 +1296,11 @@ button {
 	font-weight: calc(500 + var(--weight-shift-heading));
 }
 
+/* The card's text, a step (1px) smaller than the body text at any body size */
+.service-card p {
+	font-size: calc(16px * var(--size-body) - 1px);
+}
+
 .service-card:hover {
 	background: var(--accent);
 }
