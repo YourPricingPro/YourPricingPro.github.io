@@ -84,6 +84,16 @@
 		// The slide (0 … count - 1) that items[index] shows
 		const current = () => ((index % count) + count) % count;
 
+		// If items[index] is a clone, point index at the matching original instead; returns
+		// whether it changed. Runs after every move: a move cut short (resize, swipe) never fires
+		// transitionend, and without this the next moves would run off the end of the track
+		const settle = () => {
+			if (index >= 2 * count) index -= count;
+			else if (index < count) index += count;
+			else return false;
+			return true;
+		};
+
 		// Shift the track to px over speed ms (0 = at once)
 		const setOffset = (px, speed) => {
 			track.style.transition = speed ? speed / 1000 + 's' : '0s';
@@ -113,6 +123,7 @@
 
 		// Size the track and items to the slider's width
 		const layout = () => {
+			settle(); // the instant move below cancels a move in progress
 			width = root.clientWidth;
 			track.style.width = items.length * width + 'px';
 			items.forEach((item) => { item.style.width = width + 'px'; });
@@ -136,13 +147,7 @@
 		// Once a move lands on a clone, jump to the matching original
 		track.addEventListener('transitionend', (e) => {
 			if (e.target !== track) return; // ignore transitions inside the slides
-			if (index >= 2 * count) {
-				index -= count;
-				move(0);
-			} else if (index < count) {
-				index += count;
-				move(0);
-			}
+			if (settle()) move(0);
 		});
 
 		// Autoplay: move on every DELAY ms, except while hovered or while the tab is hidden
@@ -180,6 +185,7 @@
 			if (!dragging && Math.abs(mx) > DRAG_MIN && Math.abs(mx) > Math.abs(my)) {
 				dragging = true;
 				clearTimeout(timer);
+				settle(); // the drag below cancels a move in progress
 			}
 			if (!dragging) return;
 			dx = mx;
