@@ -7,7 +7,7 @@
  *   3. Mobile menu        [data-nav-toggle]
  *   4. Sticky navbar      [data-nav]
  *   5. Scroll trigger     whenVisible(), used by the counters and reveal
- *   6. Counters           [data-counters], [data-count]
+ *   6. Counters           [data-counters], [data-count], [data-count-done]
  *   7. Shuffle            [data-shuffle]
  *   8. Reveal             .reveal
  *   9. Contact form       [data-contact], [data-contact-modal]
@@ -328,7 +328,8 @@
 
 	/* 6. Counters ---------------------------------------------------------
 	 * Once a [data-counters] section scrolls into view, each [data-count] number in it
-	 * counts up from 0 over DURATION ms.
+	 * counts up from 0 over DURATION ms. A [data-count-done] element beside it (the "+" in
+	 * "$200M+") stays hidden until the count has finished.
 	 */
 
 	const counters = () => {
@@ -343,6 +344,7 @@
 				const progress = Math.min((time - start) / DURATION, 1);
 				el.textContent = format(Math.floor(target * progress));
 				if (progress < 1) requestAnimationFrame(step);
+				else $$('[data-count-done]', el.parentElement).forEach((done) => { done.hidden = false; });
 			};
 			requestAnimationFrame(step);
 		};

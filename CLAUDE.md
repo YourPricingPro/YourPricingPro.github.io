@@ -128,6 +128,8 @@ Add inside the `.stats_grid` list. The number counts up from 0 to `data-count`. 
 </li>
 ```
 
+A number with text around it, like `$200M+`, keeps that text outside the counting span, in a wrapper hidden from screen readers. Text that should only appear once the count has finished (the `+`, so it never reads "$34M+") goes in a `hidden` span with `data-count-done`: `<span aria-hidden="true">$<span data-count="200">0</span>M<span data-count-done hidden>+</span></span><span class="visually-hidden">$200M+</span>`.
+
 ### Client logo
 
 Add an `<li>` inside `.clients`. Logos are made from the companies' official files (sources and brand rules in `src/clients/SOURCES.md`), cropped to the artwork in `images/clients/`. Each logo is one SVG that carries its own dark colours in a `<style>` block, like `pricing-cycle.svg`:
@@ -222,7 +224,7 @@ The panel only sets the variables at the top of `style.css`:
 | `data-nav-toggle` | Mobile menu button; animates the menu named by its `aria-controls` open/closed and closes it when one of its links is followed |
 | `.reveal` | Fades the element up when it scrolls into view (staggered by 50ms) |
 | `data-shuffle` | Puts the element's children in a random order on every page load (the client logos) |
-| `data-counters` / `data-count` | Counts numbers up over 7s when the section scrolls into view |
+| `data-counters` / `data-count` / `data-count-done` | Counts numbers up over 7s when the section scrolls into view; a `data-count-done` element beside the number (the `+` in `$200M+`) appears when the count has finished |
 | `data-contact` | Opens the contact form in a modal dialog instead of following the `mailto:` link (which stays as the fallback without JavaScript); the form posts to web3forms. Links to `#contact-section` (the menu's Contact) also open it, once the scroll to the contact band has stopped, and so does arriving at the page with that hash |
 | `data-year` | Filled with the current year |
 | `data-to-top` | The footer's back-to-top notch: shown on long pages (at least 2400px and 1.5 windows tall), scrolls to the top (smoothly unless "reduce motion" is on) and moves keyboard focus to the logo |

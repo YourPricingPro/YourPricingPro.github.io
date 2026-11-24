@@ -9,7 +9,7 @@ Freelance software pricing consultant based in Frankfurt, Germany, with more tha
 ## At a Glance
 
 - **Projects completed:** 32
-- **Happy clients:** 18
+- **Revenue unlocked:** $200M+
 - **Years of experience:** 14
 - **Cups of coffee:** 19,478
 
