@@ -144,7 +144,7 @@
 	--accent-hover: #d9640a; /* buttons: hover and press darken the fill a step each */
 	--accent-pressed: #a24a01;
 	--focus-on-accent: #1f2124; /* focus ring on the orange band */
-	--icon-on-accent: #000; /* line icons in the orange circles, in both themes */
+	--icon-on-accent: #fff; /* line icons in the orange circles */
 
 	/* The light button on the orange band: white with orange text */
 	--btn-light: var(--bg);
@@ -191,6 +191,7 @@
 		--on-accent: #1f2124; /* white on orange is only 2.6:1 */
 		--accent-hover: #ec6c0c; /* lighter than the light theme's: dark text sits on them */
 		--accent-pressed: #e06d0c;
+		--icon-on-accent: #000;
 		--btn-light-hover: #2b2e32; /* the band's button is page grey here and darkens */
 		--btn-light-pressed: #1f2124;
 		--btn-light-text-active: var(--accent);
@@ -1286,6 +1287,7 @@ button {
 	font-size: 40px;
 	color: var(--icon-on-accent);
 	stroke-width: 1.25;
+	transition: 0.3s; /* turns black together with the circle turning white */
 }
 
 .service-card h3 {
@@ -1301,6 +1303,10 @@ button {
 .service-card:hover .service-card_icon {
 	margin-left: 20px;
 	background: #fff;
+}
+
+.service-card:hover .service-card_icon .icon {
+	color: #000; /* on the white circle, in both themes */
 }
 
 .service-card:hover h3 {
