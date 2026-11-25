@@ -328,14 +328,14 @@ button {
 }
 
 /* First section of a page without a hero (legal and booking pages): the same 96px gap below the
- * menu bar and above the footer at every width. From 992px the bar lies over the page, so its 82px
+ * menu bar and above the footer at every width. From 992px the bar lies over the page, so its 75px
  * height is added at the top; change it with the bar's height */
 .section--page-top {
 	padding: calc(96px * var(--density)) 0;
 }
 
 @media (width >= 992px) {
-	.section--page-top { padding-top: calc(96px * var(--density) + 82px); }
+	.section--page-top { padding-top: calc(96px * var(--density) + 75px); }
 }
 
 /* A section's text: eyebrow, title and copy */
@@ -520,8 +520,8 @@ button {
 	left: 0;
 	right: 0;
 	z-index: 3;
-	padding: 0.5rem 1rem;
-	line-height: 1.8; /* not --leading: the bar keeps its 82px height at every density (.section--page-top) */
+	padding: 0 1rem;
+	line-height: 1.8; /* not --leading: the bar keeps its 75px height at every density (.section--page-top) */
 }
 
 @media (width < 992px) {
@@ -585,7 +585,7 @@ button {
 .site-nav_brand {
 	display: inline-block;
 	margin-right: 1rem;
-	padding: 0.7rem 0;
+	padding: 1rem 0; /* with its 1.8 line height, sets the bar's 75px height: the same on every page, at every width, sticky or not */
 	font-size: 24px;
 	font-weight: calc(900 + var(--weight-shift-heading));
 	font-family: var(--font-heading);
@@ -593,10 +593,6 @@ button {
 	text-decoration: none;
 	white-space: nowrap;
 	color: var(--nav-fg);
-}
-
-.site-nav.is-sticky .site-nav_brand {
-	padding: 1rem 0;
 }
 
 /* Hamburger button, mobile only */
@@ -680,12 +676,10 @@ button {
 }
 
 @media (width < 992px) {
-	.site-nav_link { padding: 0 0 1rem; }
-	.site-nav.is-sticky .site-nav_link { padding-bottom: 20px; }
+	.site-nav_link { padding: 0 0 20px; }
 
 	/* The last link less the 2px under its word (for the underline): as much space below it as above the brand */
-	.site-nav_list li:last-child .site-nav_link { padding-bottom: calc(1rem - 2px); }
-	.site-nav.is-sticky .site-nav_list li:last-child .site-nav_link { padding-bottom: 18px; }
+	.site-nav_list li:last-child .site-nav_link { padding-bottom: 18px; }
 }
 
 /* Orange underline that grows in on hover */
@@ -1002,7 +996,7 @@ button {
 @media (prefers-color-scheme: dark) and (width >= 992px) {
 	.slide_photo {
 		width: 60%;
-		height: calc(100% - 82px); /* starts under the 82px menu bar */
+		height: calc(100% - 75px); /* starts under the 75px menu bar */
 		background-position: 40% center;
 		box-shadow: none; /* it would draw a line along the photo's top edge on the grey */
 	}
@@ -1563,7 +1557,7 @@ button {
 	.not-found .about_body { padding-bottom: 0; } /* .section--page-top's 96px is the gap above the footer */
 }
 
-/* From lg the section fills the window below the 82px menu bar (which lies over the page),
+/* From lg the section fills the window below the 75px menu bar (which lies over the page),
  * with the photo and text centred vertically in it. The photo is as tall as the whole picture
  * (the 5/12 column's width × 1918 / 1400) if the window has room for it, else as tall as
  * --room, the space between menu bar and 57px footer, but never shorter than the text beside it */
@@ -1574,11 +1568,11 @@ button {
 	}
 
 	.not-found {
-		--room: calc(100dvh - 82px - 57px);
+		--room: calc(100dvh - 75px - 57px);
 		display: flex;
 		flex: 1;
 		align-items: center;
-		padding: 82px 0 0; /* overrides .section--page-top: here the text is centred in the window instead */
+		padding: 75px 0 0; /* overrides .section--page-top: here the text is centred in the window instead */
 	}
 
 	.not-found .about_photo { min-height: min(531px, var(--room)); }
