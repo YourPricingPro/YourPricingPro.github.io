@@ -328,10 +328,10 @@ button {
 }
 
 /* First section of a page without a hero (legal and booking pages): the same 96px gap below the
- * menu bar at every width. From 992px the bar lies over the page, so its 82px height is added;
- * change it with the bar's height */
+ * menu bar and above the footer at every width. From 992px the bar lies over the page, so its 82px
+ * height is added at the top; change it with the bar's height */
 .section--page-top {
-	padding-top: calc(96px * var(--density));
+	padding: calc(96px * var(--density)) 0;
 }
 
 @media (width >= 992px) {
@@ -342,6 +342,16 @@ button {
 .section-text {
 	display: flow-root;
 	margin-bottom: calc(3rem * var(--density));
+}
+
+/* A section's last block (and its own last child) adds no margin below it, so the padding alone
+ * sets the space at the bottom, as at the top. Rows of repeated items use a grid's row-gap instead
+ * of margins for the same reason */
+.section > .container > :last-child,
+.section > .container > :last-child > :last-child,
+.about_body > :last-child,
+.about_body > :last-child > :last-child {
+	margin-bottom: 0;
 }
 
 /* h1 on a page whose title sits in a section's text (404.html, quick-call/index.html) */
@@ -652,7 +662,7 @@ button {
 }
 
 @media (width < 992px) {
-	.site-nav_list { padding-bottom: 20px; }
+	.site-nav_list { padding-bottom: 0; } /* the last link's own padding sets the space below it */
 }
 
 @media (width >= 992px) {
@@ -672,6 +682,10 @@ button {
 @media (width < 992px) {
 	.site-nav_link { padding: 0 0 1rem; }
 	.site-nav.is-sticky .site-nav_link { padding-bottom: 20px; }
+
+	/* The last link less the 2px under its word (for the underline): as much space below it as above the brand */
+	.site-nav_list li:last-child .site-nav_link { padding-bottom: calc(1rem - 2px); }
+	.site-nav.is-sticky .site-nav_list li:last-child .site-nav_link { padding-bottom: 18px; }
 }
 
 /* Orange underline that grows in on hover */
@@ -683,6 +697,11 @@ button {
 
 @media (width < 1200px) {
 	.site-nav_link span { display: inline-block; }
+}
+
+/* Desktop: as much space above the word as the underline's below it, so it sits mid-bar like the brand */
+@media (width >= 992px) {
+	.site-nav_link span { padding-top: 2px; }
 }
 
 .site-nav_link span::before {
@@ -1038,20 +1057,12 @@ button {
 }
 
 @media (width < 768px) {
-	.stats_grid { padding-left: 15%; }
+	.stats_grid { padding-left: 15%; row-gap: 30px; }
 }
 
 /* One stat: round icon, with the number and label beside it */
 .stat {
 	display: flex;
-}
-
-@media (width < 992px) {
-	.stat { margin-bottom: 32px; }
-}
-
-@media (width < 768px) {
-	.stat { margin-bottom: 30px; }
 }
 
 .stat_icon {
@@ -1150,11 +1161,11 @@ button {
 }
 
 .about_body {
-	padding: calc(3rem * var(--density)) 0 calc(4rem * var(--density));
+	padding: calc(3rem * var(--density)) 0;
 }
 
 @media (width >= 992px) {
-	.about_body { padding: 6rem 0 7rem 3rem; }
+	.about_body { padding: 6rem 0 6rem 3rem; }
 }
 
 .about .section-text {
@@ -1202,6 +1213,7 @@ button {
 .interests {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
+	row-gap: calc(10px * var(--density));
 	margin: calc(30px * var(--density)) 0 0;
 	padding: 0;
 	list-style: none;
@@ -1223,12 +1235,7 @@ button {
 .interest {
 	display: flex;
 	align-items: center;
-	margin-bottom: calc(10px * var(--density));
 	padding-left: 10px;
-}
-
-@media (width >= 1200px) {
-	.interest { margin-bottom: 0; }
 }
 
 .interest_icon {
@@ -1256,7 +1263,7 @@ button {
 /* Services: grid of cards, 1 / 2 / 4 per row; from md every card is as tall as the tallest */
 .services {
 	display: grid;
-	column-gap: var(--gutter);
+	gap: calc(30px + 30px * var(--density)) var(--gutter); /* 30px for the icon sticking out of the next card, plus the gap */
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -1272,7 +1279,6 @@ button {
 
 /* One card, with its round icon overlapping the top edge; turns orange on hover */
 .service-card {
-	margin-bottom: calc(30px + 30px * var(--density)); /* 30px for the icon sticking out of the next card, plus the gap */
 	padding: calc(30px * var(--density-inner));
 	background: var(--bg-card);
 	border-radius: 0.3rem;
@@ -1553,6 +1559,8 @@ button {
 		width: min(66%, 320px);
 		aspect-ratio: 1 / 1;
 	}
+
+	.not-found .about_body { padding-bottom: 0; } /* .section--page-top's 96px is the gap above the footer */
 }
 
 /* From lg the section fills the window below the 82px menu bar (which lies over the page),
@@ -1570,7 +1578,7 @@ button {
 		display: flex;
 		flex: 1;
 		align-items: center;
-		padding-top: 82px; /* overrides .section--page-top: here the text is centred in the window instead */
+		padding: 82px 0 0; /* overrides .section--page-top: here the text is centred in the window instead */
 	}
 
 	.not-found .about_photo { min-height: min(531px, var(--room)); }

@@ -98,9 +98,11 @@ There is no template or build step, so some things exist in several files. Chang
 </section>
 ```
 
+**Even padding**: every section has the same space above its first block as below its last one. The last block in a section's container, and its own last child, get no bottom margin (one rule in `style.css` does that), and rows of repeated items (stats, service cards, interests) are spaced with a grid's `row-gap`, not a margin on each item, so the last row adds nothing either. Space a new block or list the same way. The open menu on phones follows the same rule: as much space under the last link as above the brand.
+
 Link it from the menu by adding an `<li>` to `.site-nav_list` with `href="#my-section"` (on every page, see "Copies to keep in sync"). Menu links scroll smoothly to the section and stop just below the sticky navbar.
 
-On a page without a hero photo (the legal and booking pages, and `404.html`), the first section also gets `section--page-top`: it keeps the same 96px gap below the menu bar at every width. From 992px the bar lies over the top of the page, so the rule adds the bar's 82px height; if the menu bar's height changes, change that number too. `404.html` uses it only below 992px: from there its photo and text are centred in the window instead.
+On a page without a hero photo (the legal and booking pages, and `404.html`), the first section also gets `section--page-top`: it keeps the same 96px gap below the menu bar and above the footer at every width. From 992px the bar lies over the top of the page, so the rule adds the bar's 82px height; if the menu bar's height changes, change that number too. `404.html` uses it only below 992px: from there its photo and text are centred in the window instead.
 
 ### Service card
 
