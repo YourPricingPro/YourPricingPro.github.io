@@ -1334,6 +1334,11 @@ button {
 	color: color-mix(in srgb, var(--on-accent) 80%, transparent);
 }
 
+/* The How section's cards: two per row from md, instead of four from lg */
+@media (width >= 992px) {
+	.services--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Diagram floated beside the text of a .section-text--with-figure */
 .illustration {
 	display: block;

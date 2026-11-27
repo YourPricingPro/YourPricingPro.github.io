@@ -71,6 +71,15 @@ And I don't walk away once the initial work is done. I support my clients contin
 
 The strategic pricing cycle: **Price → Measure → Iterate**.
 
+## How I Approach Pricing Projects
+
+- **Built around your business model.** I start with how you sell: your stage, your buyers, their use cases and your go-to-market motion.
+- **Grounded in your data.** I build the data foundation first, from your deals, usage and customers. Every recommendation rests on evidence, and the same data predicts how a change will land.
+- **Tested against real deals.** I check every idea against how your sales team actually sells. I've owned pricing and packaging and lived with the outcome, so I know where pricing breaks in a deal.
+- **Inside your team.** I work alongside your people through design, rollout and the hard conversations in between, as part of the team rather than an outside voice.
+- **Out in the open.** You see everything as I build it: raw data, working models, templates and recordings. All of it is editable, lives in your systems and stays yours.
+- **Made to be handed over.** I train your team as we go and leave them the playbook, so pricing keeps working after I'm gone.
+
 ## Clients I Helped
 
 - [Eightfold AI](https://eightfold.ai/)

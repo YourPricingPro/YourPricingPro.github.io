@@ -76,7 +76,7 @@ There is no template or build step, so some things exist in several files. Chang
 
 ## Markup conventions
 
-- **Semantic elements**: repeated items are lists (`<ul>`/`<li>`: services, stats, interests, client logos), name/value pairs are a `<dl>` (the About details), the contact form is a `<dialog>`.
+- **Semantic elements**: repeated items are lists (`<ul>`/`<li>`: services and the How section's cards, stats, interests, client logos), name/value pairs are a `<dl>` (the About details), the contact form is a `<dialog>`.
 - **Images**: every `<img>` has `width` and `height` (the file's pixel size, so the browser reserves the space) and `decoding="async"`. Only the client logos have `loading="lazy"`: a jump to Contact must not show the CTA photo or the diagram late.
 - **Links**: no `www.` in any URL (`https://linkedin.com/in/pavstor/`). Email links are plain `mailto:info@yourpricing.pro` with a prefilled subject.
 - **IDs** are only for menu anchors (`…-section`, which are also shared links, so don't rename them), form labels and `aria-controls`/`aria-labelledby` targets. Styling uses classes, behaviour uses `data-` attributes.
@@ -186,6 +186,10 @@ Pages that can be shorter than the window (`404.html`, `impressum/index.html`, `
 - The calendar follows the visitor's light or dark setting. Its orange (`cal-brand`) is set per theme in the snippet's `ui` call, and in dark mode its backgrounds (`cal-bg`, `cal-bg-muted`) repeat the dark `--bg` and its day buttons (`cal-bg-emphasis`) `--bg-card`, so the calendar sits on the page instead of in a darker box. Change them together with those variables. `.booking_calendar` sets `color-scheme` to a single value (`light` or `dark`): Cal.com's script passes it into the iframe only then, and without it Chrome paints a white backdrop behind the calendar in dark mode. The page's `darkreader-lock` doesn't reach into the iframe, so a visitor's dark-mode extension can still recolour the calendar; that isn't a bug on the page.
 - `forwardQueryParams` passes the page's query string on, so `quick-call/?name=Jane%20Doe&email=jane@example.com` opens the booking form already filled in.
 - `.booking_calendar` keeps 600px free while the calendar loads, so the footer doesn't jump. Without JavaScript a `<noscript>` link to the same event on cal.com shows instead.
+
+### How card
+
+The How section uses the same service cards, each with its own icon (none repeats an icon from the What section), in `<ul class="services services--two">`: two per row from 768px instead of four from 992px, one on phones. Add one with the service-card markup above; the title is the point's first sentence, without the full stop. Keep the list in step with `index.html.md` (see "Copies to keep in sync").
 
 ### Buttons
 
