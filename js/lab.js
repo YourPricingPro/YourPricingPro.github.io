@@ -36,6 +36,10 @@
 		{ name: 'Onest', group: 'Sans-serif', axis: 'wght@100..900' },
 		{ name: 'Instrument Sans', group: 'Sans-serif', axis: 'wght@400..700' },
 		{ name: 'IBM Plex Sans', group: 'Sans-serif', axis: 'wght@100..700' },
+		{ name: 'Hanken Grotesk', group: 'Sans-serif', axis: 'wght@100..900' },
+		{ name: 'Space Grotesk', group: 'Sans-serif', axis: 'wght@300..700' },
+		{ name: 'Jost', group: 'Sans-serif', axis: 'wght@100..900' },
+		{ name: 'Rethink Sans', group: 'Sans-serif', axis: 'wght@400..800' },
 		{ name: 'Fraunces', group: 'Serif', axis: 'wght@100..900' },
 		{ name: 'Playfair Display', group: 'Serif', axis: 'wght@400..900' },
 		{ name: 'Newsreader', group: 'Serif', axis: 'wght@200..800' },
@@ -85,7 +89,8 @@
 	const PROFILES = [
 		{ headingFont: 'Poppins', headingWeight: 600, headingSize: 36, bodyFont: 'Poppins', bodyWeight: 400, bodySize: 15, density: 'snug' },
 		{ headingFont: 'Inter', headingWeight: 500, headingSize: 44, bodyFont: 'Figtree', bodyWeight: 300, bodySize: 17, density: 'snug' },
-		{ headingFont: 'Albert Sans', headingWeight: 700, headingSize: 44, bodyFont: 'Albert Sans', bodyWeight: 400, bodySize: 16, density: 'snug' },
+		{ headingFont: 'Albert Sans', headingWeight: 700, headingSize: 44, bodyFont: 'Albert Sans', bodyWeight: 400, bodySize: 17, density: 'snug' },
+		{ headingFont: 'Rethink Sans', headingWeight: 700, headingSize: 44, bodyFont: 'Rethink Sans', bodyWeight: 400, bodySize: 17, density: 'snug' },
 	];
 
 

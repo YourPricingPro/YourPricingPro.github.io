@@ -206,7 +206,7 @@ Don't mix in icons from other sets (Font Awesome, Flaticon, …): that's how the
 
 ## Design lab (next-gen branch only)
 
-The `next-gen` branch is for trying a redesign. `js/lab.js` adds a floating panel to every page (top right, below the menu bar; × hides it to a round "Aa" button) with drop-downs for the heading font, weight and size, the body font, weight and size, and the density. The live site's values are marked "(current)", and with every option on "current" the pages are identical to `dev`. Choices and the hidden state are remembered in `localStorage` across reloads and pages; Reset goes back to the live values. The buttons 1–3 under the title apply saved profiles (`PROFILES` in `js/lab.js`); a profile's button stays highlighted while every setting matches it.
+The `next-gen` branch is for trying a redesign. `js/lab.js` adds a floating panel to every page (top right, below the menu bar; × hides it to a round "Aa" button) with drop-downs for the heading font, weight and size, the body font, weight and size, and the density. The live site's values are marked "(current)", and with every option on "current" the pages are identical to `dev`. Choices and the hidden state are remembered in `localStorage` across reloads and pages; Reset goes back to the live values. The buttons 1–4 under the title apply saved profiles (`PROFILES` in `js/lab.js`); a profile's button stays highlighted while every setting matches it.
 
 The panel only sets the variables at the top of `style.css`:
 
