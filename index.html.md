@@ -80,7 +80,7 @@ The strategic pricing cycle: **Price → Measure → Iterate**.
 - **Out in the open.** You see everything as I build it: raw data, working models, templates and recordings. All of it is editable, lives in your systems and stays yours.
 - **Made to be handed over.** I train your team as we go and leave them the playbook, so pricing keeps working after I'm gone.
 
-### Tried and true process
+### The roadmap
 
 1. **Explore**: map where your value lies.
 2. **Diagnose**: find the money left on the table.
