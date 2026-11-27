@@ -1303,7 +1303,7 @@ button {
 }
 
 .service-card h3 {
-	margin-bottom: calc(1rem * var(--density-inner));
+	margin-bottom: 1px; /* the text follows at the paragraph's own line spacing (the 1px makes up for the title's smaller line height) */
 	font-size: calc(18px * var(--size-heading));
 	font-weight: calc(500 + var(--weight-shift-heading));
 }
