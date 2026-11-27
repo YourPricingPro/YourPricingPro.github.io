@@ -63,15 +63,15 @@ Defining comprehensive pricing requirements for a new CPQ tool and price-list im
 
 ## Why Work With Me
 
-You are a growing company in need of pricing help. You understand pricing is crucial, but don't know how to get it right or what you're missing. Hiring someone full-time would be overkill, and bringing in the big consulting firms would blow a hole in your budget — and likely your timeline, too. Sounds familiar?
+You're a growing software company and you know pricing matters. But you're not sure how to get it right, or what you're missing. A full-time pricing hire would be overkill, and a big consulting firm would blow your budget — and probably your timeline. Sound familiar?
 
-That's where I come in. With straightforward quantitative and qualitative methods and real-world experience, I help clients understand their pricing challenges, and I offer **practical, easy-to-implement solutions**. My strategies have been battle-tested and proven effective during my time owning pricing at world-class software companies.
+That's where I come in. I've owned pricing at world-class software companies, and I bring the same battle-tested methods to yours: hard data and real conversations to find what's holding your pricing back, then **practical solutions you can put in place quickly**.
 
-And I don't walk away once the initial work is done. I support my clients continuously during rollout, assist with implementation challenges, and make necessary course corrections along the way. **Pricing is a journey, not a destination.** It involves defining a pricing strategy, measuring its effectiveness, and iterating as needed. The tech market is constantly changing, and so are the parameters of your pricing model. Staying ahead of the curve is a prerequisite for success.
+And I don't disappear once the design is done. I stay through rollout, help with the hard parts of implementation and adjust course as results come in. **Pricing is a journey, not a destination.** It means defining a pricing strategy, measuring how well it works and iterating as needed. Your market keeps moving, and your pricing has to move with it.
 
 The strategic pricing cycle: **Price → Measure → Iterate**.
 
-## How I Approach Pricing Projects
+## How I Approach a Pricing Project
 
 - **Built around your business model.** I start with how you sell: your stage, your buyers, their use cases and your go-to-market motion.
 - **Grounded in your data.** I build the data foundation first, from your deals, usage and customers. Every recommendation rests on evidence, and the same data predicts how a change will land.
