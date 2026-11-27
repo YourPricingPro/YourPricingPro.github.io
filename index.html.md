@@ -80,6 +80,21 @@ The strategic pricing cycle: **Price → Measure → Iterate**.
 - **Out in the open.** You see everything as I build it: raw data, working models, templates and recordings. All of it is editable, lives in your systems and stays yours.
 - **Made to be handed over.** I train your team as we go and leave them the playbook, so pricing keeps working after I'm gone.
 
+### Tried and true process
+
+1. **Explore**: map where your value lies.
+2. **Diagnose**: find the money left on the table.
+3. **Design**: pricing built for where you're headed.
+4. **Validate**: know the impact before you commit.
+5. **Get buy-in**: the board and the team, fully behind it.
+6. **Execute & iterate**: launch, measure, keep improving.
+
+Three ways to engage:
+
+- **Problem statement**: stages 1–2, 4–6 weeks.
+- **Ready-to-launch pricing**: stages 1–5, 12–16 weeks.
+- **Complete strategic pricing cycle**: all six stages, 16–52 weeks.
+
 ## Clients I Helped
 
 - [Eightfold AI](https://eightfold.ai/)

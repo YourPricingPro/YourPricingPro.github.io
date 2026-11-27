@@ -13,7 +13,7 @@
  *   4. Components: buttons, icons, reveal animation
  *   5. Navigation
  *   6. Hero slider
- *   7. Page sections: stats, about, services, illustration, clients, call to action, 404, legal pages, booking page, footer
+ *   7. Page sections: stats, about, services, process, illustration, clients, call to action, 404, legal pages, booking page, footer
  *   8. Contact modal
  */
 
@@ -146,6 +146,12 @@
 	--focus-on-accent: #1f2124; /* focus ring on the orange band */
 	--icon-on-accent: #fff; /* line icons in the orange circles */
 
+	/* The How section's engagements, each bar in the colour of its title: grey, orange and black,
+	 * like the pricing cycle diagram (images/pricing-cycle.svg) */
+	--plan-problem: #7c7c7c;
+	--plan-launch: var(--accent);
+	--plan-cycle: var(--ink);
+
 	/* The light button on the orange band: white with orange text */
 	--btn-light: var(--bg);
 	--btn-light-hover: #fff3e8;
@@ -192,6 +198,7 @@
 		--accent-hover: #ec6c0c; /* lighter than the light theme's: dark text sits on them */
 		--accent-pressed: #e06d0c;
 		--icon-on-accent: #000;
+		--plan-problem: #b0b4ba; /* the diagram's dark grey; black turns light with --ink */
 		--btn-light-hover: #2b2e32; /* the band's button is page grey here and darkens */
 		--btn-light-pressed: #1f2124;
 		--btn-light-text-active: var(--accent);
@@ -1313,30 +1320,361 @@ button {
 	font-size: calc(16px * var(--size-body) - 1px);
 }
 
-.service-card:hover {
+.service-card:not(.service-card--wide):hover {
 	background: var(--accent);
 }
 
-.service-card:hover .service-card_icon {
+.service-card:not(.service-card--wide):hover .service-card_icon {
 	margin-left: 20px;
 	background: #fff;
 }
 
-.service-card:hover .service-card_icon .icon {
+.service-card:not(.service-card--wide):hover .service-card_icon .icon {
 	color: #000; /* on the white circle, in both themes */
 }
 
-.service-card:hover h3 {
+.service-card:not(.service-card--wide):hover h3 {
 	color: var(--on-accent);
 }
 
-.service-card:hover p {
+.service-card:not(.service-card--wide):hover p {
 	color: color-mix(in srgb, var(--on-accent) 80%, transparent);
+}
+
+/* Phones (one card per row): a smaller circle */
+@media (width < 768px) {
+	.services { row-gap: calc(24px + 30px * var(--density)); } /* 24px for the smaller circle sticking out */
+
+	.service-card_icon {
+		width: 64px;
+		height: 64px;
+		margin-top: calc(-24px - 30px * var(--density-inner)); /* sticks out 24px above the card */
+	}
+
+	.service-card_icon .icon { font-size: 32px; stroke-width: 1.5; } /* lines as thick on screen as at 40px */
+}
+
+/* The wide card under a grid of cards (the How section's process): a full row, as far below the
+ * cards as they are apart; it holds a whole timeline, so it doesn't turn orange on hover */
+.service-card--wide {
+	margin-top: calc(30px + 30px * var(--density));
+}
+
+@media (width < 768px) {
+	.service-card--wide { margin-top: calc(24px + 30px * var(--density)); }
 }
 
 /* The How section's cards: two per row from md, instead of four from lg */
 @media (width >= 992px) {
 	.services--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Process (in the wide card under the How cards): six stages on a timeline, then three engagements as bars that cover
+ * the stages each one includes. From md the stages are six columns, with the bars stacked under them,
+ * each carrying its engagement's name and length; on phones the stages are a vertical timeline and each
+ * engagement shows the six stage numbers in a row, filled in its colour for the stages it covers */
+.process {
+	--process-gap: 20px; /* between the six columns; the bars use the same grid, so they line up */
+	--dot: 32px; /* the numbered circles on the timeline */
+	margin-top: calc(30px * var(--density-inner)); /* below the card's title */
+}
+
+.process h3 {
+	margin: 0;
+}
+
+.process p {
+	margin: 0;
+	font-size: calc(16px * var(--size-body) - 1px);
+}
+
+.process_stages,
+.process_bars,
+.process_plans {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.process_stage {
+	position: relative;
+}
+
+/* The stage's number in an orange circle on the timeline, like the cards' icons */
+.process_number {
+	position: absolute;
+	left: 0;
+	z-index: 1; /* above the line */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--dot);
+	height: var(--dot);
+	font-size: calc(14px * var(--size-body));
+	font-weight: calc(700 + var(--weight-shift-body));
+	line-height: 1;
+	color: var(--icon-on-accent);
+	background: var(--accent);
+	border-radius: 50%;
+}
+
+.process_stage h3 {
+	margin: 0 0 1px; /* the text follows at the same spacing as in the cards */
+	font-size: calc(18px * var(--size-heading)); /* the cards' title size and weight */
+	font-weight: calc(500 + var(--weight-shift-heading));
+	line-height: var(--leading-heading);
+	color: var(--ink);
+}
+
+/* An engagement as a bar with its name and length inside: white text on grey, orange and black,
+ * dark text on their lighter dark-mode shades */
+.process_bar {
+	display: flex;
+	align-items: center;
+	gap: 0.3em;
+	height: 28px;
+	padding: 0 14px;
+	font-size: calc(14px * var(--size-body));
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--bg-card);
+	border-radius: 14px;
+}
+
+/* The length in brackets inside the bar ("(4–6 weeks)"); brackets from CSS, so it can also stand outside */
+.process_bar_time::before { content: "("; }
+.process_bar_time::after { content: ")"; }
+
+.process_bar strong {
+	font-weight: calc(700 + var(--weight-shift-body));
+}
+
+.process_bar--problem { background: var(--plan-problem); }
+.process_bar--launch { background: var(--plan-launch); color: var(--on-accent); }
+
+/* The pricing cycle never ends: its bar runs to the edge and finishes in a point */
+.process_bar--cycle {
+	background: var(--plan-cycle);
+	border-radius: 14px 0 0 14px;
+	clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+}
+
+.process_plan h3 {
+	margin-bottom: 4px;
+	font-size: calc(18px * var(--size-heading)); /* the cards' title size and weight */
+	font-weight: calc(500 + var(--weight-shift-heading));
+}
+
+.process_plan--problem h3 { color: var(--plan-problem); }
+.process_plan--launch h3 { color: var(--plan-launch); }
+.process_plan--cycle h3 { color: var(--plan-cycle); }
+
+.process .process_time {
+	margin-top: 4px;
+	font-weight: calc(600 + var(--weight-shift-body));
+	color: var(--ink);
+}
+
+@media (width >= 768px) {
+	.process_stages,
+	.process_bars {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		column-gap: var(--process-gap);
+	}
+
+	/* The line and the circles run along the top, each stage's title right under its number */
+	.process_stages {
+		position: relative;
+	}
+
+	.process_stage {
+		padding-top: calc(var(--dot) + 10px * var(--density));
+		padding-right: 4px;
+	}
+
+	.process_number {
+		top: 0;
+	}
+
+	.process_stages::after {
+		content: "";
+		position: absolute;
+		left: calc(var(--dot) / 2);
+		right: 1px; /* inside the arrowhead's tip */
+		top: calc(var(--dot) / 2 - 1px); /* through the circles' centres */
+		height: 2px;
+		background: var(--accent);
+	}
+
+	/* The arrowhead at the line's end: two sides of a square, turned to point right */
+	.process_stages::before {
+		content: "";
+		position: absolute;
+		right: 2px;
+		top: calc(var(--dot) / 2 - 5px);
+		width: 10px;
+		height: 10px;
+		border-top: 2px solid var(--accent);
+		border-right: 2px solid var(--accent);
+		box-sizing: border-box;
+		transform: rotate(45deg);
+	}
+
+	.process_bars {
+		row-gap: 6px;
+		margin-top: calc(20px * var(--density));
+	}
+
+	.process_bars .process_bar--problem { grid-column: 1 / span 2; }
+	.process_bars .process_bar--launch { grid-column: 1 / span 5; }
+	.process_bars .process_bar--cycle { grid-column: 1 / -1; }
+
+	.process_plans { display: none; } /* the bars carry the engagements here */
+}
+
+/* Tablets: six columns of 95px; the stage text a step smaller so a word rarely stands alone. The
+ * problem statement's two-column bar only fits its name, so its length stands just after the bar,
+ * without brackets, in the bar's colour */
+@media (768px <= width < 992px) {
+	.process { --process-gap: 14px; }
+	.process_stage h3 { font-size: calc(14px * var(--size-heading)); }
+	.process_stage p { font-size: calc(14px * var(--size-body)); }
+
+	.process_bar--problem { position: relative; }
+
+	.process_bar--problem .process_bar_time {
+		position: absolute;
+		left: calc(100% + 10px);
+		color: var(--plan-problem);
+	}
+
+	.process_bar--problem .process_bar_time::before,
+	.process_bar--problem .process_bar_time::after { content: none; }
+}
+
+/* Phones: a vertical timeline, the line joining the circles down the left */
+@media (width < 768px) {
+	.process_bars { display: none; } /* each engagement shows its stages as dots instead (.process_plans) */
+
+	.process_stages {
+		display: grid;
+		row-gap: calc(20px * var(--density));
+	}
+
+	.process_stage {
+		min-height: var(--dot);
+		padding-left: calc(var(--dot) + 14px);
+	}
+
+	.process_number {
+		top: 0;
+	}
+
+	.process_stage h3 {
+		margin-top: calc((var(--dot) - var(--leading-heading) * 1em) / 2); /* its first line level with the circle */
+	}
+
+	.process_stage::before {
+		content: "";
+		position: absolute;
+		left: calc(var(--dot) / 2 - 1px);
+		top: var(--dot);
+		bottom: calc(-20px * var(--density)); /* down to the next stage's circle */
+		width: 2px;
+		background: var(--accent);
+	}
+
+	/* After the last stage the line runs on past its text, as it runs past 06 on wider screens */
+	.process_stage:last-child::before {
+		bottom: 1px; /* inside the arrowhead's tip */
+	}
+
+	/* The arrowhead at the line's end, pointing down */
+	.process_stage:last-child::after {
+		content: "";
+		position: absolute;
+		left: calc(var(--dot) / 2 - 5px);
+		bottom: 2px;
+		width: 10px;
+		height: 10px;
+		border-top: 2px solid var(--accent);
+		border-right: 2px solid var(--accent);
+		box-sizing: border-box;
+		transform: rotate(135deg);
+	}
+
+	.process_plans {
+		display: grid;
+		row-gap: calc(30px * var(--density));
+		margin-top: calc(3rem * var(--density));
+		container-type: inline-size; /* the titles' size follows its width (cqi) */
+	}
+
+	/* The title on a line of its own, never wrapped: on narrow phones all three shrink together so the
+	 * longest, the complete cycle's (16.6 times its font size), still fits. Below it the dots, with
+	 * the length at the right end of their row; where that doesn't fit, the length wraps under them */
+	.process_plan {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: 10px;
+	}
+
+	.process_plan h3 {
+		flex-basis: 100%;
+		margin-bottom: 0;
+		font-size: min(calc(18px * var(--size-heading)), 6cqi);
+		white-space: nowrap;
+	}
+
+	.process .process_plan .process_time {
+		margin: 8px 0 0 auto;
+		font-size: calc(14px * var(--size-body));
+		white-space: nowrap;
+	}
+
+	/* The six stage numbers in small circles under the title: filled in the engagement's colour for
+	 * the stages it covers, outlined for the rest; the cycle's row ends in an arrow, like its bar */
+	.process_dots {
+		--plan: var(--plan-problem);
+		--on-plan: var(--bg);
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		margin-top: 8px;
+	}
+
+	.process_plan--launch .process_dots { --plan: var(--plan-launch); --on-plan: var(--icon-on-accent); }
+	.process_plan--cycle .process_dots { --plan: var(--plan-cycle); }
+
+	.process_dots span {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		height: 20px;
+		font-size: calc(10px * var(--size-body));
+		font-weight: calc(700 + var(--weight-shift-body));
+		line-height: 1;
+		color: var(--text);
+		border: 1.5px solid color-mix(in srgb, var(--text) 45%, transparent);
+		border-radius: 50%;
+	}
+
+	.process_plan--problem .process_dots span:nth-child(-n + 2),
+	.process_plan--launch .process_dots span:nth-child(-n + 5),
+	.process_plan--cycle .process_dots span {
+		color: var(--on-plan);
+		background: var(--plan);
+		border-color: var(--plan);
+	}
+
+	.process_dots .icon {
+		font-size: 18px;
+		color: var(--plan);
+		stroke-width: 2;
+	}
 }
 
 /* Diagram floated beside the text of a .section-text--with-figure */
