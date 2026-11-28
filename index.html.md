@@ -2,7 +2,7 @@
 
 *I'm Pavel, and pricing is what I do best.*
 
-Freelance software pricing consultant based in Frankfurt, Germany, with more than 14 years of experience in pricing for leading software companies. I help software companies create and implement pricing strategies that reflect the value of their offerings — across software licenses, SaaS, PaaS, IaaS, and any other model.
+Freelance software pricing consultant based in Frankfurt, Germany, with more than 15 years of experience in pricing for leading software companies. I help software companies create and implement pricing strategies that reflect the value of their offerings — across software licenses, SaaS, PaaS, IaaS, and any other model.
 
 [Get pricing help now](mailto:info@yourpricing.pro)
 
@@ -10,12 +10,12 @@ Freelance software pricing consultant based in Frankfurt, Germany, with more tha
 
 - **Projects completed:** 32
 - **Revenue unlocked:** $200M+
-- **Years of experience:** 14
+- **Years of experience:** 15+
 - **Cups of coffee:** 19,478
 
 ## About Me
 
-I'm a freelance pricing consultant with more than 14 years of experience in tech pricing. I've worked for leading international software companies, large and small, and I'm here to sprinkle some magic on your pricing strategy with approaches battle-tested at dozens of SaaS companies.
+I'm a freelance pricing consultant with more than 15 years of experience in tech pricing. I've worked for leading international software companies, large and small, and I'm here to sprinkle some magic on your pricing strategy with approaches battle-tested at dozens of SaaS companies.
 
 - **Name:** Pavel Storozhuk
 - **Location:** Frankfurt, Germany
