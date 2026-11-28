@@ -86,7 +86,7 @@ The strategic pricing cycle: **Price → Measure → Iterate**.
 2. **Diagnose**: find the money left on the table.
 3. **Design**: pricing built for where you're headed.
 4. **Validate**: know the impact before you commit.
-5. **Get buy-in**: the board and the team, fully behind it.
+5. **Get buy-in**: your board and teams fully behind it.
 6. **Execute & iterate**: launch, measure, keep improving.
 
 Three ways to engage:
