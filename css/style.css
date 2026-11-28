@@ -1320,6 +1320,11 @@ button {
 	font-size: calc(16px * var(--size-body) - 1px);
 }
 
+/* The last block adds no margin, so the space below it is the padding alone, as at the sides */
+.service-card > :last-child {
+	margin-bottom: 0;
+}
+
 .service-card:not(.service-card--wide):hover {
 	background: var(--accent);
 }
