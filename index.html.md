@@ -10,7 +10,7 @@ Freelance software pricing consultant based in Frankfurt, Germany, with more tha
 
 - **Projects completed:** 32
 - **Revenue unlocked:** $200M+
-- **Years of experience:** 15+
+- **Years of experience:** 15
 - **Cups of coffee:** 19,478
 
 ## About Me
@@ -73,7 +73,7 @@ The strategic pricing cycle: **Price → Measure → Iterate**.
 
 ## How I Approach a Pricing Project
 
-- **Built around your business model.** I start with how you sell: your stage, your buyers, their use cases and your go-to-market motion.
+- **Built around your business model.** I start with how you sell: your products, your buyers, their use cases and your go-to-market motion.
 - **Grounded in your data.** I build the data foundation first, from your deals, usage and customers. Every recommendation rests on evidence, and the same data predicts how a change will land.
 - **Tested against real deals.** I check every idea against how your sales team actually sells. I've owned pricing and packaging and lived with the outcome, so I know where pricing breaks in a deal.
 - **Inside your team.** I work alongside your people through design, rollout and the hard conversations in between, as part of the team rather than an outside voice.
