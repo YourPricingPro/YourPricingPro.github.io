@@ -965,8 +965,15 @@ button {
 	}
 }
 
+/* Phones: the text starts below the tie knot, and the eyebrow, the title and the button are as far
+ * apart as the title's own lines (17px from baseline to the next capital letter) */
 @media (width < 768px) {
-	.slide_title { font-size: calc(34px * var(--size-heading)); }
+	.slide_content { padding-top: 346px; }
+
+	.slide_title {
+		margin: 0 0 7px;
+		font-size: calc(34px * var(--size-heading));
+	}
 
 	.slide_title span { text-shadow: var(--shadow-text-on-photo); } /* the orange word crosses the orange tie */
 }
