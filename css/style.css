@@ -20,115 +20,25 @@
 
 /* 0. Fonts --------------------------------------------------------------- */
 
-/* Poppins (SIL Open Font License, see licenses/poppins.txt), self-hosted: Latin and Latin Extended
- * subsets of the six weights in use. The browser only downloads a subset when the page has
- * characters in its unicode-range. */
+/* Rethink Sans (SIL Open Font License, see licenses/rethink-sans.txt), self-hosted: a variable
+ * font, so one file per subset holds every weight from 400 to 800. The browser only downloads the
+ * Latin Extended subset when the page has characters in its unicode-range. */
 
 @font-face {
-	font-family: "Poppins";
+	font-family: "Rethink Sans";
 	font-style: normal;
-	font-weight: 400;
+	font-weight: 400 800;
 	font-display: swap;
-	src: url("../fonts/poppins-400-latin-ext.woff2") format("woff2");
+	src: url("../fonts/rethink-sans-latin-ext.woff2") format("woff2");
 	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-	font-family: "Poppins";
+	font-family: "Rethink Sans";
 	font-style: normal;
-	font-weight: 400;
+	font-weight: 400 800;
 	font-display: swap;
-	src: url("../fonts/poppins-400-latin.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 500;
-	font-display: swap;
-	src: url("../fonts/poppins-500-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 500;
-	font-display: swap;
-	src: url("../fonts/poppins-500-latin.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 600;
-	font-display: swap;
-	src: url("../fonts/poppins-600-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 600;
-	font-display: swap;
-	src: url("../fonts/poppins-600-latin.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 700;
-	font-display: swap;
-	src: url("../fonts/poppins-700-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 700;
-	font-display: swap;
-	src: url("../fonts/poppins-700-latin.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 800;
-	font-display: swap;
-	src: url("../fonts/poppins-800-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 800;
-	font-display: swap;
-	src: url("../fonts/poppins-800-latin.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 900;
-	font-display: swap;
-	src: url("../fonts/poppins-900-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 900;
-	font-display: swap;
-	src: url("../fonts/poppins-900-latin.woff2") format("woff2");
+	src: url("../fonts/rethink-sans-latin.woff2") format("woff2");
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -172,19 +82,10 @@
 	--bg-nav: #fff; /* the menu bar once it sticks to the top */
 
 	/* Type and layout */
-	--font: "Poppins", Arial, sans-serif; /* body text */
-	--font-heading: var(--font); /* headings, hero titles, the big numbers and the logo */
-	--weight-shift-body: 0; /* added to every text weight: 400 copy, 500–700 labels and buttons */
-	--weight-shift-heading: 0; /* added to every heading weight (400–900) */
-	--size-body: 1; /* multiplies every body text size (16px copy, 13–23px labels, buttons, footer) */
-	--size-heading: 1; /* multiplies every heading size (18–55px) */
-	--leading: 1.8; /* line height of body text */
-	--leading-heading: 1.5;
-	--density: 1; /* scales the space around and between blocks: sections, gaps, margins */
-	--density-inner: calc(0.5 + var(--density) / 2); /* half as strong, for padding inside cards and buttons */
+	--font: "Rethink Sans", Arial, sans-serif; /* every text, headings included */
 	--shadow-card: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
 	--shadow-text-on-photo: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 16px rgba(0, 0, 0, 0.6); /* orange hero text over the photo */
-	--gutter: calc(30px * var(--density));
+	--gutter: 24px;
 	--hero-height: 750px;
 }
 
@@ -237,9 +138,9 @@ html {
 body {
 	margin: 0;
 	font-family: var(--font);
-	font-size: calc(16px * var(--size-body));
-	font-weight: calc(400 + var(--weight-shift-body));
-	line-height: var(--leading);
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 1.7;
 	color: var(--text);
 	background: var(--bg);
 }
@@ -247,20 +148,19 @@ body {
 h1,
 h2,
 h3 {
-	margin: 0 0 calc(0.5rem * var(--density));
-	font-weight: calc(400 + var(--weight-shift-heading));
-	line-height: var(--leading-heading);
-	font-family: var(--font-heading);
+	margin: 0 0 6px;
+	font-weight: 500;
+	line-height: 1.4;
 	color: var(--heading);
 }
 
-h1 { font-size: calc(2.5rem * var(--size-heading)); }
-h2 { font-size: calc(2rem * var(--size-heading)); }
-h3 { font-size: calc(1.75rem * var(--size-heading)); }
+h1 { font-size: 44px; }
+h2 { font-size: 35px; }
+h3 { font-size: 31px; }
 
 p,
 ul {
-	margin: 0 0 calc(1rem * var(--density));
+	margin: 0 0 13px;
 }
 
 a {
@@ -323,32 +223,32 @@ button {
 /* Page section with vertical spacing; add .section--alt for the grey background */
 .section {
 	position: relative;
-	padding: calc(112px * var(--density)) 0;
+	padding: 90px 0;
 }
 
 @media (width < 768px) {
-	.section { padding: calc(96px * var(--density)) 0; }
+	.section { padding: 77px 0; }
 }
 
 .section--alt {
 	background: var(--bg-alt);
 }
 
-/* First section of a page without a hero (legal and booking pages): the same 96px gap below the
+/* First section of a page without a hero (legal and booking pages): the same 77px gap below the
  * menu bar and above the footer at every width. From 992px the bar lies over the page, so its 75px
  * height is added at the top; change it with the bar's height */
 .section--page-top {
-	padding: calc(96px * var(--density)) 0;
+	padding: 77px 0;
 }
 
 @media (width >= 992px) {
-	.section--page-top { padding-top: calc(96px * var(--density) + 75px); }
+	.section--page-top { padding-top: calc(77px + 75px); }
 }
 
 /* A section's text: eyebrow, title and copy */
 .section-text {
 	display: flow-root;
-	margin-bottom: calc(3rem * var(--density));
+	margin-bottom: 38px;
 }
 
 /* A section's last block (and its own last child) adds no margin below it, so the padding alone
@@ -364,22 +264,22 @@ button {
 /* h1 on a page whose title sits in a section's text (404.html, quick-call/index.html) */
 .section-text h1,
 .section-text h2 {
-	margin-bottom: calc(1.5rem * var(--density));
-	font-size: calc(40px * var(--size-heading));
-	font-weight: calc(600 + var(--weight-shift-heading));
+	margin-bottom: 19px;
+	font-size: 44px;
+	font-weight: 700;
 }
 
 @media (width < 768px) {
 	.section-text h1,
-	.section-text h2 { font-size: calc(28px * var(--size-heading)); }
+	.section-text h2 { font-size: 31px; }
 }
 
 /* Small orange caps label above a section title */
 .eyebrow {
 	display: block;
 	margin-bottom: 5px;
-	font-size: calc(13px * var(--size-body));
-	font-weight: calc(700 + var(--weight-shift-body));
+	font-size: 14px;
+	font-weight: 700;
 	letter-spacing: 3px;
 	text-transform: uppercase;
 	color: var(--accent);
@@ -391,9 +291,9 @@ button {
 /* Buttons: .btn plus a colour (.btn--primary, .btn--white) and optionally .btn--large */
 .btn {
 	display: inline-block;
-	padding: calc(0.375rem * var(--density-inner)) calc(0.75rem * var(--density-inner));
-	font-size: calc(14px * var(--size-body));
-	font-weight: calc(500 + var(--weight-shift-body));
+	padding: 5px 11px;
+	font-size: 15px;
+	font-weight: 500;
 	line-height: 1.5;
 	text-align: center;
 	text-decoration: none;
@@ -473,7 +373,7 @@ button {
 }
 
 .btn--large {
-	padding: calc(1rem * var(--density-inner)) calc(1.5rem * var(--density-inner));
+	padding: 14px 22px;
 }
 
 /* Inline Tabler outline icon, sized by font-size and coloured by color like an icon font:
@@ -528,7 +428,7 @@ button {
 	right: 0;
 	z-index: 3;
 	padding: 0 1rem;
-	line-height: 1.8; /* not --leading: the bar keeps its 75px height at every density (.section--page-top) */
+	line-height: 1.8; /* the bar is 75px tall on every page (.section--page-top) */
 }
 
 @media (width < 992px) {
@@ -594,8 +494,7 @@ button {
 	margin-right: 1rem;
 	padding: 1rem 0; /* with its 1.8 line height, sets the bar's 75px height: the same on every page, at every width, sticky or not */
 	font-size: 24px;
-	font-weight: calc(900 + var(--weight-shift-heading));
-	font-family: var(--font-heading);
+	font-weight: 800;
 	text-transform: uppercase;
 	text-decoration: none;
 	white-space: nowrap;
@@ -676,7 +575,7 @@ button {
 	display: block;
 	padding: 0.7rem 20px;
 	font-size: 14px;
-	font-weight: calc(600 + var(--weight-shift-body));
+	font-weight: 600;
 	text-transform: uppercase;
 	text-decoration: none;
 	color: var(--nav-fg);
@@ -929,8 +828,8 @@ button {
 }
 
 .slide_eyebrow {
-	font-size: calc(14px * var(--size-body));
-	font-weight: calc(600 + var(--weight-shift-body));
+	font-size: 15px;
+	font-weight: 600;
 	letter-spacing: 3px;
 	text-transform: uppercase;
 	color: var(--accent);
@@ -945,10 +844,9 @@ button {
 /* The title's <span> is the orange highlighted word. The first slide's title is the page's
  * <h1>; the others are <p>s with the same look (one <h1> per page, for search engines). */
 .slide_title {
-	margin: calc(1rem * var(--density)) 0 calc(1.5rem * var(--density));
-	font-size: calc(55px * var(--size-heading));
-	font-weight: calc(800 + var(--weight-shift-heading));
-	font-family: var(--font-heading);
+	margin: 13px 0 19px;
+	font-size: 61px;
+	font-weight: 800;
 	line-height: 1.2;
 	color: var(--ink);
 }
@@ -960,33 +858,33 @@ button {
 /* Below lg the text sits on the photo, so it turns white */
 @media (width < 992px) {
 	.slide_title {
-		font-size: calc(50px * var(--size-heading));
+		font-size: 55px;
 		color: #fff;
 	}
 }
 
 /* Phones: the text starts below the tie knot, and the eyebrow, the title and the button are as far
- * apart as the title's own lines (17px from baseline to the next capital letter) */
+ * apart as the title's own lines (about 18px from baseline to the next capital letter) */
 @media (width < 768px) {
 	.slide_content { padding-top: 346px; }
 
 	.slide_title {
 		margin: 0 0 7px;
-		font-size: calc(34px * var(--size-heading));
+		font-size: 37px;
 	}
 
 	.slide_title span { text-shadow: var(--shadow-text-on-photo); } /* the orange word crosses the orange tie */
 }
 
 .slide_text p:not(.slide_title) {
-	font-size: calc(20px * var(--size-body));
+	font-size: 21px;
 	line-height: 1.5;
 	color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 
 @media (width < 992px) {
 	.slide_text p:not(.slide_title) {
-		font-size: calc(23px * var(--size-body));
+		font-size: 24px;
 		color: rgba(255, 255, 255, 0.7);
 	}
 }
@@ -1023,7 +921,7 @@ button {
 
 	.slide_text { max-width: 480px; }
 
-	.slide_title { font-size: calc(44px * var(--size-heading)); }
+	.slide_title { font-size: 48px; }
 }
 
 @media (prefers-color-scheme: dark) and (width >= 1200px) {
@@ -1036,7 +934,7 @@ button {
 
 	.slide_text { max-width: 60%; }
 
-	.slide_title { font-size: calc(55px * var(--size-heading)); }
+	.slide_title { font-size: 61px; }
 }
 
 
@@ -1047,7 +945,7 @@ button {
 	/* Own stacking context and clip: removing them changes how the block is painted */
 	position: relative;
 	z-index: 0;
-	padding: calc(80px * var(--density)) 0;
+	padding: 64px 0;
 	overflow-x: hidden;
 	background: var(--bg-alt);
 }
@@ -1098,16 +996,15 @@ button {
 .stat_number {
 	display: block;
 	margin-bottom: 4px;
-	font-size: calc(30px * var(--size-heading));
-	font-weight: calc(700 + var(--weight-shift-heading));
-	font-family: var(--font-heading);
+	font-size: 33px;
+	font-weight: 800;
 	line-height: 1;
 	color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 
 .stat_label {
-	font-size: calc(15px * var(--size-body));
-	font-weight: calc(600 + var(--weight-shift-body));
+	font-size: 16px;
+	font-weight: 600;
 	text-transform: uppercase;
 	color: var(--accent);
 }
@@ -1115,12 +1012,12 @@ button {
 /* Four in a row on tablets leaves 75px for a number; "$200M+" is 122px at 30px and ran into
  * the next icon. A smaller circle, gap and number make room for it, and the label shrinks with it */
 @media (768px <= width < 992px) {
-	.stats_grid { column-gap: calc(16px * var(--density)); }
+	.stats_grid { column-gap: 13px; }
 	.stat_icon { width: 50px; height: 50px; }
 	.stat_icon .icon { font-size: 25px; }
 	.stat_text { width: calc(100% - 50px); padding-left: 10px; }
-	.stat_number { font-size: calc(24px * var(--size-heading)); }
-	.stat_label { font-size: calc(15px * var(--size-body) - 1px); } /* a step down with the number */
+	.stat_number { font-size: 26px; }
+	.stat_label { font-size: 15px; } /* a step down with the number */
 }
 
 /* About: photo on the left, intro + details on the right from lg; one column below that
@@ -1169,7 +1066,7 @@ button {
 }
 
 .about_body {
-	padding: calc(3rem * var(--density)) 0;
+	padding: 38px 0;
 }
 
 @media (width >= 992px) {
@@ -1182,12 +1079,12 @@ button {
 
 .about .section-text h1,
 .about .section-text h2 {
-	font-size: calc(34px * var(--size-heading));
+	font-size: 37px;
 }
 
 /* Label / value rows (Name, Location, ...) */
 .info-list {
-	margin: calc(2.5rem * var(--density)) 0 0;
+	margin: 32px 0 0;
 	padding: 0 0.5rem;
 }
 
@@ -1197,7 +1094,7 @@ button {
 
 .info-list > div {
 	display: flex;
-	margin-bottom: calc(10px * var(--density));
+	margin-bottom: 8px;
 }
 
 .info-list dd {
@@ -1206,13 +1103,13 @@ button {
 
 .info-list_label {
 	width: 130px;
-	font-weight: calc(600 + var(--weight-shift-body));
+	font-weight: 600;
 	color: var(--ink);
 }
 
 .info-list_value {
 	width: calc(100% - 130px);
-	font-weight: calc(600 + var(--weight-shift-body));
+	font-weight: 600;
 	color: var(--accent);
 }
 
@@ -1221,8 +1118,8 @@ button {
 .interests {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	row-gap: calc(10px * var(--density));
-	margin: calc(30px * var(--density)) 0 0;
+	row-gap: 8px;
+	margin: 24px 0 0;
 	padding: 0;
 	list-style: none;
 }
@@ -1236,7 +1133,7 @@ button {
 	.interests {
 		grid-template-columns: repeat(2, auto);
 		justify-content: center;
-		column-gap: calc(40px * var(--density));
+		column-gap: 32px;
 	}
 }
 
@@ -1264,14 +1161,14 @@ button {
 
 .interest_label {
 	padding-left: 5px;
-	font-weight: calc(600 + var(--weight-shift-body));
+	font-weight: 600;
 	color: var(--ink);
 }
 
 /* Services: grid of cards, 1 / 2 / 4 per row; from md every card is as tall as the tallest */
 .services {
 	display: grid;
-	gap: calc(30px + 30px * var(--density)) var(--gutter); /* 30px for the icon sticking out of the next card, plus the gap */
+	gap: 54px var(--gutter); /* 30px for the icon sticking out of the next card, plus the gap */
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -1287,7 +1184,7 @@ button {
 
 /* One card, with its round icon overlapping the top edge; turns orange on hover */
 .service-card {
-	padding: calc(30px * var(--density-inner));
+	padding: 27px;
 	background: var(--bg-card);
 	border-radius: 0.3rem;
 	box-shadow: var(--shadow-card);
@@ -1301,8 +1198,8 @@ button {
 	justify-content: center;
 	width: 80px;
 	height: 80px;
-	margin-top: calc(-30px - 30px * var(--density-inner)); /* sticks out 30px above the card at every density */
-	margin-bottom: calc(15px * var(--density-inner));
+	margin-top: -57px; /* the card's 27px padding, plus 30px sticking out above the card */
+	margin-bottom: 14px;
 	background: var(--accent);
 	border-radius: 50%;
 	box-shadow: var(--shadow-card);
@@ -1318,13 +1215,13 @@ button {
 
 .service-card h3 {
 	margin-bottom: 1px; /* the text follows at the paragraph's own line spacing (the 1px makes up for the title's smaller line height) */
-	font-size: calc(18px * var(--size-heading));
-	font-weight: calc(500 + var(--weight-shift-heading));
+	font-size: 20px;
+	font-weight: 600;
 }
 
-/* The card's text, a step (1px) smaller than the body text at any body size */
+/* The card's text, a step (1px) smaller than the body text */
 .service-card p {
-	font-size: calc(16px * var(--size-body) - 1px);
+	font-size: 16px;
 }
 
 /* The last block adds no margin, so the space below it is the padding alone, as at the sides */
@@ -1355,12 +1252,12 @@ button {
 
 /* Phones (one card per row): a smaller circle */
 @media (width < 768px) {
-	.services { row-gap: calc(24px + 30px * var(--density)); } /* 24px for the smaller circle sticking out */
+	.services { row-gap: 48px; } /* 24px for the smaller circle sticking out */
 
 	.service-card_icon {
 		width: 64px;
 		height: 64px;
-		margin-top: calc(-24px - 30px * var(--density-inner)); /* sticks out 24px above the card */
+		margin-top: -51px; /* sticks out 24px above the card */
 	}
 
 	.service-card_icon .icon { font-size: 32px; stroke-width: 1.5; } /* lines as thick on screen as at 40px */
@@ -1369,11 +1266,11 @@ button {
 /* The wide card under a grid of cards (the How section's process): a full row, as far below the
  * cards as they are apart; it holds a whole timeline, so it doesn't turn orange on hover */
 .service-card--wide {
-	margin-top: calc(30px + 30px * var(--density));
+	margin-top: 54px;
 }
 
 @media (width < 768px) {
-	.service-card--wide { margin-top: calc(24px + 30px * var(--density)); }
+	.service-card--wide { margin-top: 48px; }
 }
 
 /* The How section's cards: two per row from md, instead of four from lg */
@@ -1388,7 +1285,7 @@ button {
 .process {
 	--process-gap: 20px; /* between the six columns; the bars use the same grid, so they line up */
 	--dot: 32px; /* the numbered circles on the timeline */
-	margin-top: calc(30px * var(--density-inner)); /* below the card's title */
+	margin-top: 27px; /* below the card's title */
 }
 
 .process h3 {
@@ -1397,7 +1294,7 @@ button {
 
 .process p {
 	margin: 0;
-	font-size: calc(16px * var(--size-body) - 1px);
+	font-size: 16px;
 }
 
 .process_stages,
@@ -1422,8 +1319,8 @@ button {
 	justify-content: center;
 	width: var(--dot);
 	height: var(--dot);
-	font-size: calc(14px * var(--size-body));
-	font-weight: calc(700 + var(--weight-shift-body));
+	font-size: 15px;
+	font-weight: 700;
 	line-height: 1;
 	color: var(--icon-on-accent);
 	background: var(--accent);
@@ -1432,9 +1329,9 @@ button {
 
 .process_stage h3 {
 	margin: 0 0 1px; /* the text follows at the same spacing as in the cards */
-	font-size: calc(18px * var(--size-heading)); /* the cards' title size and weight */
-	font-weight: calc(500 + var(--weight-shift-heading));
-	line-height: var(--leading-heading);
+	font-size: 20px; /* the cards' title size and weight */
+	font-weight: 600;
+	line-height: 1.4;
 	color: var(--ink);
 }
 
@@ -1446,7 +1343,7 @@ button {
 	gap: 0.3em;
 	height: 28px;
 	padding: 0 14px;
-	font-size: calc(14px * var(--size-body));
+	font-size: 15px;
 	line-height: 1;
 	white-space: nowrap;
 	color: var(--bg-card);
@@ -1458,7 +1355,7 @@ button {
 .process_bar_time::after { content: ")"; }
 
 .process_bar strong {
-	font-weight: calc(700 + var(--weight-shift-body));
+	font-weight: 700;
 }
 
 .process_bar--opportunity { background: var(--plan-opportunity); }
@@ -1473,8 +1370,8 @@ button {
 
 .process_plan h3 {
 	margin-bottom: 4px;
-	font-size: calc(18px * var(--size-heading)); /* the cards' title size and weight */
-	font-weight: calc(500 + var(--weight-shift-heading));
+	font-size: 20px; /* the cards' title size and weight */
+	font-weight: 600;
 }
 
 .process_plan--opportunity h3 { color: var(--plan-opportunity); }
@@ -1483,7 +1380,7 @@ button {
 
 .process .process_time {
 	margin-top: 4px;
-	font-weight: calc(600 + var(--weight-shift-body));
+	font-weight: 600;
 	color: var(--ink);
 }
 
@@ -1501,7 +1398,7 @@ button {
 	}
 
 	.process_stage {
-		padding-top: calc(var(--dot) + 10px * var(--density));
+		padding-top: calc(var(--dot) + 8px);
 		padding-right: 4px;
 	}
 
@@ -1535,7 +1432,7 @@ button {
 
 	.process_bars {
 		row-gap: 6px;
-		margin-top: calc(20px * var(--density));
+		margin-top: 16px;
 	}
 
 	.process_bars .process_bar--opportunity { grid-column: 1 / span 2; }
@@ -1550,8 +1447,8 @@ button {
  * without brackets, in the bar's colour */
 @media (768px <= width < 992px) {
 	.process { --process-gap: 14px; }
-	.process_stage h3 { font-size: calc(14px * var(--size-heading)); }
-	.process_stage p { font-size: calc(14px * var(--size-body)); }
+	.process_stage h3 { font-size: 15px; }
+	.process_stage p { font-size: 15px; }
 
 	.process_bar--opportunity { position: relative; }
 
@@ -1571,7 +1468,7 @@ button {
 
 	.process_stages {
 		display: grid;
-		row-gap: calc(20px * var(--density));
+		row-gap: 16px;
 	}
 
 	.process_stage {
@@ -1584,7 +1481,7 @@ button {
 	}
 
 	.process_stage h3 {
-		margin-top: calc((var(--dot) - var(--leading-heading) * 1em) / 2); /* its first line level with the circle */
+		margin-top: calc((var(--dot) - 1.4em) / 2); /* its first line level with the circle */
 	}
 
 	.process_stage::before {
@@ -1592,7 +1489,7 @@ button {
 		position: absolute;
 		left: calc(var(--dot) / 2 - 1px);
 		top: var(--dot);
-		bottom: calc(-20px * var(--density)); /* down to the next stage's circle */
+		bottom: -16px; /* down to the next stage's circle */
 		width: 2px;
 		background: var(--accent);
 	}
@@ -1618,8 +1515,8 @@ button {
 
 	.process_plans {
 		display: grid;
-		row-gap: calc(30px * var(--density));
-		margin-top: calc(3rem * var(--density));
+		row-gap: 24px;
+		margin-top: 38px;
 		container-type: inline-size; /* the titles' size follows its width (cqi) */
 	}
 
@@ -1636,13 +1533,13 @@ button {
 	.process_plan h3 {
 		flex-basis: 100%;
 		margin-bottom: 0;
-		font-size: min(calc(18px * var(--size-heading)), 6cqi);
+		font-size: min(20px, 6cqi);
 		white-space: nowrap;
 	}
 
 	.process .process_plan .process_time {
 		margin: 8px 0 0 auto;
-		font-size: calc(14px * var(--size-body));
+		font-size: 15px;
 		white-space: nowrap;
 	}
 
@@ -1666,8 +1563,8 @@ button {
 		justify-content: center;
 		width: 20px;
 		height: 20px;
-		font-size: calc(10px * var(--size-body));
-		font-weight: calc(700 + var(--weight-shift-body));
+		font-size: 11px;
+		font-weight: 700;
 		line-height: 1;
 		color: var(--text);
 		border: 1.5px solid color-mix(in srgb, var(--text) 45%, transparent);
@@ -1727,7 +1624,7 @@ button {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
 	align-items: center;
-	gap: calc(3rem * var(--density)) var(--gutter);
+	gap: 38px var(--gutter);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -1779,7 +1676,7 @@ button {
 @media (width >= 768px) {
 	.clients {
 		grid-template-columns: repeat(12, 1fr);
-		row-gap: calc(4.5rem * var(--density));
+		row-gap: 58px;
 		padding-top: 1rem;
 	}
 
@@ -1828,8 +1725,8 @@ button {
 }
 
 .clients_more {
-	margin: calc(4.5rem * var(--density)) 0 0;
-	font-size: calc(15px * var(--size-body));
+	margin: 58px 0 0;
+	font-size: 16px;
 }
 
 /* Call to action: orange band with text and photo */
@@ -1843,13 +1740,13 @@ button {
 }
 
 .cta h2 {
-	font-size: calc(34px * var(--size-heading));
-	font-weight: calc(600 + var(--weight-shift-heading));
+	font-size: 37px;
+	font-weight: 700;
 	color: var(--on-accent);
 }
 
 @media (width < 768px) {
-	.cta h2 { font-size: calc(28px * var(--size-heading)); }
+	.cta h2 { font-size: 31px; }
 }
 
 /* Text 8/12 + photo 4/12 with a gutter between them; on phones the photo goes under the text */
@@ -1866,7 +1763,7 @@ button {
 .cta_text {
 	align-self: center;
 	width: 100%;
-	padding: calc(1.5rem * var(--density)) 0;
+	padding: 19px 0;
 }
 
 .cta_text p:last-child {
@@ -1901,7 +1798,7 @@ button {
 .not-found .about_photo img { object-position: center top; }
 
 /* One column: a little wider crop than About's 4:5, and smaller than the full width and centred, so
- * the photo doesn't fill half the screen. The 96px gap below the menu bar comes from .section--page-top */
+ * the photo doesn't fill half the screen. The 77px gap below the menu bar comes from .section--page-top */
 @media (width < 992px) {
 	.not-found .about_photo {
 		justify-self: center;
@@ -1909,7 +1806,7 @@ button {
 		aspect-ratio: 1 / 1;
 	}
 
-	.not-found .about_body { padding-bottom: 0; } /* .section--page-top's 96px is the gap above the footer */
+	.not-found .about_body { padding-bottom: 0; } /* .section--page-top's 77px is the gap above the footer */
 }
 
 /* From lg the section fills the window below the 75px menu bar (which lies over the page),
@@ -1961,26 +1858,26 @@ button {
 }
 
 .legal h1 {
-	margin-bottom: calc(1.5rem * var(--density));
-	font-weight: calc(600 + var(--weight-shift-heading));
+	margin-bottom: 19px;
+	font-weight: 700;
 }
 
 .legal h2 {
-	margin: calc(2.5rem * var(--density)) 0 calc(0.75rem * var(--density));
-	font-size: calc(22px * var(--size-heading));
-	font-weight: calc(600 + var(--weight-shift-heading));
+	margin: 32px 0 10px;
+	font-size: 24px;
+	font-weight: 700;
 }
 
 @media (width < 768px) {
-	.legal h1 { font-size: calc(28px * var(--size-heading)); }
+	.legal h1 { font-size: 31px; }
 }
 
 .legal li {
-	margin-bottom: calc(0.5rem * var(--density));
+	margin-bottom: 6px;
 }
 
 .legal strong {
-	font-weight: calc(600 + var(--weight-shift-body));
+	font-weight: 600;
 }
 
 .legal_details {
@@ -1988,11 +1885,11 @@ button {
 }
 
 .legal_details div {
-	margin-bottom: calc(1rem * var(--density));
+	margin-bottom: 13px;
 }
 
 .legal_details dt {
-	font-weight: calc(600 + var(--weight-shift-body));
+	font-weight: 600;
 	color: var(--ink);
 }
 
@@ -2023,9 +1920,9 @@ button {
 	/* Own stacking context: removing it changes how the footer is painted */
 	position: relative;
 	z-index: 0;
-	padding: calc(16px * var(--density-inner)) 0;
+	padding: 14px 0;
 	/* Shrinks on the narrowest phones, so the line still fits at 320px */
-	font-size: calc(clamp(12px, 3.75vw, 14px) * var(--size-body));
+	font-size: clamp(13px, 4vw, 15px);
 	color: rgba(255, 255, 255, 0.7);
 	background: var(--bg-footer);
 }
@@ -2168,7 +2065,7 @@ html:has(.contact-modal[open]) {
 
 .contact-modal_card {
 	position: relative;
-	padding: calc(40px * var(--density-inner));
+	padding: 36px;
 }
 
 @media (width < 576px) {
@@ -2210,14 +2107,14 @@ html:has(.contact-modal[open]) {
 }
 
 .contact-modal h2 {
-	margin-bottom: calc(0.75rem * var(--density-inner));
+	margin-bottom: 11px;
 	padding-right: 40px; /* clear of the close button */
-	font-size: calc(30px * var(--size-heading));
-	font-weight: calc(600 + var(--weight-shift-heading));
+	font-size: 33px;
+	font-weight: 700;
 }
 
 @media (width < 576px) {
-	.contact-modal h2 { font-size: calc(26px * var(--size-heading)); }
+	.contact-modal h2 { font-size: 29px; }
 }
 
 .contact-modal h2:focus {
@@ -2226,7 +2123,7 @@ html:has(.contact-modal[open]) {
 
 /* Thank-you panel shown after the message is sent */
 .contact-done p {
-	margin-bottom: calc(1.5rem * var(--density-inner));
+	margin-bottom: 22px;
 }
 
 .contact-form_trap {
@@ -2235,14 +2132,14 @@ html:has(.contact-modal[open]) {
 
 /* Label above a full-width input */
 .contact-form_field {
-	margin-bottom: calc(1.25rem * var(--density-inner));
+	margin-bottom: 18px;
 }
 
 .contact-form_field label {
 	display: block;
 	margin-bottom: 0.35rem;
-	font-size: calc(14px * var(--size-body));
-	font-weight: calc(600 + var(--weight-shift-body));
+	font-size: 15px;
+	font-weight: 600;
 	color: var(--ink);
 }
 
@@ -2253,7 +2150,7 @@ html:has(.contact-modal[open]) {
 	margin: 0;
 	padding: 0.75rem 1rem;
 	font-family: inherit;
-	font-size: max(16px, 16px * var(--size-body)); /* 16px or more, so iPhones don't zoom in on focus */
+	font-size: 17px; /* 16px or more, so iPhones don't zoom in on focus */
 	line-height: 1.5;
 	color: var(--ink);
 	background: var(--bg);
@@ -2278,7 +2175,7 @@ html:has(.contact-modal[open]) {
 
 .contact-form_error {
 	padding: 0.75rem 1rem;
-	font-size: calc(14px * var(--size-body));
+	font-size: 15px;
 	color: var(--ink);
 	background: color-mix(in srgb, var(--danger) 12%, transparent);
 	border-left: 3px solid var(--danger);

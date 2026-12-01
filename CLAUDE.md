@@ -28,10 +28,9 @@ impressum/, privacy/   legal pages, each an index.html served at /impressum/ and
 quick-call/       booking page with the Cal.com calendar, built like the legal pages; linked from nowhere (see "Booking page")
 css/style.css     all styles (fonts and theme variables at the top)
 js/main.js        all behaviour (no dependencies)
-css/lab.css, js/lab.js   design lab panel, next-gen branch only (see "Design lab")
-fonts/            Poppins, self-hosted (woff2, Latin and Latin Extended subsets)
+fonts/            Rethink Sans, self-hosted (variable woff2, Latin and Latin Extended subsets)
 images/           photos, favicons, link-preview image (og.jpg), diagram, client logos
-licenses/         licences of the Poppins font and the Tabler icons
+licenses/         licences of the Rethink Sans font and the Tabler icons
 llms.txt, index.html.md   plain-text and Markdown versions of the page for LLMs
 robots.txt, sitemap.xml, site.webmanifest, CNAME
 .editorconfig, .gitattributes   formatting rules: tabs, LF line endings, final newline
@@ -63,7 +62,8 @@ There is no template or build step, so some things exist in several files. Chang
 
 ## Styling conventions
 
-- **Theme values** (colours, fonts, weights, font sizes, line heights, spacing density, card shadow, gutter) are CSS variables in `:root` at the top of `style.css`. Change the accent colour there, for example. A colour used in more than one place gets a variable too, even when it is the same in both themes.
+- **Theme values** (colours, the font, card shadow, gutter) are CSS variables in `:root` at the top of `style.css`. Change the accent colour there, for example. A colour used in more than one place gets a variable too, even when it is the same in both themes.
+- **Font**: Rethink Sans for all text, headings included (`--font`). It is a variable font, self-hosted in `fonts/` as one woff2 per subset that holds every weight from 400 to 800, so any weight in that range works; nothing heavier exists, so don't write 900. Pages preload the Latin subset. Sizes, weights and line heights are written out in each rule.
 - **Dark mode** follows the visitor's device setting (`prefers-color-scheme`); there is no switch on the page. The dark values override the same variables in the `@media (prefers-color-scheme: dark)` block right below `:root`, so components only use the variables (`--ink`, `--on-accent`, `--bg-card`, …) instead of hard-coded `#000`/`#fff`. The few fixed colours are the same in both themes on purpose: white text and dots on the hero photos, the black menu bar on phones, the white icon circle with its black icon on a hovered service card and the light footer text. The line icons in the orange circles are white in the light theme and black in the dark one. A few image-specific tweaks sit next to their components: on desktop the hero photo is narrower and starts below the nav, so the light title sits on the grey page instead of the light wall in the photo, and the About and 404 photos are dimmed slightly. `images/pricing-cycle.svg` and the client logos carry their own dark colours in a `<style>` block, and the booking calendar gets its dark colours from its embed snippet (see "Booking page"). Every dark text colour pair passes WCAG AA (4.5:1). A `darkreader-lock` meta tag stops the Dark Reader extension darkening the page a second time.
 - **Class names** describe what a thing is: `block`, `block_part`, `block--variant` (e.g. `service-card`, `service-card_icon`, `btn--primary`).
 - **State classes** set by JavaScript start with `is-` (`is-sticky`, `is-visible`, `is-leaving`, `is-open`, `is-animating`, `is-active`, `is-revealed`).
@@ -103,7 +103,7 @@ There is no template or build step, so some things exist in several files. Chang
 
 Link it from the menu by adding an `<li>` to `.site-nav_list` with `href="#my-section"` (on every page, see "Copies to keep in sync"). Menu links scroll smoothly to the section and stop just below the sticky navbar.
 
-On a page without a hero photo (the legal and booking pages, and `404.html`), the first section also gets `section--page-top`: it keeps the same 96px gap below the menu bar and above the footer at every width. From 992px the bar lies over the top of the page, so the rule adds the bar's 75px height; if the menu bar's height changes, change that number too (it also appears in the dark hero photo's height and the 404 layout). `404.html` uses it only below 992px: from there its photo and text are centred in the window instead.
+On a page without a hero photo (the legal and booking pages, and `404.html`), the first section also gets `section--page-top`: it keeps the same 77px gap below the menu bar and above the footer at every width. From 992px the bar lies over the top of the page, so the rule adds the bar's 75px height; if the menu bar's height changes, change that number too (it also appears in the dark hero photo's height and the 404 layout). `404.html` uses it only below 992px: from there its photo and text are centred in the window instead.
 
 ### Service card
 
@@ -155,7 +155,7 @@ Below 992px the photo fills the full width, and `style.css` shifts it so the per
 
 ### Footer
 
-Every page has the same footer, on one line at every width: the copyright on the left, the legal links on the right. Below 373px the text shrinks a little (to 12px at 320px wide) so the line still fits.
+Every page has the same footer, on one line at every width: the copyright on the left, the legal links on the right. Below 375px the text shrinks a little (to 13px at 325px wide and below) so the line still fits.
 
 ```html
 <footer class="site-footer">
@@ -213,19 +213,6 @@ An icon that looks off-centre although it is centred gets an offset `viewBox` in
 
 Don't mix in icons from other sets (Font Awesome, Flaticon, …): that's how the page ended up with three different styles before.
 
-## Design lab (next-gen branch only)
-
-The `next-gen` branch is for trying a redesign. `js/lab.js` adds a floating panel to every page (top right, below the menu bar; × hides it to a round "Aa" button) with drop-downs for the heading font, weight and size, the body font, weight and size, and the density. The live site's values are marked "(current)", and with every option on "current" the pages are identical to `dev`. Choices and the hidden state are remembered in `localStorage` across reloads and pages; Reset goes back to the live values. The buttons 1–4 under the title apply saved profiles (`PROFILES` in `js/lab.js`); a profile's button stays highlighted while every setting matches it.
-
-The panel only sets the variables at the top of `style.css`:
-
-- `--font` (body) and `--font-heading` (headings, hero titles, the big numbers and the logo). Poppins is self-hosted; the other candidates load from Google Fonts when picked, only on this branch. A font that wins gets self-hosted before release.
-- `--weight-shift-body` and `--weight-shift-heading`: added to every weight in the stylesheet, so the panel picks the section titles' weight (600 today) or the copy's (400) and every other heading or label moves by the same step.
-- `--size-heading` and `--size-body` multiply every font size: the panel picks the section titles' size (40px on desktop today) or the copy's (16px), and every other heading or text size scales by the same factor. Icons, the logo and the menu links keep their size; the contact form's fields never go below 16px, so iPhones don't zoom in.
-- `--density` scales the space around and between blocks (section padding, margins, gaps, `--gutter`); `--density-inner`, half as strong, the padding inside cards, buttons, the footer and the contact dialog. `--leading` and `--leading-heading` are the line heights that each density step changes a little. The menu bar and the hero layout don't scale: other rules depend on their sizes, so the bar also keeps a fixed line height.
-
-`css/lab.css` and `js/lab.js`, their two lines in each `.html` page (marked "design lab, next-gen branch only") and this section never go to `master`.
-
 ## Behaviour (js/main.js)
 
 | Hook | What it does |
@@ -252,6 +239,7 @@ The panel only sets the variables at the top of `style.css`:
 
   Keep a result only if it is smaller and renders identically.
 - **Originals** (full-size photos, design files, logo sources) stay in the git-ignored `src/`, not in the repo.
+- **The diagram's words are outlines.** `pricing-cycle.svg` is shown with `<img>`, which can't use the page's fonts, so its six labels are paths drawn from Rethink Sans ExtraBold (800), not text (the `alt` text carries the words). To change one, outline it again from the font in `src/fonts/` (`src/fonts/outline-diagram-labels.py` is the script that did it, with fontTools and uharfbuzz) and keep the label's `fill`, so its dark colour still applies.
 
 ## Search engines and link previews
 
@@ -266,7 +254,7 @@ There is no test suite. Before calling a change done, check it in the built-in b
 
 - Widths on both sides of each breakpoint (e.g. 375, 767/768, 991/992, 1199/1200 and 1440px), in light and dark mode, and once with "reduce motion" on.
 - The slider (autoplay, dots, swipe), the sticky navbar, the mobile menu, the counters, the reveal animations and the contact dialog (open, Esc, send).
-- `404.html` (from 992px the photo and text centred between menu bar and footer, the head never cropped, also in a short window; below that the smaller square photo, centred, under the same 96px gap as the other pages), `impressum/index.html`, `privacy/index.html` and `quick-call/index.html` (the calendar loads, in both themes), and that the console shows no errors and no request returns 404.
+- `404.html` (from 992px the photo and text centred between menu bar and footer, the head never cropped, also in a short window; below that the smaller square photo, centred, under the same 77px gap as the other pages), `impressum/index.html`, `privacy/index.html` and `quick-call/index.html` (the calendar loads, in both themes), and that the console shows no errors and no request returns 404.
 - For a change that touches painting, stacking or transforms, compare screenshots before and after.
 
 Report what you checked, and anything you couldn't.
