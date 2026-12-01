@@ -7,7 +7,7 @@
  *   3. Mobile menu        [data-nav-toggle]
  *   4. Sticky navbar      [data-nav]
  *   5. Scroll trigger     whenVisible(), used by the counters and reveal
- *   6. Counters           [data-counters], [data-count]
+ *   6. Counters           [data-counters], [data-count], [data-count-done]
  *   7. Shuffle            [data-shuffle]
  *   8. Reveal             .reveal
  *   9. Contact form       [data-contact], [data-contact-modal]
@@ -84,6 +84,16 @@
 		// The slide (0 … count - 1) that items[index] shows
 		const current = () => ((index % count) + count) % count;
 
+		// If items[index] is a clone, point index at the matching original instead; returns
+		// whether it changed. Runs after every move: a move cut short (resize, swipe) never fires
+		// transitionend, and without this the next moves would run off the end of the track
+		const settle = () => {
+			if (index >= 2 * count) index -= count;
+			else if (index < count) index += count;
+			else return false;
+			return true;
+		};
+
 		// Shift the track to px over speed ms (0 = at once)
 		const setOffset = (px, speed) => {
 			track.style.transition = speed ? speed / 1000 + 's' : '0s';
@@ -113,6 +123,7 @@
 
 		// Size the track and items to the slider's width
 		const layout = () => {
+			settle(); // the instant move below cancels a move in progress
 			width = root.clientWidth;
 			track.style.width = items.length * width + 'px';
 			items.forEach((item) => { item.style.width = width + 'px'; });
@@ -136,13 +147,7 @@
 		// Once a move lands on a clone, jump to the matching original
 		track.addEventListener('transitionend', (e) => {
 			if (e.target !== track) return; // ignore transitions inside the slides
-			if (index >= 2 * count) {
-				index -= count;
-				move(0);
-			} else if (index < count) {
-				index += count;
-				move(0);
-			}
+			if (settle()) move(0);
 		});
 
 		// Autoplay: move on every DELAY ms, except while hovered or while the tab is hidden
@@ -180,6 +185,7 @@
 			if (!dragging && Math.abs(mx) > DRAG_MIN && Math.abs(mx) > Math.abs(my)) {
 				dragging = true;
 				clearTimeout(timer);
+				settle(); // the drag below cancels a move in progress
 			}
 			if (!dragging) return;
 			dx = mx;
@@ -328,7 +334,8 @@
 
 	/* 6. Counters ---------------------------------------------------------
 	 * Once a [data-counters] section scrolls into view, each [data-count] number in it
-	 * counts up from 0 over DURATION ms.
+	 * counts up from 0 over DURATION ms. A [data-count-done] element beside it (the "+" in
+	 * "$200M+") stays hidden until the count has finished.
 	 */
 
 	const counters = () => {
@@ -343,6 +350,7 @@
 				const progress = Math.min((time - start) / DURATION, 1);
 				el.textContent = format(Math.floor(target * progress));
 				if (progress < 1) requestAnimationFrame(step);
+				else $$('[data-count-done]', el.parentElement).forEach((done) => { done.hidden = false; });
 			};
 			requestAnimationFrame(step);
 		};

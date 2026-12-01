@@ -28,9 +28,9 @@ impressum/, privacy/   legal pages, each an index.html served at /impressum/ and
 quick-call/       booking page with the Cal.com calendar, built like the legal pages; linked from nowhere (see "Booking page")
 css/style.css     all styles (fonts and theme variables at the top)
 js/main.js        all behaviour (no dependencies)
-fonts/            Poppins, self-hosted (woff2, Latin and Latin Extended subsets)
+fonts/            Rethink Sans, self-hosted (variable woff2, Latin and Latin Extended subsets)
 images/           photos, favicons, link-preview image (og.jpg), diagram, client logos
-licenses/         licences of the Poppins font and the Tabler icons
+licenses/         licences of the Rethink Sans font and the Tabler icons
 llms.txt, index.html.md   plain-text and Markdown versions of the page for LLMs
 robots.txt, sitemap.xml, site.webmanifest, CNAME
 .editorconfig, .gitattributes   formatting rules: tabs, LF line endings, final newline
@@ -50,19 +50,21 @@ src/              local only (git-ignored): design sources, original photos, the
 - **Cache rule** (Caching → Cache Rules): when the query string contains `v=`, or the URI path starts with `/fonts/`, set Edge TTL and Browser TTL to 1 year. Versioned CSS/JS and the fonts never change under the same URL. When the URI path starts with `/images/`, use 30 days; image names aren't versioned, so after a minor update some visitors see the old image for up to 30 days.
 - **Response header rule** (Rules → Transform Rules → Modify Response Header): when the URI path equals `/index.html.md`, set `Link` to `<https://yourpricing.pro/>; rel="canonical"`, so search engines treat the Markdown copy as a duplicate of the page instead of indexing it on its own (LLM crawlers can still read it).
 - **Response header rule** (same place): when the URI path is in `/404.html`, `/impressum/`, `/impressum/index.html`, `/privacy/`, `/privacy/index.html`, `/quick-call/` or `/quick-call/index.html`, set `X-Robots-Tag` to `noindex`. A backup for the pages' own `noindex` meta tag. Don't block these pages in `robots.txt` instead: a crawler that can't fetch a page never sees its `noindex`, and may list the bare URL anyway.
+- **Email Address Obfuscation** (Security → Settings, formerly Scrape Shield) stays off. It rewrites every `mailto:` link to a `/cdn-cgi/l/email-protection` URL that crawlers report as a 404, shows "[email protected]" to anyone without JavaScript (LLM crawlers, the Impressum's readers) and adds a Cloudflare script to the pages. It hides nothing anyway: the address is in plain text in the JSON-LD, `llms.txt` and `index.html.md`.
 
 ## Copies to keep in sync
 
 There is no template or build step, so some things exist in several files. Change every copy in the same commit.
 
 - **Content.** The services, facts and contact details appear in four places: the page itself, the JSON-LD block in `<head>` (structured data for Google and Bing: who Pavel is, the business, the services), `index.html.md` and `llms.txt`.
-- **Menu and footer** are copied into every `.html` page: `index.html`, `404.html`, `impressum/index.html`, `privacy/index.html`, `quick-call/index.html`, and any page added later, which gets the same menu and footer. The footer markup is identical in all of them (see "Footer"). The menu bar on every page but `index.html` has one extra class, `site-nav--shadow`: with no hero photo under it, the bar casts its shadow from the top of the page on desktop in light mode, as it does on the home page once it sticks.
+- **Menu and footer** are copied into every `.html` page: `index.html`, `404.html`, `impressum/index.html`, `privacy/index.html`, `quick-call/index.html`, and any page added later, which gets the same menu and footer. The footer markup is identical in all of them (see "Footer"). The menu bar is 75px tall on every page, at every width and in every state (at the top of the page, sticky, light, dark): its height comes from the brand link's padding alone, so don't give the bar or the sticky bar padding of their own. On `index.html` the menu has no Home link (the logo leads to the top of the page); every other page lists Home first. The menu bar on every page but `index.html` has one extra class, `site-nav--shadow`: with no hero photo under it, the bar casts its shadow from the top of the page on desktop in light mode, as it does on the home page once it sticks.
 - **Links** are the same on every page: relative, written from the site's root. The legal and booking pages sit one folder down, so a `<base href="../">` points them back at the root, and each has a `<link rel="canonical">` to its address with the trailing slash. Because GitHub Pages serves `404.html` at any depth, its links start from a `<base href="/">`, which a small inline script points at the file's own folder when the page is opened by name (a local server in a subfolder). `404.html` must stay at the root under that name, or GitHub Pages won't use it.
 
 ## Styling conventions
 
-- **Theme values** (colours, font, card shadow, gutter) are CSS variables in `:root` at the top of `style.css`. Change the accent colour there, for example. A colour used in more than one place gets a variable too, even when it is the same in both themes (`--icon-on-accent`).
-- **Dark mode** follows the visitor's device setting (`prefers-color-scheme`); there is no switch on the page. The dark values override the same variables in the `@media (prefers-color-scheme: dark)` block right below `:root`, so components only use the variables (`--ink`, `--on-accent`, `--bg-card`, …) instead of hard-coded `#000`/`#fff`. The few fixed colours are the same in both themes on purpose: white text and dots on the hero photos, the black menu bar on phones, the white icon circle on a hovered service card and the light footer text. A few image-specific tweaks sit next to their components: on desktop the hero photo is narrower and starts below the nav, so the light title sits on the grey page instead of the light wall in the photo, and the About and 404 photos are dimmed slightly. `images/pricing-cycle.svg` and the client logos carry their own dark colours in a `<style>` block, and the booking calendar gets its dark colours from its embed snippet (see "Booking page"). Every dark text colour pair passes WCAG AA (4.5:1). A `darkreader-lock` meta tag stops the Dark Reader extension darkening the page a second time.
+- **Theme values** (colours, the font, card shadow, gutter) are CSS variables in `:root` at the top of `style.css`. Change the accent colour there, for example. A colour used in more than one place gets a variable too, even when it is the same in both themes.
+- **Font**: Rethink Sans for all text, headings included (`--font`). It is a variable font, self-hosted in `fonts/` as one woff2 per subset that holds every weight from 400 to 800, so any weight in that range works; nothing heavier exists, so don't write 900. Pages preload the Latin subset. Sizes, weights and line heights are written out in each rule.
+- **Dark mode** follows the visitor's device setting (`prefers-color-scheme`); there is no switch on the page. The dark values override the same variables in the `@media (prefers-color-scheme: dark)` block right below `:root`, so components only use the variables (`--ink`, `--on-accent`, `--bg-card`, …) instead of hard-coded `#000`/`#fff`. The few fixed colours are the same in both themes on purpose: white text and dots on the hero photos, the black menu bar on phones, the white icon circle with its black icon on a hovered service card and the light footer text. The line icons in the orange circles are white in the light theme and black in the dark one. A few image-specific tweaks sit next to their components: on desktop the hero photo is narrower and starts below the nav, so the light title sits on the grey page instead of the light wall in the photo, and the About and 404 photos are dimmed slightly. `images/pricing-cycle.svg` and the client logos carry their own dark colours in a `<style>` block, and the booking calendar gets its dark colours from its embed snippet (see "Booking page"). Every dark text colour pair passes WCAG AA (4.5:1). A `darkreader-lock` meta tag stops the Dark Reader extension darkening the page a second time.
 - **Class names** describe what a thing is: `block`, `block_part`, `block--variant` (e.g. `service-card`, `service-card_icon`, `btn--primary`).
 - **State classes** set by JavaScript start with `is-` (`is-sticky`, `is-visible`, `is-leaving`, `is-open`, `is-animating`, `is-active`, `is-revealed`).
 - **JavaScript hooks** are `data-` attributes, so restyling never breaks behaviour.
@@ -74,7 +76,7 @@ There is no template or build step, so some things exist in several files. Chang
 
 ## Markup conventions
 
-- **Semantic elements**: repeated items are lists (`<ul>`/`<li>`: services, stats, interests, client logos), name/value pairs are a `<dl>` (the About details), the contact form is a `<dialog>`.
+- **Semantic elements**: repeated items are lists (`<ul>`/`<li>`: services and the How section's cards, stats, interests, client logos), name/value pairs are a `<dl>` (the About details), the contact form is a `<dialog>`.
 - **Images**: every `<img>` has `width` and `height` (the file's pixel size, so the browser reserves the space) and `decoding="async"`. Only the client logos have `loading="lazy"`: a jump to Contact must not show the CTA photo or the diagram late.
 - **Links**: no `www.` in any URL (`https://linkedin.com/in/pavstor/`). Email links are plain `mailto:info@yourpricing.pro` with a prefilled subject.
 - **IDs** are only for menu anchors (`…-section`, which are also shared links, so don't rename them), form labels and `aria-controls`/`aria-labelledby` targets. Styling uses classes, behaviour uses `data-` attributes.
@@ -97,13 +99,15 @@ There is no template or build step, so some things exist in several files. Chang
 </section>
 ```
 
+**Even padding**: every section has the same space above its first block as below its last one. The last block in a section's container, and its own last child, get no bottom margin (one rule in `style.css` does that), and rows of repeated items (stats, service cards, interests) are spaced with a grid's `row-gap`, not a margin on each item, so the last row adds nothing either. Space a new block or list the same way. The open menu on phones follows the same rule: as much space under the last link as above the brand.
+
 Link it from the menu by adding an `<li>` to `.site-nav_list` with `href="#my-section"` (on every page, see "Copies to keep in sync"). Menu links scroll smoothly to the section and stop just below the sticky navbar.
 
-On a page without a hero photo (the legal and booking pages, and `404.html`), the first section also gets `section--page-top`: it keeps the same 96px gap below the menu bar at every width. From 992px the bar lies over the top of the page, so the rule adds the bar's 82px height; if the menu bar's height changes, change that number too. `404.html` uses it only below 992px: from there its photo and text are centred in the window instead.
+On a page without a hero photo (the legal and booking pages, and `404.html`), the first section also gets `section--page-top`: it keeps the same 77px gap below the menu bar and above the footer at every width. From 992px the bar lies over the top of the page, so the rule adds the bar's 75px height; if the menu bar's height changes, change that number too (it also appears in the dark hero photo's height and the 404 layout). `404.html` uses it only below 992px: from there its photo and text are centred in the window instead.
 
 ### Service card
 
-Add another card inside `.services` (the grid places 1 / 2 / 4 per row automatically and, from 768px, makes every card as tall as the tallest one):
+Add another card inside `.services` (the grid places 1 / 2 / 4 per row automatically and, from 768px, makes every card as tall as the tallest one; below 768px the circle is smaller):
 
 ```html
 <li class="service-card">
@@ -127,6 +131,8 @@ Add inside the `.stats_grid` list. The number counts up from 0 to `data-count`. 
 </li>
 ```
 
+A number with text around it, like `$200M+`, keeps that text outside the counting span, in a wrapper hidden from screen readers. Text that should only appear once the count has finished (the `+`, so it never reads "$34M+") goes in a `hidden` span with `data-count-done`: `<span aria-hidden="true">$<span data-count="200">0</span>M<span data-count-done hidden>+</span></span><span class="visually-hidden">$200M+</span>`.
+
 ### Client logo
 
 Add an `<li>` inside `.clients`. Logos are made from the companies' official files (sources and brand rules in `src/clients/SOURCES.md`), cropped to the artwork in `images/clients/`. Each logo is one SVG that carries its own dark colours in a `<style>` block, like `pricing-cycle.svg`:
@@ -149,7 +155,7 @@ Below 992px the photo fills the full width, and `style.css` shifts it so the per
 
 ### Footer
 
-Every page has the same footer, on one line at every width: the copyright on the left, the legal links on the right. Below 373px the text shrinks a little (to 12px at 320px wide) so the line still fits.
+Every page has the same footer, on one line at every width: the copyright on the left, the legal links on the right. Below 375px the text shrinks a little (to 13px at 325px wide and below) so the line still fits.
 
 ```html
 <footer class="site-footer">
@@ -181,6 +187,14 @@ Pages that can be shorter than the window (`404.html`, `impressum/index.html`, `
 - `forwardQueryParams` passes the page's query string on, so `quick-call/?name=Jane%20Doe&email=jane@example.com` opens the booking form already filled in.
 - `.booking_calendar` keeps 600px free while the calendar loads, so the footer doesn't jump. Without JavaScript a `<noscript>` link to the same event on cal.com shows instead.
 
+### How card
+
+The How section uses the same service cards, each with its own icon (none repeats an icon from the What section), in `<ul class="services services--two">`: two per row from 768px instead of four from 992px, one on phones. Add one with the service-card markup above; the title is the point's first sentence, without the full stop. Keep the list in step with `index.html.md` (see "Copies to keep in sync").
+
+### Process timeline (How section)
+
+Under the How cards, a full-width card (`service-card service-card--wide`, titled "The roadmap", with the route icon) holds `.process`, which shows the six stages of a project on a timeline, each numbered in an orange circle on the line, which runs on past the last stage and ends in an arrowhead (a CSS chevron), and, below it, the three ways to engage (Opportunity definition, Ready-to-launch pricing, Complete strategic pricing cycle) as bars covering the stages each one includes, each with its name and length inside ("**Opportunity definition** (4–6 weeks)"; the brackets come from CSS). On tablets (768–991px) the opportunity definition's bar only fits its name, so its length stands just after the bar, in the bar's colour and without brackets. From 768px the line and its numbered circles run along the top, each stage's title right under its number, and the stages and the bars share one six-column grid, so the bars end where their last stage does: the opportunity definition spans 2 columns, ready-to-launch pricing 5, and the complete cycle all 6, ending in a point. On phones the bars are hidden and `.process_plans` shows each engagement as a coloured title on one line (on narrow phones all three shrink together, via `cqi` units, so the longest still fits), then a row of the six stage numbers in small circles, filled in the engagement's colour for the stages it covers (CSS `nth-child`), outlined for the rest, with an arrow after the complete cycle's, and its length at the right end of that row (below 360px it may wrap under the dots). Each engagement has one colour for its bar, its dots and its title, taken from the pricing cycle diagram: grey, orange and black (`--plan-opportunity`, `--plan-launch`, `--plan-cycle`; in dark mode the grey and black lighten as they do in the diagram). The engagements appear twice in the markup, as the bars and as `.process_plans`; CSS shows one or the other, so screen readers get only one (the dots are `aria-hidden`). When an engagement's stages change, change its bar's span and its dots' `nth-child` together. The wide card sits as far below the grid as the cards are apart, and unlike the other cards it doesn't turn orange on hover (the hover rules skip `service-card--wide`). Keep the stages and engagements in step with `index.html.md`.
+
 ### Buttons
 
 `btn btn--primary` (orange), `btn btn--white` (white on orange), plus `btn--large` for more padding.
@@ -208,7 +222,7 @@ Don't mix in icons from other sets (Font Awesome, Flaticon, …): that's how the
 | `data-nav-toggle` | Mobile menu button; animates the menu named by its `aria-controls` open/closed and closes it when one of its links is followed |
 | `.reveal` | Fades the element up when it scrolls into view (staggered by 50ms) |
 | `data-shuffle` | Puts the element's children in a random order on every page load (the client logos) |
-| `data-counters` / `data-count` | Counts numbers up over 7s when the section scrolls into view |
+| `data-counters` / `data-count` / `data-count-done` | Counts numbers up over 7s when the section scrolls into view; a `data-count-done` element beside the number (the `+` in `$200M+`) appears when the count has finished |
 | `data-contact` | Opens the contact form in a modal dialog instead of following the `mailto:` link (which stays as the fallback without JavaScript); the form posts to web3forms. Links to `#contact-section` (the menu's Contact) also open it, once the scroll to the contact band has stopped, and so does arriving at the page with that hash |
 | `data-year` | Filled with the current year |
 | `data-to-top` | The footer's back-to-top notch: shown on long pages (at least 2400px and 1.5 windows tall), scrolls to the top (smoothly unless "reduce motion" is on) and moves keyboard focus to the logo |
@@ -225,6 +239,7 @@ Don't mix in icons from other sets (Font Awesome, Flaticon, …): that's how the
 
   Keep a result only if it is smaller and renders identically.
 - **Originals** (full-size photos, design files, logo sources) stay in the git-ignored `src/`, not in the repo.
+- **The diagram's words are outlines.** `pricing-cycle.svg` is shown with `<img>`, which can't use the page's fonts, so its six labels are paths drawn from Rethink Sans ExtraBold (800), not text (the `alt` text carries the words). To change one, outline it again from the font in `src/fonts/` (`src/fonts/outline-diagram-labels.py` is the script that did it, with fontTools and uharfbuzz) and keep the label's `fill`, so its dark colour still applies.
 
 ## Search engines and link previews
 
@@ -239,7 +254,7 @@ There is no test suite. Before calling a change done, check it in the built-in b
 
 - Widths on both sides of each breakpoint (e.g. 375, 767/768, 991/992, 1199/1200 and 1440px), in light and dark mode, and once with "reduce motion" on.
 - The slider (autoplay, dots, swipe), the sticky navbar, the mobile menu, the counters, the reveal animations and the contact dialog (open, Esc, send).
-- `404.html` (from 992px the photo and text centred between menu bar and footer, the head never cropped, also in a short window; below that the smaller square photo, centred, under the same 96px gap as the other pages), `impressum/index.html`, `privacy/index.html` and `quick-call/index.html` (the calendar loads, in both themes), and that the console shows no errors and no request returns 404.
+- `404.html` (from 992px the photo and text centred between menu bar and footer, the head never cropped, also in a short window; below that the smaller square photo, centred, under the same 77px gap as the other pages), `impressum/index.html`, `privacy/index.html` and `quick-call/index.html` (the calendar loads, in both themes), and that the console shows no errors and no request returns 404.
 - For a change that touches painting, stacking or transforms, compare screenshots before and after.
 
 Report what you checked, and anything you couldn't.
