@@ -18,7 +18,7 @@ Freelance software pricing consultant based in Frankfurt, Germany, with more tha
 I'm a freelance pricing consultant with more than 15 years of experience in tech pricing. I've worked for leading international software companies, large and small, and I'm here to sprinkle some magic on your pricing strategy with approaches battle-tested at dozens of SaaS companies.
 
 - **Name:** Pavel Storozhuk
-- **Location:** Frankfurt, Germany
+- **HQ:** Frankfurt, Germany
 - **LinkedIn:** [linkedin.com/in/pavstor](https://linkedin.com/in/pavstor/)
 - **Email:** [info@yourpricing.pro](mailto:info@yourpricing.pro)
 - **Interests:** Tech, Music, Travel, Sports
