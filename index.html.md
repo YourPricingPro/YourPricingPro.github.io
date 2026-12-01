@@ -91,7 +91,7 @@ The strategic pricing cycle: **Price → Measure → Iterate**.
 
 Three ways to engage:
 
-- **Problem statement**: stages 1–2, 4–6 weeks.
+- **Opportunity definition**: stages 1–2, 4–6 weeks.
 - **Ready-to-launch pricing**: stages 1–5, 12–16 weeks.
 - **Complete strategic pricing cycle**: all six stages, 26–52 weeks.
 

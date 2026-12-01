@@ -148,7 +148,7 @@
 
 	/* The How section's engagements, each bar in the colour of its title: grey, orange and black,
 	 * like the pricing cycle diagram (images/pricing-cycle.svg) */
-	--plan-problem: #7c7c7c;
+	--plan-opportunity: #7c7c7c;
 	--plan-launch: var(--accent);
 	--plan-cycle: var(--ink);
 
@@ -198,7 +198,7 @@
 		--accent-hover: #ec6c0c; /* lighter than the light theme's: dark text sits on them */
 		--accent-pressed: #e06d0c;
 		--icon-on-accent: #000;
-		--plan-problem: #b0b4ba; /* the diagram's dark grey; black turns light with --ink */
+		--plan-opportunity: #b0b4ba; /* the diagram's dark grey; black turns light with --ink */
 		--btn-light-hover: #2b2e32; /* the band's button is page grey here and darkens */
 		--btn-light-pressed: #1f2124;
 		--btn-light-text-active: var(--accent);
@@ -1461,7 +1461,7 @@ button {
 	font-weight: calc(700 + var(--weight-shift-body));
 }
 
-.process_bar--problem { background: var(--plan-problem); }
+.process_bar--opportunity { background: var(--plan-opportunity); }
 .process_bar--launch { background: var(--plan-launch); color: var(--on-accent); }
 
 /* The pricing cycle never ends: its bar runs to the edge and finishes in a point */
@@ -1477,7 +1477,7 @@ button {
 	font-weight: calc(500 + var(--weight-shift-heading));
 }
 
-.process_plan--problem h3 { color: var(--plan-problem); }
+.process_plan--opportunity h3 { color: var(--plan-opportunity); }
 .process_plan--launch h3 { color: var(--plan-launch); }
 .process_plan--cycle h3 { color: var(--plan-cycle); }
 
@@ -1538,7 +1538,7 @@ button {
 		margin-top: calc(20px * var(--density));
 	}
 
-	.process_bars .process_bar--problem { grid-column: 1 / span 2; }
+	.process_bars .process_bar--opportunity { grid-column: 1 / span 2; }
 	.process_bars .process_bar--launch { grid-column: 1 / span 5; }
 	.process_bars .process_bar--cycle { grid-column: 1 / -1; }
 
@@ -1546,23 +1546,23 @@ button {
 }
 
 /* Tablets: six columns of 95px; the stage text a step smaller so a word rarely stands alone. The
- * problem statement's two-column bar only fits its name, so its length stands just after the bar,
+ * opportunity definition's two-column bar only fits its name, so its length stands just after the bar,
  * without brackets, in the bar's colour */
 @media (768px <= width < 992px) {
 	.process { --process-gap: 14px; }
 	.process_stage h3 { font-size: calc(14px * var(--size-heading)); }
 	.process_stage p { font-size: calc(14px * var(--size-body)); }
 
-	.process_bar--problem { position: relative; }
+	.process_bar--opportunity { position: relative; }
 
-	.process_bar--problem .process_bar_time {
+	.process_bar--opportunity .process_bar_time {
 		position: absolute;
 		left: calc(100% + 10px);
-		color: var(--plan-problem);
+		color: var(--plan-opportunity);
 	}
 
-	.process_bar--problem .process_bar_time::before,
-	.process_bar--problem .process_bar_time::after { content: none; }
+	.process_bar--opportunity .process_bar_time::before,
+	.process_bar--opportunity .process_bar_time::after { content: none; }
 }
 
 /* Phones: a vertical timeline, the line joining the circles down the left */
@@ -1649,7 +1649,7 @@ button {
 	/* The six stage numbers in small circles under the title: filled in the engagement's colour for
 	 * the stages it covers, outlined for the rest; the cycle's row ends in an arrow, like its bar */
 	.process_dots {
-		--plan: var(--plan-problem);
+		--plan: var(--plan-opportunity);
 		--on-plan: var(--bg);
 		display: flex;
 		align-items: center;
@@ -1674,7 +1674,7 @@ button {
 		border-radius: 50%;
 	}
 
-	.process_plan--problem .process_dots span:nth-child(-n + 2),
+	.process_plan--opportunity .process_dots span:nth-child(-n + 2),
 	.process_plan--launch .process_dots span:nth-child(-n + 5),
 	.process_plan--cycle .process_dots span {
 		color: var(--on-plan);
