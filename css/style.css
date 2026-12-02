@@ -1990,12 +1990,8 @@ button {
 	flex: 1;
 }
 
-/* Legal pages (impressum/index.html, privacy/index.html): a narrower column of plain text.
- * On the children, so the text still starts in line with the navbar */
-.legal .container > * {
-	max-width: 800px;
-}
-
+/* Legal pages (impressum/index.html, privacy/index.html): plain text across the container's width,
+ * like the home page's sections */
 .legal h1 {
 	margin-bottom: 20px;
 	font-weight: 700;
