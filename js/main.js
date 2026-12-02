@@ -14,6 +14,7 @@
  *  10. Footer year        [data-year]
  *  11. Back to top        [data-to-top]
  *  12. Carousel           [data-carousel]
+ *  13. Folding rows       [data-fold]
  */
 
 (() => {
@@ -709,5 +710,59 @@
 		play();
 	};
 	$$('[data-carousel]').forEach(carousel);
+
+
+	/* 13. Folding rows ----------------------------------------------------
+	 * Below md, style.css shows the cards of a [data-fold] list (the How section's) as rows of one
+	 * card. Here they fold: each row shows its title and the first line of its text until tapped,
+	 * and opening one closes the one open before. Each title becomes a button for the keyboard and
+	 * screen readers; from md the titles are plain again and every card shows in full.
+	 */
+
+	const fold = (list, n) => {
+		const phone = window.matchMedia('(width < 768px)');
+		const cards = $$(':scope > li', list);
+		const CHEVRON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6" /></svg>';
+
+		const setOpen = (card, open) => {
+			card.classList.toggle('is-open', open);
+			$('.service-card_toggle', card)?.setAttribute('aria-expanded', open);
+		};
+
+		const apply = () => {
+			list.classList.toggle('is-foldable', phone.matches);
+			cards.forEach((card, i) => {
+				const title = $('h3', card);
+				const text = title.textContent;
+				setOpen(card, false);
+				if (!phone.matches) {
+					title.textContent = text;
+					return;
+				}
+				const p = $('p', card);
+				p.id = p.id || `fold-${n}-${i}`;
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.className = 'service-card_toggle';
+				btn.setAttribute('aria-expanded', 'false');
+				btn.setAttribute('aria-controls', p.id);
+				btn.textContent = text;
+				btn.insertAdjacentHTML('beforeend', CHEVRON);
+				title.replaceChildren(btn);
+			});
+		};
+
+		// A tap anywhere on a row toggles it (the button's own clicks bubble up here too)
+		list.addEventListener('click', (e) => {
+			const card = e.target.closest('li');
+			if (!list.classList.contains('is-foldable') || !card) return;
+			const open = !card.classList.contains('is-open');
+			cards.forEach((c) => setOpen(c, c === card && open));
+		});
+
+		phone.addEventListener('change', apply);
+		apply();
+	};
+	$$('[data-fold]').forEach(fold);
 
 })();

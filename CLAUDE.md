@@ -190,7 +190,7 @@ Pages that can be shorter than the window (`404.html`, `impressum/index.html`, `
 
 ### Carousel
 
-The What section's cards sit in one row that moves on by one card every 3 seconds, sliding right to left, in an endless loop, all as tall as the tallest card. The next card always peeks in at the right edge, so it's clear there are more: 4.3 cards in view from 992px, 2.4 from 768px, and on phones one card at 84% of the row; the cards are a gutter (24px) apart, as in the grid. A progress bar under the row shows where the cards in view sit among all eight (see below). Each card shows its number (`01` to `08`, `service-card_number`, 32px orange at weight 400, the font's lightest, to match the How icons' thin lines, on a 32px line so the digits sit 24px from the card's top and 16px above the title, like an icon's lines; hidden from screen readers) where the other cards have their icon; a new card takes the next number. To reorder the cards, renumber them and put the services in the same order in the JSON-LD, `index.html.md` and `llms.txt` (see "Copies to keep in sync").
+The What section's cards sit in one row that moves on by one card every 3 seconds, sliding right to left, in an endless loop, all as tall as the tallest card. The next card always peeks in at the right edge, so it's clear there are more: 3.3 cards in view from 992px (wide cards: three whole ones and part of the fourth), 2.4 from 768px, and on phones one card at 84% of the row; the cards are a gutter (24px) apart, as in the grid. A progress bar under the row shows where the cards in view sit among all eight (see below). Each card shows its number (`01` to `08`, `service-card_number`, 32px orange at weight 400, the font's lightest, to match the How icons' thin lines, on a 32px line so the digits sit 24px from the card's top and 16px above the title, like an icon's lines; hidden from screen readers) where the other cards have their icon; a new card takes the next number. Below 768px the cards are compact, like the How rows: the number (20px) on the title's line, the title at 18px and the text at 15px. To reorder the cards, renumber them and put the services in the same order in the JSON-LD, `index.html.md` and `llms.txt` (see "Copies to keep in sync").
 
 ```html
 <div class="carousel" data-carousel role="region" aria-label="Services" tabindex="0">
@@ -215,7 +215,9 @@ The What section's cards sit in one row that moves on by one card every 3 second
 
 ### How card
 
-The How section uses the same service cards, each with its own icon (the What cards have numbers instead), in `<ul class="services services--two">`: two per row from 768px instead of four from 992px, one on phones. Add one with the service-card markup above; the title is the point's first sentence, without the full stop. Keep the list in step with `index.html.md` (see "Copies to keep in sync").
+The How section uses the same service cards, each with its own icon (the What cards have numbers instead), in `<ul class="services services--two" data-fold>`: two per row from 768px instead of four from 992px. Add one with the service-card markup above; the title is the point's first sentence, without the full stop. Keep the list in step with `index.html.md` (see "Copies to keep in sync").
+
+Below 768px, so a phone doesn't scroll through six tall cards, the list becomes one card with a row per point: a 28px icon on the left, the title (18px) and text (15px) beside it, a thin line between rows. `data-fold` makes the rows fold: each shows its title and the first line of its text, cut off with an ellipsis, until tapped anywhere (`is-open`), and opening one closes the one open before. `main.js` turns each title into a button (`service-card_toggle`, with `aria-expanded` and a chevron that turns up while open) and back into plain text from 768px. The clamp is visual only, so screen readers and search engines get the whole text. Without JavaScript the rows stay open.
 
 ### Process timeline (How section)
 
@@ -260,6 +262,7 @@ Don't mix in icons from other sets (Font Awesome, Flaticon, …): that's how the
 | `data-contact` | Opens the contact form in a modal dialog instead of following the `mailto:` link (which stays as the fallback without JavaScript); the form posts to web3forms. Links to `#contact-section` (the menu's Contact) also open it, once the scroll to the contact band has stopped, and so does arriving at the page with that hash |
 | `data-year` | Filled with the current year |
 | `data-carousel` | Turns the What cards into an endless carousel: autoplay one card at a time (paused on hover, focus, out of view, and off with "reduce motion"), mouse drag, native swipe and scroll; moves the `data-carousel-progress` bar with it (see "Carousel") |
+| `data-fold` | Below 768px, folds the How rows: each shows its title and first line until tapped, one open at a time; the titles become buttons with `aria-expanded` (see "How card") |
 | `data-to-top` | The footer's back-to-top notch: shown on long pages (at least 2400px and 1.5 windows tall), scrolls to the top (smoothly unless "reduce motion" is on) and moves keyboard focus to the logo |
 
 ## Images
@@ -288,7 +291,7 @@ Don't mix in icons from other sets (Font Awesome, Flaticon, …): that's how the
 There is no test suite. Before calling a change done, check it in the built-in browser: start the `site` preview (`.claude/launch.json`, port 8765; outside Claude Code, `python3 -m http.server` and http://localhost:8000). Opening `index.html` straight from disk works too, but the footer links then show a folder listing instead of the legal pages. The site should look and behave the same unless the change is meant to alter it. Check:
 
 - Widths on both sides of each breakpoint (e.g. 375, 767/768, 991/992, 1199/1200 and 1440px), in light and dark mode, and once with "reduce motion" on.
-- The slider (autoplay, swipe), the What carousel (autoplay, the loop, drag, swipe, sideways wheel, arrow keys, pause on hover), the sticky navbar, the mobile menu, the counters, the reveal animations and the contact dialog (open, Esc, send).
+- The slider (autoplay, swipe), the What carousel (autoplay, the loop, drag, swipe, sideways wheel, arrow keys, pause on hover), the How rows on phones (tap, keyboard, one open at a time, back to cards from 768px), the sticky navbar, the mobile menu, the counters, the reveal animations and the contact dialog (open, Esc, send).
 - `404.html` (from 992px the photo and text centred between menu bar and footer, the head never cropped, also in a short window; below that the smaller square photo, centred, under the same gap as the other pages), `impressum/index.html`, `privacy/index.html` and `quick-call/index.html` (the calendar loads, in both themes), and that the console shows no errors and no request returns 404.
 - For a change that touches painting, stacking or transforms, compare screenshots before and after.
 
