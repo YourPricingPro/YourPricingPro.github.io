@@ -50,7 +50,7 @@
 
 	/* Accent (orange) and the colours used on it */
 	--accent: #fd7e14;
-	--on-accent: #fff; /* text and icons on orange */
+	--on-accent: #fff; /* text on orange: white by choice in the light theme, though only 2.6:1 (the design system allows it) */
 	--accent-hover: #d9640a; /* buttons: hover and press darken the fill a step each */
 	--accent-pressed: #a24a01;
 	--focus-on-accent: #1f2124; /* focus ring on the orange band */
@@ -69,7 +69,7 @@
 	--btn-light-text-active: var(--accent-pressed); /* hover and press darken its orange text too */
 
 	/* Text */
-	--text: #7b7b7b;
+	--text: #6f6f6f; /* 4.5:1 on white and on the grey bands */
 	--heading: rgba(0, 0, 0, 0.9);
 	--ink: #000; /* strongest text: hero title, labels, nav links */
 	--danger: #dc3545;
@@ -83,7 +83,7 @@
 
 	/* Type and layout */
 	--font: "Rethink Sans", Arial, sans-serif; /* every text, headings included */
-	--shadow-card: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+	--shadow-card: 0 4px 16px 0 rgba(0, 0, 0, 0.15);
 	--shadow-text-on-photo: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 16px rgba(0, 0, 0, 0.6); /* orange hero text over the photo */
 	--gutter: 24px;
 	--hero-height: 750px;
@@ -95,7 +95,7 @@
  * on it keeps 4.5:1. Every text pair passes WCAG AA. */
 @media (prefers-color-scheme: dark) {
 	:root {
-		--on-accent: #1f2124; /* white on orange is only 2.6:1 */
+		--on-accent: #1f2124; /* dark text on orange in the dark theme (6.3:1) */
 		--accent-hover: #ec6c0c; /* lighter than the light theme's: dark text sits on them */
 		--accent-pressed: #e06d0c;
 		--icon-on-accent: #000;
@@ -111,7 +111,7 @@
 		--bg-card: #45494f;
 		--bg-footer: #1b1d20;
 		--bg-nav: #1b1d20;
-		--shadow-card: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+		--shadow-card: 0 4px 16px 0 rgba(0, 0, 0, 0.3);
 	}
 }
 
@@ -176,10 +176,16 @@ a:focus {
 
 /* Focus ring for keyboard users only (browsers skip :focus-visible on mouse clicks) */
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 3px solid var(--ink);
 	outline-offset: 2px;
 	transition: none; /* show the ring at once instead of fading it in with the link transition */
 }
+
+/* On the dark bars the ring takes their light text colour: the menu's (white on the phones' black
+ * bar) and white in the footer, where a black ring would vanish */
+.site-nav :focus-visible { outline-color: var(--nav-fg); }
+
+.site-footer :focus-visible { outline-color: #fff; }
 
 img {
 	vertical-align: middle;
@@ -220,29 +226,30 @@ button {
 @media (width >= 992px) { .container { max-width: 960px; } }
 @media (width >= 1200px) { .container { max-width: 1140px; } }
 
-/* Page section with vertical spacing; add .section--alt for the grey background */
+/* Page section with vertical spacing (the design system's 96px, 64px on tablets, 48px on phones);
+ * add .section--alt for the grey background */
 .section {
 	position: relative;
-	padding: 90px 0;
+	padding: 96px 0;
+}
+
+@media (width < 992px) {
+	.section { padding: 64px 0; }
 }
 
 @media (width < 768px) {
-	.section { padding: 77px 0; }
+	.section { padding: 48px 0; }
 }
 
 .section--alt {
 	background: var(--bg-alt);
 }
 
-/* First section of a page without a hero (legal and booking pages): the same 77px gap below the
- * menu bar and above the footer at every width. From 992px the bar lies over the page, so its 75px
- * height is added at the top; change it with the bar's height */
-.section--page-top {
-	padding: 77px 0;
-}
-
+/* First section of a page without a hero (legal and booking pages): the same gap below the menu bar
+ * and above the footer as a section's padding (96px, 64px on tablets, 48px on phones). From 992px
+ * the bar lies over the page, so its 75px height is added at the top; change it with the bar's height */
 @media (width >= 992px) {
-	.section--page-top { padding-top: calc(77px + 75px); }
+	.section--page-top { padding-top: calc(96px + 75px); }
 }
 
 /* A section's text: eyebrow, title and copy */
@@ -300,7 +307,7 @@ button {
 	vertical-align: middle;
 	background: transparent;
 	border: 1px solid transparent;
-	border-radius: 5px;
+	border-radius: 6px;
 	box-shadow: 0 24px 36px -11px rgba(0, 0, 0, 0.09);
 	cursor: pointer;
 	user-select: none;
@@ -317,10 +324,6 @@ button {
 	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 	transform: translateY(1px);
 	transition-duration: 0.05s; /* a press should feel instant */
-}
-
-.btn:focus-visible {
-	outline-color: var(--ink); /* the orange ring would blend into an orange button */
 }
 
 .btn:disabled {
@@ -421,7 +424,7 @@ button {
  */
 
 .site-nav {
-	--nav-fg: var(--ink); /* brand and link colour */
+	--nav-fg: var(--ink); /* logo and link colour */
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -492,14 +495,30 @@ button {
 .site-nav_brand {
 	display: inline-block;
 	margin-right: 1rem;
-	padding: 1rem 0; /* with its 1.8 line height, sets the bar's 75px height: the same on every page, at every width, sticky or not */
+	padding: 1rem 0; /* with the 24px font's 1.8 line height, sets the bar's 75px height: the same on every page, at every width, sticky or not */
 	font-size: 24px;
-	font-weight: 800;
-	text-transform: uppercase;
 	text-decoration: none;
 	white-space: nowrap;
 	color: var(--nav-fg);
 }
+
+/* The Bar Wordmark without its tagline, inline so it takes the menu's colours: the name in the
+ * link colour, the bar orange. The margins lift it 2px to the bar's middle */
+.site-nav_logo {
+	display: inline-block;
+	width: auto;
+	height: 17px;
+	margin: -2px 0 2px;
+	vertical-align: middle;
+	fill: currentColor;
+}
+
+/* Narrow phones: a little smaller, so the logo and the menu button stay on one line at 320px */
+@media (width < 375px) {
+	.site-nav_logo { height: 15px; }
+}
+
+.site-nav_logo-bar { fill: var(--accent); }
 
 /* Hamburger button, mobile only */
 .site-nav_toggle {
@@ -623,8 +642,7 @@ button {
 
 /* 6. Hero slider -----------------------------------------------------------
  * Each .slide is one screen. main.js wraps the slides in
- * .hero-slider_viewport > .hero-slider_track > .hero-slider_item
- * and adds the dots.
+ * .hero-slider_viewport > .hero-slider_track > .hero-slider_item.
  */
 
 .hero-slider {
@@ -660,51 +678,6 @@ button {
 
 .hero-slider_item.is-active {
 	opacity: 1;
-}
-
-/* Dots: shown on touch screens only (below 992px) */
-.hero-slider_dots {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 40px;
-	text-align: center;
-}
-
-@media (width < 768px) {
-	.hero-slider_dots { bottom: 5px; }
-}
-
-@media (width >= 992px) {
-	.hero-slider_dots { display: none; }
-}
-
-.hero-slider_dot {
-	position: relative;
-	width: 10px;
-	height: 10px;
-	margin: 5px;
-	padding: 0;
-	background: rgba(255, 255, 255, 0.4);
-	border: none;
-	border-radius: 50%;
-	user-select: none;
-}
-
-.hero-slider_dot.is-active {
-	background: #fff;
-}
-
-/* Thin ring around each dot */
-.hero-slider_dot::after {
-	content: "";
-	position: absolute;
-	top: -2px;
-	left: -2px;
-	width: 14px;
-	height: 14px;
-	border: 1px solid rgba(255, 255, 255, 0.3);
-	border-radius: 50%;
 }
 
 /* One slide: photo on the right, text over the left */
@@ -1168,7 +1141,7 @@ button {
 /* Services: grid of cards, 1 / 2 / 4 per row; from md every card is as tall as the tallest */
 .services {
 	display: grid;
-	gap: 54px var(--gutter); /* 30px for the icon sticking out of the next card, plus the gap */
+	gap: var(--gutter);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -1182,35 +1155,23 @@ button {
 	.services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* One card, with its round icon overlapping the top edge; turns orange on hover */
+/* One card, with its line icon in the top-left corner */
 .service-card {
-	padding: 27px;
+	padding: 24px;
 	background: var(--bg-card);
-	border-radius: 0.3rem;
+	border-radius: 12px;
 	box-shadow: var(--shadow-card);
-	transition: 0.3s;
 }
 
 .service-card_icon {
-	position: relative; /* paints the circle and its shadow above the card it overlaps */
 	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 80px;
-	height: 80px;
-	margin-top: -57px; /* the card's 27px padding, plus 30px sticking out above the card */
-	margin-bottom: 14px;
-	background: var(--accent);
-	border-radius: 50%;
-	box-shadow: var(--shadow-card);
-	transition: 0.3s;
+	margin: -4px 0 12px -4px; /* the icon's own blank edge (4px at 40px), so its lines align with the title */
 }
 
 .service-card_icon .icon {
 	font-size: 40px;
-	color: var(--icon-on-accent);
+	color: var(--accent);
 	stroke-width: 1.25;
-	transition: 0.3s; /* turns black together with the circle turning white */
 }
 
 .service-card h3 {
@@ -1229,48 +1190,10 @@ button {
 	margin-bottom: 0;
 }
 
-.service-card:not(.service-card--wide):hover {
-	background: var(--accent);
-}
-
-.service-card:not(.service-card--wide):hover .service-card_icon {
-	margin-left: 20px;
-	background: #fff;
-}
-
-.service-card:not(.service-card--wide):hover .service-card_icon .icon {
-	color: #000; /* on the white circle, in both themes */
-}
-
-.service-card:not(.service-card--wide):hover h3 {
-	color: var(--on-accent);
-}
-
-.service-card:not(.service-card--wide):hover p {
-	color: color-mix(in srgb, var(--on-accent) 80%, transparent);
-}
-
-/* Phones (one card per row): a smaller circle */
-@media (width < 768px) {
-	.services { row-gap: 48px; } /* 24px for the smaller circle sticking out */
-
-	.service-card_icon {
-		width: 64px;
-		height: 64px;
-		margin-top: -51px; /* sticks out 24px above the card */
-	}
-
-	.service-card_icon .icon { font-size: 32px; stroke-width: 1.5; } /* lines as thick on screen as at 40px */
-}
-
 /* The wide card under a grid of cards (the How section's process): a full row, as far below the
- * cards as they are apart; it holds a whole timeline, so it doesn't turn orange on hover */
+ * cards as they are apart */
 .service-card--wide {
-	margin-top: 54px;
-}
-
-@media (width < 768px) {
-	.service-card--wide { margin-top: 48px; }
+	margin-top: var(--gutter);
 }
 
 /* The How section's cards: two per row from md, instead of four from lg */
@@ -1285,7 +1208,7 @@ button {
 .process {
 	--process-gap: 20px; /* between the six columns; the bars use the same grid, so they line up */
 	--dot: 32px; /* the numbered circles on the timeline */
-	margin-top: 27px; /* below the card's title */
+	margin-top: 24px; /* below the card's title */
 }
 
 .process h3 {
@@ -1780,7 +1703,7 @@ button {
 }
 
 @media (width >= 992px) {
-	.cta_photo { margin-top: -90px; }
+	.cta_photo { margin-top: -96px; }
 }
 
 /* Phones: photo under the text, pulled up so the head sits level with the button, to its right */
@@ -1937,6 +1860,22 @@ button {
 	margin: 0;
 }
 
+/* The Lapel icon from the design system, in one colour (the footer text's), before the copyright.
+ * 31px tall: the 53.5px bar less about 11px above and below. The negative margins keep it from
+ * making the bar taller. Hidden on phones, where the line needs the room */
+.site-footer_icon {
+	display: inline-block;
+	width: auto;
+	height: 31px;
+	margin: -7px 10px -4px 0; /* uneven, to sit in the bar's middle */
+	vertical-align: middle;
+	fill: currentColor;
+}
+
+@media (width < 576px) {
+	.site-footer_icon { display: none; }
+}
+
 .site-footer_links {
 	display: flex;
 	gap: 24px;
@@ -2025,7 +1964,7 @@ html:has(.contact-modal[open]) {
 	color: var(--text);
 	background: var(--bg-card);
 	border: none;
-	border-radius: 0.3rem;
+	border-radius: 12px;
 	box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.25);
 	overflow-y: auto;
 	overscroll-behavior: contain;
@@ -2155,7 +2094,7 @@ html:has(.contact-modal[open]) {
 	color: var(--ink);
 	background: var(--bg);
 	border: 1px solid color-mix(in srgb, var(--text) 40%, transparent);
-	border-radius: 5px;
+	border-radius: 6px;
 	transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
@@ -2179,7 +2118,7 @@ html:has(.contact-modal[open]) {
 	color: var(--ink);
 	background: color-mix(in srgb, var(--danger) 12%, transparent);
 	border-left: 3px solid var(--danger);
-	border-radius: 5px;
+	border-radius: 6px;
 }
 
 .contact-form_error a {

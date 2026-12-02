@@ -38,7 +38,7 @@
 	const slider = (root) => {
 		const DELAY = 5000; // ms between autoplay moves
 		const SPEED = 1000; // ms an autoplay move takes
-		const SWIPE_SPEED = 250; // ms a swipe or dot click move takes
+		const SWIPE_SPEED = 250; // ms a swipe move takes
 		const SWIPE_MIN = 30; // px a swipe must travel to change the slide
 		const DRAG_MIN = 3; // px a touch must move sideways before the track follows it
 
@@ -81,9 +81,6 @@
 		let timer = null; // autoplay timeout
 		let hovered = false;
 
-		// The slide (0 … count - 1) that items[index] shows
-		const current = () => ((index % count) + count) % count;
-
 		// If items[index] is a clone, point index at the matching original instead; returns
 		// whether it changed. Runs after every move: a move cut short (resize, swipe) never fires
 		// transitionend, and without this the next moves would run off the end of the track
@@ -100,25 +97,16 @@
 			track.style.transform = `translateX(${px}px)`;
 		};
 
-		// Show items[index] and mark it and its dot as active
+		// Show items[index] and mark it as active
 		const move = (speed) => {
 			setOffset(-index * width, speed);
 			items.forEach((item, i) => item.classList.toggle('is-active', i === index));
-			dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current()));
 		};
 
 		// Move by step slides: positive forward, negative back, 0 snaps back into place
 		const go = (step, speed) => {
 			index += step;
 			move(speed);
-		};
-
-		// Go to slide i, the shortest way round the loop
-		const goTo = (i) => {
-			let step = i - (index % count);
-			if (step > count / 2) step -= count;
-			else if (step < -count / 2) step += count;
-			go(step, SWIPE_SPEED);
 		};
 
 		// Size the track and items to the slider's width
@@ -129,20 +117,6 @@
 			items.forEach((item) => { item.style.width = width + 'px'; });
 			move(0);
 		};
-
-		// One dot per slide
-		const dotsWrap = document.createElement('div');
-		dotsWrap.className = 'hero-slider_dots';
-		const dots = slides.map((slide, i) => {
-			const dot = document.createElement('button');
-			dot.className = 'hero-slider_dot';
-			dot.type = 'button';
-			dot.setAttribute('aria-label', 'Show slide ' + (i + 1));
-			dot.addEventListener('click', () => goTo(i));
-			dotsWrap.appendChild(dot);
-			return dot;
-		});
-		root.appendChild(dotsWrap);
 
 		// Once a move lands on a clone, jump to the matching original
 		track.addEventListener('transitionend', (e) => {
