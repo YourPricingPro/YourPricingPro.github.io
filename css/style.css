@@ -140,7 +140,7 @@ body {
 	font-family: var(--font);
 	font-size: 17px;
 	font-weight: 400;
-	line-height: 1.7;
+	line-height: 1.65; /* 28px at 17px, the design system's body */
 	color: var(--text);
 	background: var(--bg);
 }
@@ -148,7 +148,7 @@ body {
 h1,
 h2,
 h3 {
-	margin: 0 0 6px;
+	margin: 0 0 8px;
 	font-weight: 500;
 	line-height: 1.4;
 	color: var(--heading);
@@ -160,7 +160,7 @@ h3 { font-size: 31px; }
 
 p,
 ul {
-	margin: 0 0 13px;
+	margin: 0 0 12px;
 }
 
 a {
@@ -218,7 +218,7 @@ button {
 .container {
 	width: 100%;
 	margin: 0 auto;
-	padding: 0 15px;
+	padding: 0 16px;
 }
 
 @media (width >= 576px) { .container { max-width: 540px; } }
@@ -255,7 +255,7 @@ button {
 /* A section's text: eyebrow, title and copy */
 .section-text {
 	display: flow-root;
-	margin-bottom: 38px;
+	margin-bottom: 40px;
 }
 
 /* A section's last block (and its own last child) adds no margin below it, so the padding alone
@@ -271,7 +271,7 @@ button {
 /* h1 on a page whose title sits in a section's text (404.html, quick-call/index.html) */
 .section-text h1,
 .section-text h2 {
-	margin-bottom: 19px;
+	margin-bottom: 20px;
 	font-size: 44px;
 	font-weight: 700;
 }
@@ -284,7 +284,7 @@ button {
 /* Small orange caps label above a section title */
 .eyebrow {
 	display: block;
-	margin-bottom: 5px;
+	margin-bottom: 4px;
 	font-size: 14px;
 	font-weight: 700;
 	letter-spacing: 3px;
@@ -298,7 +298,7 @@ button {
 /* Buttons: .btn plus a colour (.btn--primary, .btn--white) and optionally .btn--large */
 .btn {
 	display: inline-block;
-	padding: 5px 11px;
+	padding: 4px 12px;
 	font-size: 15px;
 	font-weight: 500;
 	line-height: 1.5;
@@ -308,26 +308,25 @@ button {
 	background: transparent;
 	border: 1px solid transparent;
 	border-radius: 6px;
-	box-shadow: 0 24px 36px -11px rgba(0, 0, 0, 0.09);
 	cursor: pointer;
 	user-select: none;
 	transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
 }
 
-/* Hover lifts the button with a darker fill; press sets it back down with the darkest fill */
+/* Hover lifts the button with a darker fill and the card shadow (the design system's only shadow);
+ * press sets it back down, without the shadow, with the darkest fill */
 .btn:hover {
-	box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.3);
+	box-shadow: var(--shadow-card);
 	transform: translateY(-1px);
 }
 
 .btn:active {
-	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+	box-shadow: none;
 	transform: translateY(1px);
 	transition-duration: 0.05s; /* a press should feel instant */
 }
 
 .btn:disabled {
-	box-shadow: none;
 	transform: none;
 }
 
@@ -376,7 +375,7 @@ button {
 }
 
 .btn--large {
-	padding: 14px 22px;
+	padding: 16px 24px;
 }
 
 /* Inline Tabler outline icon, sized by font-size and coloured by color like an icon font:
@@ -438,7 +437,7 @@ button {
 	.site-nav {
 		--nav-fg: #fff;
 		position: relative;
-		padding: 0 15px;
+		padding: 0 16px;
 		background: #000;
 	}
 }
@@ -453,7 +452,7 @@ button {
 @media (width >= 992px) and (prefers-color-scheme: light) {
 	.site-nav--shadow {
 		background: var(--bg-nav);
-		box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-card);
 	}
 }
 
@@ -461,9 +460,9 @@ button {
 	--nav-fg: var(--ink);
 	position: fixed;
 	margin-top: -130px;
-	padding: 0 15px;
+	padding: 0 16px;
 	background: var(--bg-nav);
-	box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+	box-shadow: var(--shadow-card);
 }
 
 /* Only the slide animates: colours switch at once, so the bar never fades from black to white */
@@ -528,7 +527,7 @@ button {
 	color: rgba(255, 255, 255, 0.5);
 	background: transparent;
 	border: none;
-	border-radius: 0.25rem;
+	border-radius: 6px;
 }
 
 .site-nav_toggle .icon {
@@ -702,7 +701,7 @@ button {
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
-	box-shadow: 20px -20px 69px -27px rgba(0, 0, 0, 0.16);
+	box-shadow: var(--shadow-card);
 }
 
 @media (width < 992px) {
@@ -794,7 +793,7 @@ button {
 		left: 0;
 		right: 0;
 		max-width: 60%;
-		padding-left: 45px;
+		padding-left: 44px;
 		padding-right: 48px;
 		transform: translateY(-50%);
 	}
@@ -817,7 +816,7 @@ button {
 /* The title's <span> is the orange highlighted word. The first slide's title is the page's
  * <h1>; the others are <p>s with the same look (one <h1> per page, for search engines). */
 .slide_title {
-	margin: 13px 0 19px;
+	margin: 12px 0 20px;
 	font-size: 61px;
 	font-weight: 800;
 	line-height: 1.2;
@@ -842,7 +841,7 @@ button {
 	.slide_content { padding-top: 346px; }
 
 	.slide_title {
-		margin: 0 0 7px;
+		margin: 0 0 8px;
 		font-size: 37px;
 	}
 
@@ -963,13 +962,13 @@ button {
 
 .stat_text {
 	width: calc(100% - 60px);
-	padding-left: 15px;
+	padding-left: 16px;
 }
 
 .stat_number {
 	display: block;
 	margin-bottom: 4px;
-	font-size: 33px;
+	font-size: 32px;
 	font-weight: 800;
 	line-height: 1;
 	color: color-mix(in srgb, var(--ink) 80%, transparent);
@@ -1011,7 +1010,7 @@ button {
 	position: relative;
 	z-index: 0;
 	width: 100%;
-	box-shadow: -20px 20px 69px -27px rgba(0, 0, 0, 0.33);
+	box-shadow: var(--shadow-card);
 }
 
 /* A real <img> (so search engines index it), laid over the box like a cover background:
@@ -1039,7 +1038,7 @@ button {
 }
 
 .about_body {
-	padding: 38px 0;
+	padding: 40px 0;
 }
 
 @media (width >= 992px) {
@@ -1113,7 +1112,7 @@ button {
 .interest {
 	display: flex;
 	align-items: center;
-	padding-left: 10px;
+	padding-left: 8px;
 }
 
 .interest_icon {
@@ -1133,7 +1132,7 @@ button {
 }
 
 .interest_label {
-	padding-left: 5px;
+	padding-left: 4px;
 	font-weight: 600;
 	color: var(--ink);
 }
@@ -1178,6 +1177,10 @@ button {
 	margin-bottom: 1px; /* the text follows at the paragraph's own line spacing (the 1px makes up for the title's smaller line height) */
 	font-size: 20px;
 	font-weight: 600;
+}
+
+@media (width < 768px) {
+	.service-card { padding: 16px; } /* the design system's card padding on small screens */
 }
 
 /* The card's text, a step (1px) smaller than the body text */
@@ -1265,12 +1268,12 @@ button {
 	align-items: center;
 	gap: 0.3em;
 	height: 28px;
-	padding: 0 14px;
+	padding: 0 16px;
 	font-size: 15px;
 	line-height: 1;
 	white-space: nowrap;
 	color: var(--bg-card);
-	border-radius: 14px;
+	border-radius: 999px; /* the design system's radius-pill */
 }
 
 /* The length in brackets inside the bar ("(4–6 weeks)"); brackets from CSS, so it can also stand outside */
@@ -1287,7 +1290,7 @@ button {
 /* The pricing cycle never ends: its bar runs to the edge and finishes in a point */
 .process_bar--cycle {
 	background: var(--plan-cycle);
-	border-radius: 14px 0 0 14px;
+	border-radius: 999px 0 0 999px;
 	clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
 }
 
@@ -1354,7 +1357,7 @@ button {
 	}
 
 	.process_bars {
-		row-gap: 6px;
+		row-gap: 8px;
 		margin-top: 16px;
 	}
 
@@ -1396,7 +1399,7 @@ button {
 
 	.process_stage {
 		min-height: var(--dot);
-		padding-left: calc(var(--dot) + 14px);
+		padding-left: calc(var(--dot) + 16px);
 	}
 
 	.process_number {
@@ -1439,7 +1442,7 @@ button {
 	.process_plans {
 		display: grid;
 		row-gap: 24px;
-		margin-top: 38px;
+		margin-top: 40px;
 		container-type: inline-size; /* the titles' size follows its width (cqi) */
 	}
 
@@ -1450,7 +1453,7 @@ button {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		column-gap: 10px;
+		column-gap: 8px;
 	}
 
 	.process_plan h3 {
@@ -1547,7 +1550,7 @@ button {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
 	align-items: center;
-	gap: 38px var(--gutter);
+	gap: 40px var(--gutter);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -1599,7 +1602,7 @@ button {
 @media (width >= 768px) {
 	.clients {
 		grid-template-columns: repeat(12, 1fr);
-		row-gap: 58px;
+		row-gap: 56px;
 		padding-top: 1rem;
 	}
 
@@ -1648,7 +1651,7 @@ button {
 }
 
 .clients_more {
-	margin: 58px 0 0;
+	margin: 56px 0 0;
 	font-size: 16px;
 }
 
@@ -1686,7 +1689,7 @@ button {
 .cta_text {
 	align-self: center;
 	width: 100%;
-	padding: 19px 0;
+	padding: 20px 0;
 }
 
 .cta_text p:last-child {
@@ -1781,12 +1784,12 @@ button {
 }
 
 .legal h1 {
-	margin-bottom: 19px;
+	margin-bottom: 20px;
 	font-weight: 700;
 }
 
 .legal h2 {
-	margin: 32px 0 10px;
+	margin: 32px 0 12px;
 	font-size: 24px;
 	font-weight: 700;
 }
@@ -1796,7 +1799,7 @@ button {
 }
 
 .legal li {
-	margin-bottom: 6px;
+	margin-bottom: 8px;
 }
 
 .legal strong {
@@ -1808,7 +1811,7 @@ button {
 }
 
 .legal_details div {
-	margin-bottom: 13px;
+	margin-bottom: 12px;
 }
 
 .legal_details dt {
@@ -1965,7 +1968,7 @@ html:has(.contact-modal[open]) {
 	background: var(--bg-card);
 	border: none;
 	border-radius: 12px;
-	box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.25);
+	box-shadow: var(--shadow-card);
 	overflow-y: auto;
 	overscroll-behavior: contain;
 }
@@ -2046,7 +2049,7 @@ html:has(.contact-modal[open]) {
 }
 
 .contact-modal h2 {
-	margin-bottom: 11px;
+	margin-bottom: 12px;
 	padding-right: 40px; /* clear of the close button */
 	font-size: 33px;
 	font-weight: 700;
@@ -2062,7 +2065,7 @@ html:has(.contact-modal[open]) {
 
 /* Thank-you panel shown after the message is sent */
 .contact-done p {
-	margin-bottom: 22px;
+	margin-bottom: 24px;
 }
 
 .contact-form_trap {
@@ -2071,7 +2074,7 @@ html:has(.contact-modal[open]) {
 
 /* Label above a full-width input */
 .contact-form_field {
-	margin-bottom: 18px;
+	margin-bottom: 16px;
 }
 
 .contact-form_field label {
