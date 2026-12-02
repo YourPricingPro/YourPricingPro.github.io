@@ -13,6 +13,7 @@
  *   9. Contact form       [data-contact], [data-contact-modal]
  *  10. Footer year        [data-year]
  *  11. Back to top        [data-to-top]
+ *  12. Carousel           [data-carousel]
  */
 
 (() => {
@@ -526,5 +527,187 @@
 		});
 	};
 	backToTop();
+
+
+	/* 12. Carousel --------------------------------------------------------
+	 * A [data-carousel] element scrolls its list sideways (style.css sets the row and the snap
+	 * points). Copies of the cards on both sides make the loop endless: whenever it comes to rest
+	 * on a copy, it jumps without animation to the matching original. Every DELAY ms it moves on
+	 * by one card, over SPEED ms, except while the mouse is over it, it has keyboard focus, it is
+	 * out of view or the tab is hidden, and never with "reduce motion" on. Touch, trackpads, Shift
+	 * + wheel and the arrow keys scroll it natively; a mouse can drag it. The copies are hidden from
+	 * screen readers and the Tab key. A [data-carousel-progress] bar in the same container follows
+	 * it at every frame: its orange part covers the cards in view (two pieces when they run past
+	 * the last card into the first).
+	 */
+
+	const carousel = (root) => {
+		const DELAY = 3000; // ms between moves
+		const SPEED = 800; // ms a move takes
+		const IDLE = 150; // ms without scrolling that count as coming to rest
+		const DRAG_MIN = 30; // px a mouse drag must cover to move on a card when let go
+		const list = $('ul', root);
+		const cards = [...list.children];
+		const count = cards.length;
+		if (count < 2) return;
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+		const copy = (card) => {
+			const el = card.cloneNode(true);
+			el.setAttribute('aria-hidden', 'true');
+			el.inert = true;
+			return el;
+		};
+		list.prepend(...cards.map(copy));
+		list.append(...cards.map(copy));
+		const items = [...list.children];
+
+		let pos = count; // the item at rest, starting on the first original
+		let hovered = false;
+		let focused = false;
+		let visible = false;
+		let touching = false;
+		let drag = null; // { x, left } while a mouse drags
+		let raf = 0;
+		let timer = null;
+		let idleTimer = null;
+
+		// The progress bar
+		const progress = $('[data-carousel-progress]', root.parentElement);
+		const thumbs = progress ? $$('.carousel-progress_thumb', progress) : [];
+		const track = () => {
+			if (!progress) return;
+			const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+			const width = root.clientWidth - parseFloat(getComputedStyle(root).paddingLeft) * 2;
+			const inView = Math.max(1, Math.floor((width + gap) / step() + 0.05));
+			const at = (((root.scrollLeft / step() - count) % count) + count) % count; // 0 … count, fractional mid-move
+			thumbs[0].style.left = (at / count * 100) + '%';
+			thumbs[0].style.width = (Math.min(inView, count - at) / count * 100) + '%';
+			thumbs[1].style.width = (Math.max(0, at + inView - count) / count * 100) + '%';
+		};
+
+		// Distance from one card to the next; item i is at rest at scrollLeft = i * step()
+		const step = () => items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
+		const nearest = () => Math.round(root.scrollLeft / step());
+
+		// At rest on a copy: jump to the matching original
+		const normalize = () => {
+			pos = nearest();
+			if (pos < count) pos += count;
+			else if (pos >= 2 * count) pos -= count;
+			root.scrollLeft = pos * step();
+		};
+
+		const stop = () => {
+			if (!raf) return;
+			cancelAnimationFrame(raf);
+			raf = 0;
+			root.classList.remove('is-animating');
+		};
+
+		const play = () => {
+			clearTimeout(timer);
+			if (reduce.matches) return;
+			timer = setTimeout(() => {
+				if (hovered || focused || !visible || touching || drag || raf || document.hidden) play();
+				else glideTo(nearest() + 1);
+			}, DELAY);
+		};
+
+		// Come to rest: back onto the originals, end a drag, and wait for the next move
+		const settle = () => {
+			root.classList.remove('is-dragging');
+			normalize();
+			play();
+		};
+
+		// Glide to item i, easing in and out, then settle
+		const glideTo = (i) => {
+			stop();
+			const from = root.scrollLeft;
+			const to = i * step();
+			if (reduce.matches || Math.abs(to - from) < 1) {
+				root.scrollLeft = to;
+				settle();
+				return;
+			}
+			root.classList.add('is-animating');
+			let start = null;
+			const frame = (time) => {
+				if (start === null) start = time;
+				const t = Math.min((time - start) / SPEED, 1);
+				const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+				root.scrollLeft = from + (to - from) * eased;
+				if (t < 1) {
+					raf = requestAnimationFrame(frame);
+					return;
+				}
+				raf = 0;
+				root.classList.remove('is-animating');
+				settle();
+			};
+			raf = requestAnimationFrame(frame);
+		};
+
+		// Scrolled by hand (touch, trackpad, wheel, keys): settle once it stops
+		const onScroll = () => {
+			track();
+			if (raf || drag) return;
+			clearTimeout(idleTimer);
+			idleTimer = setTimeout(() => { if (!touching) settle(); }, IDLE);
+		};
+		root.addEventListener('scroll', onScroll, { passive: true });
+
+		// A hand on it stops a move in progress
+		root.addEventListener('touchstart', () => { touching = true; stop(); }, { passive: true });
+		const touchEnd = () => { touching = false; onScroll(); };
+		root.addEventListener('touchend', touchEnd);
+		root.addEventListener('touchcancel', touchEnd);
+		root.addEventListener('wheel', stop, { passive: true });
+
+		// Mouse drag; on letting go it glides to the next card in the drag's direction
+		root.addEventListener('pointerdown', (e) => {
+			if (e.pointerType !== 'mouse' || e.button !== 0) return;
+			e.preventDefault(); // no text selection
+			stop();
+			drag = { x: e.clientX, left: root.scrollLeft };
+			root.classList.add('is-dragging');
+			root.setPointerCapture(e.pointerId);
+		});
+		root.addEventListener('pointermove', (e) => {
+			if (drag) root.scrollLeft = drag.left - (e.clientX - drag.x);
+		});
+		const dragEnd = (e) => {
+			if (!drag) return;
+			const moved = e.clientX - drag.x;
+			const at = root.scrollLeft / step();
+			drag = null;
+			if (moved < -DRAG_MIN) glideTo(Math.ceil(at));
+			else if (moved > DRAG_MIN) glideTo(Math.floor(at));
+			else glideTo(Math.round(at));
+		};
+		root.addEventListener('pointerup', dragEnd);
+		root.addEventListener('pointercancel', dragEnd);
+
+		// Paused while the mouse is over it or it has keyboard focus
+		root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovered = true; });
+		root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hovered = false; });
+		root.addEventListener('focusin', () => { focused = true; });
+		root.addEventListener('focusout', () => { focused = false; });
+
+		new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.5 }).observe(root);
+
+		// A new width changes the cards' size: keep the same card in place
+		new ResizeObserver(() => {
+			stop();
+			root.scrollLeft = pos * step();
+			track();
+		}).observe(root);
+
+		root.scrollLeft = pos * step();
+		track();
+		play();
+	};
+	$$('[data-carousel]').forEach(carousel);
 
 })();

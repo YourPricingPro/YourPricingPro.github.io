@@ -66,7 +66,7 @@ There is no template or build step, so some things exist in several files. Chang
 - **Font**: Rethink Sans for all text, headings included (`--font`). It is a variable font, self-hosted in `fonts/` as one woff2 per subset that holds every weight from 400 to 800, so any weight in that range works; nothing heavier exists, so don't write 900. Pages preload the Latin subset. Sizes, weights and line heights are written out in each rule.
 - **Dark mode** follows the visitor's device setting (`prefers-color-scheme`); there is no switch on the page. The dark values override the same variables in the `@media (prefers-color-scheme: dark)` block right below `:root`, so components only use the variables (`--ink`, `--on-accent`, `--bg-card`, …) instead of hard-coded `#000`/`#fff`. The few fixed colours are the same in both themes on purpose: white text on the hero photos, the black menu bar on phones and the light footer text. Text and line icons on orange (buttons, the stats' icon circles, the contact band) are white in the light theme, a deliberate choice although white on orange is only 2.6:1 (the design system records it as an exception), and near-black in the dark one. A few image-specific tweaks sit next to their components: on desktop the hero photo is narrower and starts below the nav, so the light title sits on the grey page instead of the light wall in the photo, and the About and 404 photos are dimmed slightly. `images/pricing-cycle.svg` and the client logos carry their own dark colours in a `<style>` block, and the booking calendar gets its dark colours from its embed snippet (see "Booking page"). Every dark text colour pair passes WCAG AA (4.5:1). A `darkreader-lock` meta tag stops the Dark Reader extension darkening the page a second time.
 - **Class names** describe what a thing is: `block`, `block_part`, `block--variant` (e.g. `service-card`, `service-card_icon`, `btn--primary`).
-- **State classes** set by JavaScript start with `is-` (`is-sticky`, `is-visible`, `is-leaving`, `is-open`, `is-animating`, `is-active`, `is-revealed`).
+- **State classes** set by JavaScript start with `is-` (`is-sticky`, `is-visible`, `is-leaving`, `is-open`, `is-animating`, `is-dragging`, `is-active`, `is-revealed`).
 - **JavaScript hooks** are `data-` attributes, so restyling never breaks behaviour.
 - **Breakpoints**: sm 576px, md 768px, lg 992px, xl 1200px (listed at the top of `style.css`). Media queries use the range syntax: `(width >= 768px)` from md, `(width < 768px)` below md. `main.js` uses the same syntax in `matchMedia()`.
 - **Design system values**: colours, the card shadow (`0 4px 16px` at 15%, 30% in dark mode), the 6px corners of buttons and fields, the 12px corners of cards and the contact dialog (`radius-md`), the focus ring and the spacing follow the YourPricing.Pro design system. Spacing is on its 4px grid: sections are padded 96px, 64px from 768 to 991px and 48px on phones; cards 24px, 16px on phones; the gaps between blocks are multiples of 4px too, so a new margin or padding should be one (the few exceptions keep the 75px menu bar and the footer at their heights, and the 1px under card titles). `--shadow-card` is the only shadow: cards, the contact dialog, the sticky menu bar and the photos use it, and buttons take it on hover. Stat numbers are 32px at weight 800 and body text runs at about 28px line height (1.65); card titles (20px) and stat labels (16px, weight 600) keep the site's own sizes. The roadmap's bars are pills (`radius-pill`). The headings (44px section titles, the 61px hero title at weight 800) and the orange eyebrow labels (14px bold, 3px tracking) keep the site's own style, bolder than the system's `title`, `display` and `label`. Body text is #6f6f6f, its lightest grey that still passes 4.5:1 on white and on the grey bands. Keyboard focus shows a 3px ring in `--ink` (2px away); on the dark menu bar and footer it takes their light text colour, and on the orange band `--focus-on-accent`.
@@ -108,7 +108,7 @@ On a page without a hero photo (the legal and booking pages, and `404.html`), th
 
 ### Service card
 
-Add another card inside `.services` (the grid places 1 / 2 / 4 per row automatically and, from 768px, makes every card as tall as the tallest one). Its icon is an orange line icon in the top-left corner, its lines aligned with the title. Cards don't react to hover. The cards are a gutter (24px) apart, and the wide card sits the same distance below the grid:
+In the What section the cards are a carousel (see "Carousel" below); in the How section a grid. Add another card inside `.services` (the grid places 1 / 2 / 4 per row automatically and, from 768px, makes every card as tall as the tallest one). Its icon is an orange line icon in the top-left corner, its lines aligned with the title. Cards don't react to hover. The cards are a gutter (24px) apart, and the wide card sits the same distance below the grid:
 
 ```html
 <li class="service-card">
@@ -188,9 +188,34 @@ Pages that can be shorter than the window (`404.html`, `impressum/index.html`, `
 - `forwardQueryParams` passes the page's query string on, so `quick-call/?name=Jane%20Doe&email=jane@example.com` opens the booking form already filled in.
 - `.booking_calendar` keeps 600px free while the calendar loads, so the footer doesn't jump. Without JavaScript a `<noscript>` link to the same event on cal.com shows instead.
 
+### Carousel
+
+The What section's cards sit in one row that moves on by one card every 3 seconds, sliding right to left, in an endless loop, all as tall as the tallest card. The next card always peeks in at the right edge, so it's clear there are more: 4.3 cards in view from 992px, 2.4 from 768px, and on phones one card at 84% of the row; the cards are a gutter (24px) apart, as in the grid. A progress bar under the row shows where the cards in view sit among all eight (see below). Each card shows its number (`01` to `08`, `service-card_number`, 32px orange at weight 400, the font's lightest, to match the How icons' thin lines, on a 32px line so the digits sit 24px from the card's top and 16px above the title, like an icon's lines; hidden from screen readers) where the other cards have their icon; a new card takes the next number. To reorder the cards, renumber them and put the services in the same order in the JSON-LD, `index.html.md` and `llms.txt` (see "Copies to keep in sync").
+
+```html
+<div class="carousel" data-carousel role="region" aria-label="Services" tabindex="0">
+	<ul class="services services--carousel">
+		<li class="service-card">
+			<span class="service-card_number" aria-hidden="true">01</span>
+			<h3>Title</h3>
+			<p>Description.</p>
+		</li>
+	</ul>
+</div>
+<div class="carousel-progress" data-carousel-progress aria-hidden="true">
+	<div class="carousel-progress_track"><span class="carousel-progress_thumb"></span><span class="carousel-progress_thumb"></span></div>
+</div>
+```
+
+- It's a native sideways scroller with scroll snapping, so touch, trackpads, Shift + wheel and the arrow keys (once it has focus) move it without any script; `main.js` adds the autoplay, the loop and mouse dragging. A vertical mouse wheel still scrolls the page.
+- For the loop, `main.js` copies all the cards on both sides and, whenever the row comes to rest on a copy, jumps without animation to the matching original. The copies are `aria-hidden` and `inert`, so edit only the cards in `index.html`.
+- Autoplay glides over 800ms (eased, frame by frame, with snapping off meanwhile: `is-animating`, and `is-dragging` while a mouse drags). It pauses while the mouse is over the row or it has keyboard focus, while it's less than half in view or the tab is hidden, and doesn't run at all with "reduce motion" on.
+- The carousel's padding leaves room for the cards' shadows and negative margins cancel it, so the cards line up with the container; a mask fades cards out over that padding as they slide past the edges. The card width comes from the carousel's own width (`cqi` units). The scrollbar is hidden.
+- The progress bar (`data-carousel-progress`, right after the carousel in the same container) is `aria-hidden`: it's only a visual cue. `main.js` updates it on every scroll frame. The orange part covers the cards in view, and while they run past the last card into the first it splits into two pieces, one at each end of the track (hence the two thumbs).
+
 ### How card
 
-The How section uses the same service cards, each with its own icon (none repeats an icon from the What section), in `<ul class="services services--two">`: two per row from 768px instead of four from 992px, one on phones. Add one with the service-card markup above; the title is the point's first sentence, without the full stop. Keep the list in step with `index.html.md` (see "Copies to keep in sync").
+The How section uses the same service cards, each with its own icon (the What cards have numbers instead), in `<ul class="services services--two">`: two per row from 768px instead of four from 992px, one on phones. Add one with the service-card markup above; the title is the point's first sentence, without the full stop. Keep the list in step with `index.html.md` (see "Copies to keep in sync").
 
 ### Process timeline (How section)
 
@@ -234,6 +259,7 @@ Don't mix in icons from other sets (Font Awesome, Flaticon, …): that's how the
 | `data-counters` / `data-count` / `data-count-done` | Counts numbers up over 7s when the section scrolls into view; a `data-count-done` element beside the number (the `+` in `$200M+`) appears when the count has finished |
 | `data-contact` | Opens the contact form in a modal dialog instead of following the `mailto:` link (which stays as the fallback without JavaScript); the form posts to web3forms. Links to `#contact-section` (the menu's Contact) also open it, once the scroll to the contact band has stopped, and so does arriving at the page with that hash |
 | `data-year` | Filled with the current year |
+| `data-carousel` | Turns the What cards into an endless carousel: autoplay one card at a time (paused on hover, focus, out of view, and off with "reduce motion"), mouse drag, native swipe and scroll; moves the `data-carousel-progress` bar with it (see "Carousel") |
 | `data-to-top` | The footer's back-to-top notch: shown on long pages (at least 2400px and 1.5 windows tall), scrolls to the top (smoothly unless "reduce motion" is on) and moves keyboard focus to the logo |
 
 ## Images
@@ -262,7 +288,7 @@ Don't mix in icons from other sets (Font Awesome, Flaticon, …): that's how the
 There is no test suite. Before calling a change done, check it in the built-in browser: start the `site` preview (`.claude/launch.json`, port 8765; outside Claude Code, `python3 -m http.server` and http://localhost:8000). Opening `index.html` straight from disk works too, but the footer links then show a folder listing instead of the legal pages. The site should look and behave the same unless the change is meant to alter it. Check:
 
 - Widths on both sides of each breakpoint (e.g. 375, 767/768, 991/992, 1199/1200 and 1440px), in light and dark mode, and once with "reduce motion" on.
-- The slider (autoplay, swipe), the sticky navbar, the mobile menu, the counters, the reveal animations and the contact dialog (open, Esc, send).
+- The slider (autoplay, swipe), the What carousel (autoplay, the loop, drag, swipe, sideways wheel, arrow keys, pause on hover), the sticky navbar, the mobile menu, the counters, the reveal animations and the contact dialog (open, Esc, send).
 - `404.html` (from 992px the photo and text centred between menu bar and footer, the head never cropped, also in a short window; below that the smaller square photo, centred, under the same gap as the other pages), `impressum/index.html`, `privacy/index.html` and `quick-call/index.html` (the calendar loads, in both themes), and that the console shows no errors and no request returns 404.
 - For a change that touches painting, stacking or transforms, compare screenshots before and after.
 

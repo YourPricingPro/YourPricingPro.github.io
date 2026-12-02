@@ -2,7 +2,7 @@
 
 *I'm Pavel, and pricing is what I do best.*
 
-Freelance software pricing consultant based in Frankfurt, Germany, with more than 15 years of experience in pricing for leading software companies. I help software companies create and implement pricing strategies that reflect the value of their offerings — across software licenses, SaaS, PaaS, IaaS, and any other model.
+Independent software pricing consultant based in Frankfurt, Germany, with more than 15 years of experience in pricing for leading software companies. I help software companies create and implement pricing strategies that reflect the value of their offerings — across software licenses, SaaS, PaaS, IaaS, and any other model.
 
 [Get pricing help now](mailto:info@yourpricing.pro)
 
@@ -15,7 +15,7 @@ Freelance software pricing consultant based in Frankfurt, Germany, with more tha
 
 ## About Me
 
-I'm a freelance pricing consultant with more than 15 years of experience in tech pricing. I've worked for leading international software companies, large and small, and I'm here to sprinkle some magic on your pricing strategy with approaches battle-tested at dozens of SaaS companies.
+I'm an independent pricing consultant with more than 15 years of experience in tech pricing. I've worked for leading international software companies, large and small, and I'm here to sprinkle some magic on your pricing strategy with approaches battle-tested at dozens of SaaS companies.
 
 - **Name:** Pavel Storozhuk
 - **HQ:** Frankfurt, Germany
@@ -33,21 +33,21 @@ Most commonly, I help my clients with:
 
 Designing a new pricing strategy, including packaging, price structure, and discounting.
 
-### Price realization
-
-Making discounting more strategic and building pricing discipline across GTM channels.
-
-### Price level calibration
-
-Optimizing product price points to maximize revenue, product adoption, or customer retention.
-
 ### New launches
 
 Developing a comprehensive, data-driven pricing strategy for new offerings or business models.
 
+### Price realization
+
+Making discounting more strategic and building pricing discipline across GTM channels.
+
 ### Pricing diagnostics
 
 Analyzing your current pricing strategy and price realization to identify and size pricing opportunities.
+
+### Price level calibration
+
+Optimizing product price points to maximize revenue, product adoption, or customer retention.
 
 ### Competitive benchmarking
 
