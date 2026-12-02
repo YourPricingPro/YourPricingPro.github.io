@@ -37,13 +37,13 @@ Designing a new pricing strategy, including packaging, price structure, and disc
 
 Developing a comprehensive, data-driven pricing strategy for new offerings or business models.
 
-### Price realization
-
-Making discounting more strategic and building pricing discipline across GTM channels.
-
 ### Pricing diagnostics
 
 Analyzing your current pricing strategy and price realization to identify and size pricing opportunities.
+
+### Price realization
+
+Making discounting more strategic and building pricing discipline across GTM channels.
 
 ### Price level calibration
 
