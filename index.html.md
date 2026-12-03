@@ -11,7 +11,7 @@ Independent software pricing consultant based in Frankfurt, Germany, with more t
 - **Projects completed:** 32
 - **Revenue unlocked:** $200M+
 - **Years of experience:** 15
-- **Cups of coffee:** 19,478
+- **Cups of coffee:** 21,378
 
 ## About Me
 
