@@ -532,7 +532,7 @@ button {
 	left: 0;
 	right: 0;
 	z-index: 3;
-	padding: 0 1rem;
+	padding: 0 16px;
 	line-height: 1.8; /* the bar is 75px tall on every page (.section--page-top) */
 }
 
@@ -596,8 +596,8 @@ button {
 
 .site-nav_brand {
 	display: inline-block;
-	margin-right: 1rem;
-	padding: 1rem 0; /* with the 24px font's 1.8 line height, sets the bar's 75px height: the same on every page, at every width, sticky or not */
+	margin-right: 16px;
+	padding: 16px 0; /* with the 24px font's 1.8 line height, sets the bar's 75px height: the same on every page, at every width, sticky or not */
 	font-size: 24px;
 	text-decoration: none;
 	white-space: nowrap;
@@ -624,7 +624,7 @@ button {
 
 /* Hamburger button, mobile only */
 .site-nav_toggle {
-	padding: 0.25rem 0 0.25rem 0.75rem;
+	padding: 4px 0 4px 12px;
 	font-size: 16px;
 	line-height: 1;
 	color: rgba(255, 255, 255, 0.5);
@@ -690,7 +690,7 @@ button {
 
 .site-nav_link {
 	display: block;
-	padding: 0.7rem 20px;
+	padding: 11.2px 20px;
 	font-size: 14px;
 	font-weight: 600;
 	text-transform: uppercase;
@@ -1114,7 +1114,7 @@ button {
 		display: block;
 		font-size: 14px;
 		line-height: 1.25;
-		letter-spacing: 0.03em;
+		letter-spacing: 0.42px; /* 0.03em at 14px */
 		white-space: nowrap;
 	}
 }
@@ -1204,7 +1204,7 @@ button {
 @media (width >= 992px) {
 	.about_head {
 		grid-column: 2;
-		padding: 6rem 0 0 3rem;
+		padding: 96px 0 0 48px;
 	}
 
 	.about_head h1,
@@ -1214,7 +1214,7 @@ button {
 
 	.about_body {
 		grid-column: 2;
-		padding: 0 0 6rem 3rem;
+		padding: 0 0 96px 48px;
 	}
 }
 
@@ -1230,7 +1230,7 @@ button {
 /* Label / value rows (Name, HQ, ...) */
 .info-list {
 	margin: 32px 0 0;
-	padding: 0 0.5rem;
+	padding: 0 8px;
 }
 
 @media (width >= 768px) {
@@ -1638,7 +1638,7 @@ button {
 .process_bar {
 	display: flex;
 	align-items: center;
-	gap: 0.3em;
+	gap: 4.5px; /* 0.3em at 15px */
 	height: 28px;
 	padding: 0 16px;
 	font-size: 15px;
@@ -1899,7 +1899,7 @@ button {
 		float: none;
 		width: 288px;
 		height: auto;
-		margin-bottom: 1rem;
+		margin-bottom: 16px;
 		order: 1;
 	}
 
@@ -1963,10 +1963,10 @@ button {
 .client--ukg { --w: 90px; }
 .client--mistral { --w: 136px; }
 
-.client:nth-child(1) { --y: -0.75rem; }
-.client:nth-child(2) { --y: 1rem; }
-.client:nth-child(3) { --x: 0.75rem; --y: 0.25rem; }
-.client:nth-child(4) { --x: -0.5rem; --y: 1.75rem; }
+.client:nth-child(1) { --y: -12px; }
+.client:nth-child(2) { --y: 16px; }
+.client:nth-child(3) { --x: 12px; --y: 4px; }
+.client:nth-child(4) { --x: -8px; --y: 28px; }
 
 /* From md: four spots on a 12-column grid that line up neither in rows nor in columns: low on
  * the left, high in the middle, low left of centre, and the right-hand one rising halfway into the
@@ -1975,7 +1975,7 @@ button {
 	.clients {
 		grid-template-columns: repeat(12, 1fr);
 		row-gap: 56px;
-		padding-top: 1rem;
+		padding-top: 16px;
 	}
 
 	.client--eightfold { --w: 222px; }
@@ -1983,18 +1983,18 @@ button {
 	.client--ukg { --w: 140px; }
 	.client--mistral { --w: 244px; }
 
-	.client:nth-child(1) { --x: 0; --y: 2.25rem; grid-area: 1 / 1 / 2 / 6; }
-	.client:nth-child(2) { --x: 0; --y: -1.25rem; grid-area: 1 / 6 / 2 / 11; }
-	.client:nth-child(3) { --x: 0; --y: 1.25rem; grid-area: 2 / 4 / 3 / 9; }
-	.client:nth-child(4) { --x: 0; --y: -1.75rem; grid-area: 2 / 9 / 3 / 13; }
+	.client:nth-child(1) { --x: 0; --y: 36px; grid-area: 1 / 1 / 2 / 6; }
+	.client:nth-child(2) { --x: 0; --y: -20px; grid-area: 1 / 6 / 2 / 11; }
+	.client:nth-child(3) { --x: 0; --y: 20px; grid-area: 2 / 4 / 3 / 9; }
+	.client:nth-child(4) { --x: 0; --y: -28px; grid-area: 2 / 9 / 3 / 13; }
 }
 
 /* From lg there's room to nudge sideways too; on tablets a wide logo in a right-hand spot would
  * stick out past the container */
 @media (width >= 992px) {
-	.client:nth-child(1) { --x: 0.75rem; }
-	.client:nth-child(2) { --x: 2rem; }
-	.client:nth-child(3) { --x: -1.5rem; }
+	.client:nth-child(1) { --x: 12px; }
+	.client:nth-child(2) { --x: 32px; }
+	.client:nth-child(3) { --x: -24px; }
 }
 
 /* Each logo drifts slowly: up and down with `transform`, side to side with `translate`. The two
@@ -2143,12 +2143,12 @@ button {
 
 	.not-found .about_head {
 		grid-row: 2;
-		padding: 2rem 0 0 3rem; /* even top and bottom with the text's, so the block sits in the middle */
+		padding: 32px 0 0 48px; /* even top and bottom with the text's, so the block sits in the middle */
 	}
 
 	.not-found .about_body {
 		grid-row: 3;
-		padding: 0 0 2rem 3rem;
+		padding: 0 0 32px 48px;
 	}
 }
 
@@ -2465,7 +2465,7 @@ html:has(.contact-modal[open]) {
 
 .contact-form_field label {
 	display: block;
-	margin-bottom: 0.35rem;
+	margin-bottom: 5.6px;
 	font-size: 15px;
 	font-weight: 600;
 	color: var(--ink);
@@ -2476,7 +2476,7 @@ html:has(.contact-modal[open]) {
 	display: block;
 	width: 100%;
 	margin: 0;
-	padding: 0.75rem 1rem;
+	padding: 12px 16px;
 	font-family: inherit;
 	font-size: 17px; /* 16px or more, so iPhones don't zoom in on focus */
 	line-height: 1.5;
@@ -2488,9 +2488,9 @@ html:has(.contact-modal[open]) {
 }
 
 /* Shrinks on short screens (phones, tablets in landscape) so the whole form fits without scrolling;
- * 42rem is roughly everything else in the modal. */
+ * 672px is roughly everything else in the modal. */
 .contact-form_field textarea {
-	height: clamp(7rem, 100dvh - 42rem, 13.5rem);
+	height: clamp(112px, 100dvh - 672px, 216px);
 	resize: vertical;
 }
 
@@ -2502,7 +2502,7 @@ html:has(.contact-modal[open]) {
 }
 
 .contact-form_error {
-	padding: 0.75rem 1rem;
+	padding: 12px 16px;
 	font-size: 15px;
 	color: var(--ink);
 	background: color-mix(in srgb, var(--danger) 12%, transparent);
@@ -2522,5 +2522,4 @@ html:has(.contact-modal[open]) {
 /* Phones: full-width buttons and tighter fields */
 @media (width < 576px) {
 	.contact-modal .btn { width: 100%; }
-	.contact-form_field { margin-bottom: 1rem; }
 }
