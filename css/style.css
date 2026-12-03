@@ -260,37 +260,19 @@ button {
 	background: var(--bg-alt);
 }
 
-/* Background patterns from the design system, one per page and redrawn in CSS behind the content
- * (the section isolates them, so z-index -1 stays above its own background). */
-
-/* Price point (the How section): a dot grid at half the design system's scale in the top right
- * corner, fading out toward the text and the cards like the ledger. Unlike the design system's,
- * without the orange dot. */
+/* Background patterns from the design system, one per section, redrawn in CSS on its ::before
+ * behind the content (the section, positioned by .section, isolates them, so z-index -1 stays
+ * above its own background). Each sits in the top right corner and fades out toward the text. */
 .section--dots,
 .section--ledger,
 .section--sections,
 .section--gallery,
 .section--trail {
-	position: relative;
 	isolation: isolate;
 }
 
-.section--dots::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	right: 0;
-	z-index: -1;
-	width: min(50%, 720px);
-	height: 100%;
-	background: radial-gradient(circle, var(--pattern-dot) 1.15px, transparent 1.7px) right 0 top 0 / 16px 16px;
-	mask-image: radial-gradient(farthest-side at 100% 0, rgba(0, 0, 0, 0.8), transparent);
-	pointer-events: none;
-}
-
-/* Ledger (the What section): graph paper in the top right corner, a fine line every 30px and a
- * heavier one every 150px, fading out toward the text and the cards. Unlike the design system's,
- * without the orange trend line. The grid starts at the right edge, like the dots. */
+/* The home page's two: half the section's width (at most 720px) and its full height */
+.section--dots::before,
 .section--ledger::before {
 	content: "";
 	position: absolute;
@@ -299,20 +281,31 @@ button {
 	z-index: -1;
 	width: min(50%, 720px);
 	height: 100%;
+	mask-image: radial-gradient(farthest-side at 100% 0, rgba(0, 0, 0, 0.8), transparent);
+	pointer-events: none;
+}
+
+/* Price point (the How section): a dot grid at half the design system's scale. Unlike the design
+ * system's, without the orange dot. */
+.section--dots::before {
+	background: radial-gradient(circle, var(--pattern-dot) 1.15px, transparent 1.7px) right 0 top 0 / 16px 16px;
+}
+
+/* Ledger (the What section): graph paper, a fine line every 30px and a heavier one every 150px,
+ * starting at the right edge like the dots. Unlike the design system's, without the orange trend
+ * line. */
+.section--ledger::before {
 	background:
 		linear-gradient(to left, var(--pattern-ledger) 1.5px, transparent 0) right top / 150px 150px,
 		linear-gradient(var(--pattern-ledger) 1.5px, transparent 0) right top / 150px 150px,
 		linear-gradient(to left, var(--pattern-ledger-fine) 1px, transparent 0) right top / 30px 30px,
 		linear-gradient(var(--pattern-ledger-fine) 1px, transparent 0) right top / 30px 30px;
-	mask-image: radial-gradient(farthest-side at 100% 0, rgba(0, 0, 0, 0.8), transparent);
-	pointer-events: none;
 }
 
-/* The other pages' patterns, each in the top right corner and fading out toward the text like the
- * dots: section signs on the legal pages, a video call's gallery view on the booking page and a
- * footpath to a dead end on the 404 page. Lighter than the home page's patterns, and unlike the
- * design system's without their orange detail (one sign, the speaker's frame), except the 404's
- * orange cross, which the corner's fade softens. */
+/* The other pages' patterns: section signs on the legal pages, a video call's gallery view on the
+ * booking page and a footpath to a dead end on the 404 page. Lighter than the home page's patterns,
+ * and unlike the design system's without their orange detail (one sign, the speaker's frame),
+ * except the 404's orange cross, which the corner's fade softens. */
 .section--sections::before,
 .section--gallery::before,
 .section--trail::before {
@@ -351,9 +344,10 @@ button {
 	.section--trail::before { background-position: right -116px top; background-size: 246px 240px; }
 }
 
-/* First section of a page without a hero (legal and booking pages): the same gap below the menu bar
- * and above the footer as a section's padding (96px, 64px on tablets, 48px on phones). From 992px
- * the bar lies over the page, so its 75px height is added at the top; change it with the bar's height */
+/* First section of a page without a hero photo (legal, booking and 404 pages): the same gap below
+ * the menu bar and above the footer as a section's padding (96px, 64px on tablets, 48px on phones).
+ * From 992px the bar lies over the page, so its 75px height is added at the top; change it with the
+ * bar's height */
 @media (width >= 992px) {
 	.section--page-top { padding-top: calc(96px + 75px); }
 }
@@ -376,7 +370,8 @@ button {
 	margin-bottom: 0;
 }
 
-/* h1 on a page whose title sits in a section's text (404.html, quick-call/index.html) */
+/* A section's title: the h2 on the home page, the h1 on a page whose title sits in a section's text
+ * (404.html, quick-call/index.html) */
 .section-text h1,
 .section-text h2 {
 	margin-bottom: 20px;
@@ -689,10 +684,6 @@ button {
 	list-style: none;
 }
 
-@media (width < 992px) {
-	.site-nav_list { padding-bottom: 0; } /* the last link's own padding sets the space below it */
-}
-
 @media (width >= 992px) {
 	.site-nav_list { flex-direction: row; }
 }
@@ -812,20 +803,17 @@ button {
 	box-shadow: var(--shadow-card);
 }
 
+/* One column: the photo fills the slide. The person stands at 58% of the photos' width, right of
+ * centre, so put that point in the middle of the slide. Below 992px the photo fills the slide
+ * height, so it is drawn var(--hero-height) × 2600 / 1985 wide (the photos' pixel size), and a %
+ * offset can't do this at every width. max() stops at 100%, where the photo's right edge meets the
+ * slide's, so near 992px the person stays a little right of centre rather than the wall running out */
 @media (width < 992px) {
 	.slide_photo {
 		z-index: 0;
 		width: 100%;
+		background-position: max(100%, 50% - 0.08 * var(--hero-height) * 2600 / 1985) center;
 	}
-}
-
-/* One column: the person stands at 58% of the photos' width, right of centre, so put that point
- * in the middle of the slide. Below 992px the photo fills the slide height, so it is drawn
- * var(--hero-height) × 2600 / 1985 wide (the photos' pixel size), and a % offset can't do this
- * at every width. max() stops at 100%, where the photo's right edge meets the slide's,
- * so near 992px the person stays a little right of centre rather than the wall running out */
-@media (width < 992px) {
-	.slide_photo { background-position: max(100%, 50% - 0.08 * var(--hero-height) * 2600 / 1985) center; }
 }
 
 /* Slanted panels in the page colour along the photo's left edge */
@@ -870,20 +858,14 @@ button {
 	}
 }
 
+/* Below lg: over the photo, starting just below the neck (the photo fills the slide height up to
+ * 991px wide, so it's a fixed offset) */
 @media (width < 992px) {
 	.slide_content {
 		z-index: 1;
-		width: 100%;
-		padding: 16px;
-	}
-}
-
-/* Below lg: text starts just below the neck (the photo fills the slide height up to 991px wide,
- * so it's a fixed offset) */
-@media (width < 992px) {
-	.slide_content {
 		align-items: flex-start;
-		padding-top: 20rem;
+		width: 100%;
+		padding: 320px 16px 16px;
 	}
 }
 
@@ -1466,7 +1448,6 @@ button {
 	font: inherit;
 	color: inherit;
 	text-align: left;
-	cursor: pointer;
 }
 
 .service-card_toggle .icon {
@@ -2053,7 +2034,7 @@ button {
 }
 
 .cta :focus-visible {
-	outline-color: var(--focus-on-accent); /* the default orange ring would vanish on the orange band; dark keeps 6.3:1 */
+	outline-color: var(--focus-on-accent); /* dark in both themes: dark mode's light --ink ring would be faint on orange; this keeps 6.3:1 */
 }
 
 .cta h2 {
@@ -2118,14 +2099,12 @@ button {
  * 8px a line's height leaves above its capitals, which the button's edge doesn't have */
 .not-found .btn { margin-top: 8px; }
 
-/* One column: the button is centred under the text, like the photo above it */
+/* One column: a little wider crop than About's 4:5, and smaller than the full width and centred, so
+ * the photo doesn't fill half the screen; the button centred under the text, like the photo above
+ * it. The gap below the menu bar comes from .section--page-top */
 @media (width < 992px) {
 	.not-found_action { text-align: center; }
-}
 
-/* One column: a little wider crop than About's 4:5, and smaller than the full width and centred, so
- * the photo doesn't fill half the screen. The gap below the menu bar comes from .section--page-top */
-@media (width < 992px) {
 	.not-found .about_head { padding-top: 0; }
 
 	.not-found .about_photo {
@@ -2178,7 +2157,7 @@ button {
 }
 
 /* Put on <body> of the pages that can be shorter than the window (404.html, impressum/index.html,
- * privacy/index.html): keeps the footer at the bottom of the window however little content there is */
+ * privacy/index.html, quick-call/index.html): keeps the footer at the bottom of the window however little content there is */
 .page-fill {
 	display: flex;
 	flex-direction: column;
@@ -2351,9 +2330,8 @@ button {
 	color: var(--accent);
 }
 
-/* Keyboard focus: a white ring, rounded over the notch (the orange one would vanish on the orange band) */
+/* Keyboard focus: the footer's white ring, rounded over the notch */
 .site-footer_top:focus-visible {
-	outline-color: #fff;
 	border-radius: 24px 24px 4px 4px;
 }
 
@@ -2446,7 +2424,7 @@ html:has(.contact-modal[open]) {
 	background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
-/* Keyboard focus: a grey ring instead of the orange one, which looked loud on this small button */
+/* Keyboard focus: a grey ring instead of the full --ink one, which looked loud on this small button */
 .contact-modal_close:focus-visible {
 	outline-color: color-mix(in srgb, var(--ink) 45%, transparent);
 }
