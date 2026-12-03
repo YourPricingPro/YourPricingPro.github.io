@@ -81,6 +81,13 @@
 	--bg-footer: #232931;
 	--bg-nav: #fff; /* the menu bar once it sticks to the top */
 
+	/* Background patterns from the design system (see .section--dots and .section--twill) */
+	--pattern-dot: #d0d3d7;
+	--pattern-twill: #e4e6e9;
+	--pattern-twill-fine: #edeef0;
+	--pattern-ledger: #dfe2e6;
+	--pattern-ledger-fine: #eceef0;
+
 	/* Type and layout */
 	--font: "Rethink Sans", Arial, sans-serif; /* every text, headings included */
 	--shadow-card: 0 4px 16px 0 rgba(0, 0, 0, 0.15);
@@ -111,6 +118,11 @@
 		--bg-card: #45494f;
 		--bg-footer: #1b1d20;
 		--bg-nav: #1b1d20;
+		--pattern-dot: #4a4e54;
+		--pattern-twill: #43474d;
+		--pattern-twill-fine: #3c4045;
+		--pattern-ledger: #3a3d42;
+		--pattern-ledger-fine: #323539;
 		--shadow-card: 0 4px 16px 0 rgba(0, 0, 0, 0.3);
 	}
 }
@@ -243,6 +255,67 @@ button {
 
 .section--alt {
 	background: var(--bg-alt);
+}
+
+/* Background patterns from the design system, one per page and redrawn in CSS behind the content
+ * (the section isolates them, so z-index -1 stays above its own background). */
+
+/* Price point (the How section): a dot grid at half the design system's scale in the top right
+ * corner, fading out toward the text and the cards like the ledger. Unlike the design system's,
+ * without the orange dot. */
+.section--dots,
+.section--twill,
+.section--ledger {
+	position: relative;
+	isolation: isolate;
+}
+
+.section--dots::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: -1;
+	width: min(50%, 720px);
+	height: 100%;
+	background: radial-gradient(circle, var(--pattern-dot) 1.15px, transparent 1.7px) right 0 top 0 / 16px 16px;
+	mask-image: radial-gradient(farthest-side at 100% 0, rgba(0, 0, 0, 0.8), transparent);
+	pointer-events: none;
+}
+
+/* Ledger (the What section): graph paper in the top right corner, a fine line every 30px and a
+ * heavier one every 150px, fading out toward the text and the cards. Unlike the design system's,
+ * without the orange trend line. The grid starts at the right edge, like the dots. */
+.section--ledger::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: -1;
+	width: min(50%, 720px);
+	height: 100%;
+	background:
+		linear-gradient(to left, var(--pattern-ledger) 1.5px, transparent 0) right top / 150px 150px,
+		linear-gradient(var(--pattern-ledger) 1.5px, transparent 0) right top / 150px 150px,
+		linear-gradient(to left, var(--pattern-ledger-fine) 1px, transparent 0) right top / 30px 30px,
+		linear-gradient(var(--pattern-ledger-fine) 1px, transparent 0) right top / 30px 30px;
+	mask-image: radial-gradient(farthest-side at 100% 0, rgba(0, 0, 0, 0.8), transparent);
+	pointer-events: none;
+}
+
+/* Twill (the legal and booking pages): suit cloth up close in the top right corner, diagonal
+ * hairlines that fade out toward the text. Unlike the design system's, without an orange thread. */
+.section--twill::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: -1;
+	width: min(60%, 720px);
+	height: 480px;
+	background: repeating-linear-gradient(-55deg, var(--pattern-twill) 0 1.5px, transparent 1.5px 5px, var(--pattern-twill-fine) 5px 6px, transparent 6px 10px);
+	mask-image: radial-gradient(farthest-side at 100% 0, #000 25%, transparent);
+	pointer-events: none;
 }
 
 /* First section of a page without a hero (legal and booking pages): the same gap below the menu bar
@@ -920,6 +993,25 @@ button {
 	padding: 64px 0;
 	overflow-x: hidden;
 	background: var(--bg-alt);
+}
+
+/* Measure, from the design system's backgrounds: a ruler along the band's bottom edge, ticks every
+ * 8, 40 and 160px (6, 12 and 20px tall), fading in from the left. Behind the stats (z-index -1
+ * stays above the band's own background, which is its stacking context) */
+.stats::before {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: -1;
+	height: 20px;
+	background:
+		linear-gradient(to right, var(--pattern-ledger) 1.5px, transparent 0) 0 100% / 160px 20px repeat-x,
+		linear-gradient(to right, var(--pattern-ledger) 1.5px, transparent 0) 0 100% / 40px 12px repeat-x,
+		linear-gradient(to right, var(--pattern-ledger-fine) 1px, transparent 0) 0 100% / 8px 6px repeat-x;
+	mask-image: linear-gradient(to right, transparent, #000 60%);
+	pointer-events: none;
 }
 
 .stats_grid {
