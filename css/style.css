@@ -1086,8 +1086,8 @@ button {
 	.stat_label { font-size: 15px; } /* a step down with the number */
 }
 
-/* About: photo on the left, intro + details on the right from lg; one column below that
- * (the tight head-and-shoulders photo gets too narrow in two columns at md) */
+/* About: photo on the left, title, intro + details on the right from lg; one column below that, the
+ * photo under the title (the tight head-and-shoulders photo gets too narrow in two columns at md) */
 .about {
 	position: relative; /* affects paint order; removing it changes how the block is painted */
 }
@@ -1126,6 +1126,15 @@ button {
 	.about_photo img { object-position: center top; } /* crop from the bottom, never the head */
 }
 
+/* From sm to lg the full width blows the photo up to fill a portrait tablet's screen: cap it at 400px
+ * (500px tall), centred */
+@media (576px <= width < 992px) {
+	.about_photo {
+		justify-self: center;
+		width: min(100%, 400px);
+	}
+}
+
 /* Dark mode: tone down the bright wall and white shirt a little next to the grey page */
 @media (prefers-color-scheme: dark) {
 	.about_photo { filter: brightness(0.9); }
@@ -1137,6 +1146,33 @@ button {
 
 @media (width >= 992px) {
 	.about_body { padding: 6rem 0 6rem 3rem; }
+}
+
+/* Home page: the eyebrow and title are a block of their own (.about_head), so in one column the photo
+ * sits between the title and the text, 24px from each. From lg the head and the text stack in the right
+ * column beside the photo, spaced as one block */
+.about_head h2 { margin-bottom: 24px; }
+
+.about_head ~ .about_body { padding-top: 24px; }
+
+@media (width < 992px) {
+	.about_head { padding-top: 40px; }
+}
+
+@media (width >= 992px) {
+	.about_head {
+		grid-column: 2;
+		padding: 6rem 0 0 3rem;
+	}
+
+	.about_head h2 { margin-bottom: 20px; } /* the title's usual gap to the text below it */
+
+	.about_head ~ .about_photo { grid-area: 1 / 1 / span 2; }
+
+	.about_head ~ .about_body {
+		grid-column: 2;
+		padding-top: 0;
+	}
 }
 
 .about .section-text {
