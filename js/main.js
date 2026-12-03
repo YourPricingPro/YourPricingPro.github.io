@@ -1,7 +1,7 @@
 /*
  * Your Pricing Pro — site behaviour (no dependencies)
  *
- * Each module finds its elements by a data- attribute or class in index.html:
+ * Each module finds its elements by a data- attribute or class, on any page that has them:
  *   1. Helpers
  *   2. Hero slider        [data-slider]
  *   3. Mobile menu        [data-nav-toggle]
@@ -13,6 +13,8 @@
  *   9. Contact form       [data-contact], [data-contact-modal]
  *  10. Footer year        [data-year]
  *  11. Back to top        [data-to-top]
+ *  12. Carousel           [data-carousel]
+ *  13. Folding cards      [data-fold]
  */
 
 (() => {
@@ -38,7 +40,7 @@
 	const slider = (root) => {
 		const DELAY = 5000; // ms between autoplay moves
 		const SPEED = 1000; // ms an autoplay move takes
-		const SWIPE_SPEED = 250; // ms a swipe or dot click move takes
+		const SWIPE_SPEED = 250; // ms a swipe move takes
 		const SWIPE_MIN = 30; // px a swipe must travel to change the slide
 		const DRAG_MIN = 3; // px a touch must move sideways before the track follows it
 
@@ -81,9 +83,6 @@
 		let timer = null; // autoplay timeout
 		let hovered = false;
 
-		// The slide (0 … count - 1) that items[index] shows
-		const current = () => ((index % count) + count) % count;
-
 		// If items[index] is a clone, point index at the matching original instead; returns
 		// whether it changed. Runs after every move: a move cut short (resize, swipe) never fires
 		// transitionend, and without this the next moves would run off the end of the track
@@ -100,25 +99,16 @@
 			track.style.transform = `translateX(${px}px)`;
 		};
 
-		// Show items[index] and mark it and its dot as active
+		// Show items[index] and mark it as active
 		const move = (speed) => {
 			setOffset(-index * width, speed);
 			items.forEach((item, i) => item.classList.toggle('is-active', i === index));
-			dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current()));
 		};
 
 		// Move by step slides: positive forward, negative back, 0 snaps back into place
 		const go = (step, speed) => {
 			index += step;
 			move(speed);
-		};
-
-		// Go to slide i, the shortest way round the loop
-		const goTo = (i) => {
-			let step = i - (index % count);
-			if (step > count / 2) step -= count;
-			else if (step < -count / 2) step += count;
-			go(step, SWIPE_SPEED);
 		};
 
 		// Size the track and items to the slider's width
@@ -129,20 +119,6 @@
 			items.forEach((item) => { item.style.width = width + 'px'; });
 			move(0);
 		};
-
-		// One dot per slide
-		const dotsWrap = document.createElement('div');
-		dotsWrap.className = 'hero-slider_dots';
-		const dots = slides.map((slide, i) => {
-			const dot = document.createElement('button');
-			dot.className = 'hero-slider_dot';
-			dot.type = 'button';
-			dot.setAttribute('aria-label', 'Show slide ' + (i + 1));
-			dot.addEventListener('click', () => goTo(i));
-			dotsWrap.appendChild(dot);
-			return dot;
-		});
-		root.appendChild(dotsWrap);
 
 		// Once a move lands on a clone, jump to the matching original
 		track.addEventListener('transitionend', (e) => {
@@ -272,7 +248,7 @@
 		const SHOW = 350;
 		const bar = $('[data-nav]');
 		if (!bar) return;
-		const mobile = matchMedia('(width < 992px)'); // style.css keeps the bar in the page flow below lg
+		const mobile = window.matchMedia('(width < 992px)'); // style.css keeps the bar in the page flow below lg
 
 		// Fix or release the bar. On mobile the bar is part of the page flow: keep its space while
 		// it is fixed, so the content doesn't jump up (and anchor links land below the bar)
@@ -552,5 +528,251 @@
 		});
 	};
 	backToTop();
+
+
+	/* 12. Carousel --------------------------------------------------------
+	 * A [data-carousel] element scrolls its list sideways (style.css sets the row and the snap
+	 * points). Copies of the cards on both sides make the loop endless: whenever it comes to rest
+	 * on a copy, it jumps without animation to the matching original. Every DELAY ms it moves on
+	 * by one card, over SPEED ms, except while the mouse is over it, it has keyboard focus, it is
+	 * out of view or the tab is hidden, and never with "reduce motion" on. Touch, trackpads, Shift
+	 * + wheel and the arrow keys scroll it natively; a mouse can drag it. The copies are hidden from
+	 * screen readers and the Tab key. A [data-carousel-progress] bar in the same container follows
+	 * it at every frame: its orange part covers the cards in view (two pieces when they run past
+	 * the last card into the first).
+	 */
+
+	const carousel = (root) => {
+		const DELAY = 3000; // ms between moves
+		const SPEED = 800; // ms a move takes
+		const IDLE = 150; // ms without scrolling that count as coming to rest
+		const DRAG_MIN = 30; // px a mouse drag must cover to move on a card when let go
+		const list = $('ul', root);
+		const cards = [...list.children];
+		const count = cards.length;
+		if (count < 2) return;
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+		const copy = (card) => {
+			const el = card.cloneNode(true);
+			el.setAttribute('aria-hidden', 'true');
+			el.inert = true;
+			return el;
+		};
+		list.prepend(...cards.map(copy));
+		list.append(...cards.map(copy));
+		const items = [...list.children];
+
+		let pos = count; // the item at rest, starting on the first original
+		let hovered = false;
+		let focused = false;
+		let visible = false;
+		let touching = false;
+		let drag = null; // { x, left } while a mouse drags
+		let raf = 0;
+		let timer = null;
+		let idleTimer = null;
+
+		const progress = $('[data-carousel-progress]', root.parentElement);
+		const thumbs = progress ? $$('.carousel-progress_thumb', progress) : [];
+
+		// Sizes that change only with the carousel's width: measure() runs at the start and on every
+		// resize, rather than at every scroll frame
+		let step = 0; // px from one card to the next; item i is at rest at scrollLeft = i * step
+		let inView = 1; // whole cards in view
+		const measure = () => {
+			step = items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
+			if (!progress) return;
+			const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+			const width = root.clientWidth - parseFloat(getComputedStyle(root).paddingLeft) * 2;
+			inView = Math.max(1, Math.floor((width + gap) / step + 0.05));
+		};
+
+		// Move the progress bar's orange part over the cards in view
+		const updateProgress = () => {
+			if (!progress) return;
+			const at = (((root.scrollLeft / step - count) % count) + count) % count; // 0 … count, fractional mid-move
+			thumbs[0].style.left = (at / count * 100) + '%';
+			thumbs[0].style.width = (Math.min(inView, count - at) / count * 100) + '%';
+			thumbs[1].style.width = (Math.max(0, at + inView - count) / count * 100) + '%';
+		};
+
+		const nearest = () => Math.round(root.scrollLeft / step);
+
+		// At rest on a copy: jump to the matching original
+		const normalize = () => {
+			pos = nearest();
+			if (pos < count) pos += count;
+			else if (pos >= 2 * count) pos -= count;
+			root.scrollLeft = pos * step;
+		};
+
+		const stop = () => {
+			if (!raf) return;
+			cancelAnimationFrame(raf);
+			raf = 0;
+			root.classList.remove('is-animating');
+		};
+
+		const play = () => {
+			clearTimeout(timer);
+			if (reduce.matches) return;
+			timer = setTimeout(() => {
+				if (hovered || focused || !visible || touching || drag || raf || document.hidden) play();
+				else glideTo(nearest() + 1);
+			}, DELAY);
+		};
+
+		// Come to rest: back onto the originals, end a drag, and wait for the next move
+		const settle = () => {
+			root.classList.remove('is-dragging');
+			normalize();
+			play();
+		};
+
+		// Glide to item i, easing in and out, then settle
+		const glideTo = (i) => {
+			stop();
+			const from = root.scrollLeft;
+			const to = i * step;
+			if (reduce.matches || Math.abs(to - from) < 1) {
+				root.scrollLeft = to;
+				settle();
+				return;
+			}
+			root.classList.add('is-animating');
+			let start = null;
+			const frame = (time) => {
+				if (start === null) start = time;
+				const t = Math.min((time - start) / SPEED, 1);
+				const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+				root.scrollLeft = from + (to - from) * eased;
+				if (t < 1) {
+					raf = requestAnimationFrame(frame);
+					return;
+				}
+				raf = 0;
+				root.classList.remove('is-animating');
+				settle();
+			};
+			raf = requestAnimationFrame(frame);
+		};
+
+		// Scrolled by hand (touch, trackpad, wheel, keys): settle once it stops
+		const onScroll = () => {
+			updateProgress();
+			if (raf || drag) return;
+			clearTimeout(idleTimer);
+			idleTimer = setTimeout(() => { if (!touching) settle(); }, IDLE);
+		};
+		root.addEventListener('scroll', onScroll, { passive: true });
+
+		// A hand on it stops a move in progress
+		root.addEventListener('touchstart', () => { touching = true; stop(); }, { passive: true });
+		const touchEnd = () => { touching = false; onScroll(); };
+		root.addEventListener('touchend', touchEnd);
+		root.addEventListener('touchcancel', touchEnd);
+		root.addEventListener('wheel', stop, { passive: true });
+
+		// Mouse drag; on letting go it glides to the next card in the drag's direction
+		root.addEventListener('pointerdown', (e) => {
+			if (e.pointerType !== 'mouse' || e.button !== 0) return;
+			e.preventDefault(); // no text selection
+			stop();
+			drag = { x: e.clientX, left: root.scrollLeft };
+			root.classList.add('is-dragging');
+			root.setPointerCapture(e.pointerId);
+		});
+		root.addEventListener('pointermove', (e) => {
+			if (drag) root.scrollLeft = drag.left - (e.clientX - drag.x);
+		});
+		const dragEnd = (e) => {
+			if (!drag) return;
+			const moved = e.clientX - drag.x;
+			const at = root.scrollLeft / step;
+			drag = null;
+			if (moved < -DRAG_MIN) glideTo(Math.ceil(at));
+			else if (moved > DRAG_MIN) glideTo(Math.floor(at));
+			else glideTo(Math.round(at));
+		};
+		root.addEventListener('pointerup', dragEnd);
+		root.addEventListener('pointercancel', dragEnd);
+
+		// Paused while the mouse is over it or it has keyboard focus
+		root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovered = true; });
+		root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hovered = false; });
+		root.addEventListener('focusin', () => { focused = true; });
+		root.addEventListener('focusout', () => { focused = false; });
+
+		new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.5 }).observe(root);
+
+		// A new width changes the cards' size: keep the same card in place
+		new ResizeObserver(() => {
+			stop();
+			measure();
+			root.scrollLeft = pos * step;
+			updateProgress();
+		}).observe(root);
+
+		measure();
+		root.scrollLeft = pos * step;
+		updateProgress();
+		play();
+	};
+	$$('[data-carousel]').forEach(carousel);
+
+
+	/* 13. Folding cards ---------------------------------------------------
+	 * Below md, style.css shows the cards of a [data-fold] list (the How section's) as small cards.
+	 * Here they fold into an accordion: each card shows only its icon and title until tapped, and
+	 * opening one closes the one open before. Each title becomes a button for the keyboard and
+	 * screen readers; from md the titles are plain again and every card shows in full.
+	 */
+
+	const fold = (list, n) => {
+		const phone = window.matchMedia('(width < 768px)');
+		const cards = $$(':scope > li', list);
+		const CHEVRON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6" /></svg>';
+
+		const setOpen = (card, open) => {
+			card.classList.toggle('is-open', open);
+			$('.service-card_toggle', card)?.setAttribute('aria-expanded', open);
+		};
+
+		const apply = () => {
+			list.classList.toggle('is-foldable', phone.matches);
+			cards.forEach((card, i) => {
+				const title = $('h3', card);
+				const text = title.textContent;
+				setOpen(card, false);
+				if (!phone.matches) {
+					title.textContent = text;
+					return;
+				}
+				const p = $('p', card);
+				p.id = p.id || `fold-${n}-${i}`;
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.className = 'service-card_toggle';
+				btn.setAttribute('aria-expanded', 'false');
+				btn.setAttribute('aria-controls', p.id);
+				btn.textContent = text;
+				btn.insertAdjacentHTML('beforeend', CHEVRON);
+				title.replaceChildren(btn);
+			});
+		};
+
+		// A tap anywhere on a card toggles it (the button's own clicks bubble up here too)
+		list.addEventListener('click', (e) => {
+			const card = e.target.closest('li');
+			if (!list.classList.contains('is-foldable') || !card) return;
+			const open = !card.classList.contains('is-open');
+			cards.forEach((c) => setOpen(c, c === card && open));
+		});
+
+		phone.addEventListener('change', apply);
+		apply();
+	};
+	$$('[data-fold]').forEach(fold);
 
 })();
