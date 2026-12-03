@@ -13,122 +13,32 @@
  *   4. Components: buttons, icons, reveal animation
  *   5. Navigation
  *   6. Hero slider
- *   7. Page sections: stats, about, services, illustration, clients, call to action, 404, legal pages, booking page, footer
+ *   7. Page sections: stats, about, services, folding cards, carousel, process, illustration, clients, call to action, 404, legal pages, booking page, footer
  *   8. Contact modal
  */
 
 
 /* 0. Fonts --------------------------------------------------------------- */
 
-/* Poppins (SIL Open Font License, see licenses/poppins.txt), self-hosted: Latin and Latin Extended
- * subsets of the six weights in use. The browser only downloads a subset when the page has
- * characters in its unicode-range. */
+/* Rethink Sans (SIL Open Font License, see licenses/rethink-sans.txt), self-hosted: a variable
+ * font, so one file per subset holds every weight from 400 to 800. The browser only downloads the
+ * Latin Extended subset when the page has characters in its unicode-range. */
 
 @font-face {
-	font-family: "Poppins";
+	font-family: "Rethink Sans";
 	font-style: normal;
-	font-weight: 400;
+	font-weight: 400 800;
 	font-display: swap;
-	src: url("../fonts/poppins-400-latin-ext.woff2") format("woff2");
+	src: url("../fonts/rethink-sans-latin-ext.woff2") format("woff2");
 	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-	font-family: "Poppins";
+	font-family: "Rethink Sans";
 	font-style: normal;
-	font-weight: 400;
+	font-weight: 400 800;
 	font-display: swap;
-	src: url("../fonts/poppins-400-latin.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 500;
-	font-display: swap;
-	src: url("../fonts/poppins-500-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 500;
-	font-display: swap;
-	src: url("../fonts/poppins-500-latin.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 600;
-	font-display: swap;
-	src: url("../fonts/poppins-600-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 600;
-	font-display: swap;
-	src: url("../fonts/poppins-600-latin.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 700;
-	font-display: swap;
-	src: url("../fonts/poppins-700-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 700;
-	font-display: swap;
-	src: url("../fonts/poppins-700-latin.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 800;
-	font-display: swap;
-	src: url("../fonts/poppins-800-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 800;
-	font-display: swap;
-	src: url("../fonts/poppins-800-latin.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 900;
-	font-display: swap;
-	src: url("../fonts/poppins-900-latin-ext.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-	font-family: "Poppins";
-	font-style: normal;
-	font-weight: 900;
-	font-display: swap;
-	src: url("../fonts/poppins-900-latin.woff2") format("woff2");
+	src: url("../fonts/rethink-sans-latin.woff2") format("woff2");
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -140,11 +50,16 @@
 
 	/* Accent (orange) and the colours used on it */
 	--accent: #fd7e14;
-	--on-accent: #fff; /* text and icons on orange */
+	--on-accent: #fff; /* text and line icons on orange: white by choice in the light theme, though only 2.6:1 (the design system allows it) */
 	--accent-hover: #d9640a; /* buttons: hover and press darken the fill a step each */
 	--accent-pressed: #a24a01;
 	--focus-on-accent: #1f2124; /* focus ring on the orange band */
-	--icon-on-accent: #000; /* line icons in the orange circles, in both themes */
+
+	/* The How section's engagements, each bar in the colour of its title: grey, orange and black,
+	 * like the pricing cycle diagram (images/pricing-cycle.svg) */
+	--plan-opportunity: #7c7c7c;
+	--plan-launch: var(--accent);
+	--plan-cycle: var(--ink);
 
 	/* The light button on the orange band: white with orange text */
 	--btn-light: var(--bg);
@@ -153,7 +68,7 @@
 	--btn-light-text-active: var(--accent-pressed); /* hover and press darken its orange text too */
 
 	/* Text */
-	--text: #7b7b7b;
+	--text: #6f6f6f; /* 4.5:1 on white and on the grey bands */
 	--heading: rgba(0, 0, 0, 0.9);
 	--ink: #000; /* strongest text: hero title, labels, nav links */
 	--danger: #dc3545;
@@ -165,11 +80,20 @@
 	--bg-footer: #232931;
 	--bg-nav: #fff; /* the menu bar once it sticks to the top */
 
+	/* Background patterns from the design system (see .section--dots, .section--sections and the
+	 * ones after it). The page patterns are small SVG images, with their colour written inside */
+	--pattern-dot: #d0d3d7;
+	--pattern-ledger: #dfe2e6;
+	--pattern-ledger-fine: #eceef0;
+	--pattern-sections: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='80' fill='%23e0e2e5'%3E%3Cdefs%3E%3Cpath id='s' d='M-0.05 4.64Q-1.37 4.64 -2.4 4.15Q-3.44 3.67 -4.04 2.78Q-4.63 1.89 -4.67 0.68H-2.42Q-2.42 1.16 -2.16 1.66Q-1.91 2.16 -1.37 2.5Q-0.83 2.84 -0 2.84Q0.62 2.84 1.14 2.63Q1.65 2.42 1.96 1.99Q2.28 1.56 2.28 0.89Q2.28 0.03 1.78 -0.38Q1.29 -0.78 0.5 -1.05Q0.08 -1.19 -0.4 -1.34Q-0.89 -1.5 -1.43 -1.68Q-2.42 -2.04 -3.26 -2.54Q-4.09 -3.03 -4.59 -3.81Q-5.08 -4.58 -5.08 -5.75Q-5.08 -7.33 -3.96 -8.45Q-4.5 -9.22 -4.5 -10.32Q-4.52 -11.55 -3.92 -12.43Q-3.33 -13.3 -2.29 -13.77Q-1.25 -14.24 0.05 -14.24Q1.45 -14.24 2.48 -13.73Q3.51 -13.23 4.09 -12.34Q4.67 -11.45 4.68 -10.28H2.43Q2.42 -10.86 2.13 -11.36Q1.84 -11.85 1.31 -12.14Q0.78 -12.44 0 -12.44Q-0.96 -12.48 -1.62 -11.96Q-2.29 -11.45 -2.29 -10.49Q-2.29 -9.7 -1.8 -9.27Q-1.33 -8.84 -0.5 -8.57Q-0.08 -8.43 0.4 -8.27Q0.88 -8.11 1.44 -7.92Q1.96 -7.75 2.42 -7.54Q2.88 -7.33 3.29 -7.08Q3.71 -6.83 4.03 -6.52Q4.36 -6.2 4.6 -5.8Q5.09 -5.03 5.09 -3.85Q5.09 -3.48 5.02 -3.11Q4.96 -2.74 4.8 -2.4Q4.54 -1.68 3.96 -1.15Q4.5 -0.37 4.5 0.72Q4.52 1.96 3.9 2.84Q3.29 3.72 2.25 4.18Q1.22 4.64 -0.05 4.64ZM2.35 -2.38Q2.86 -2.91 2.86 -3.71Q2.86 -4.38 2.57 -4.81Q2.29 -5.24 1.81 -5.53Q1.33 -5.82 0.71 -6.03Q0.49 -6.12 0.12 -6.25Q-0.24 -6.37 -0.62 -6.5Q-1 -6.63 -1.3 -6.75Q-1.6 -6.86 -1.74 -6.92Q-1.89 -7 -2.05 -7.08Q-2.21 -7.15 -2.35 -7.22Q-2.85 -6.7 -2.85 -5.89Q-2.85 -5.21 -2.55 -4.77Q-2.25 -4.33 -1.75 -4.05Q-1.26 -3.78 -0.71 -3.58Q-0.33 -3.44 0.14 -3.27Q0.62 -3.1 1.07 -2.92Q1.53 -2.75 1.87 -2.6Q2.21 -2.46 2.35 -2.38Z'/%3E%3C/defs%3E%3Cuse href='%23s' transform='translate(26 26)'/%3E%3Cuse href='%23s' transform='translate(4 66)'/%3E%3Cuse href='%23s' transform='translate(48 66)'/%3E%3C/svg%3E");
+	--pattern-gallery: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='142' height='86' fill='none' stroke='%23e9ebee' stroke-width='1.5'%3E%3Crect x='.75' y='.75' width='130.5' height='74.5' rx='8'/%3E%3Ccircle cx='66' cy='32' r='11'/%3E%3Cpath d='M42 76c0-17 10-24 24-24s24 7 24 24'/%3E%3C/svg%3E");
+	--pattern-trail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='410' height='400' fill='none' stroke='%23dcdfe3' stroke-linecap='round'%3E%3Cpath d='M410 60C310 40 230 120 150 110S10 170 50 260S210 330 230 250S150 160 100 210S90 330 150 380' stroke-width='2.5' stroke-dasharray='10 10'/%3E%3Cpath d='M139 369l22 22m0-22l-22 22' stroke='%23fd7e14' stroke-width='3'/%3E%3C/svg%3E");
+
 	/* Type and layout */
-	--font: "Poppins", Arial, sans-serif;
-	--shadow-card: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+	--font: "Rethink Sans", Arial, sans-serif; /* every text, headings included */
+	--shadow-card: 0 4px 16px 0 rgba(0, 0, 0, 0.15);
 	--shadow-text-on-photo: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 16px rgba(0, 0, 0, 0.6); /* orange hero text over the photo */
-	--gutter: 30px;
+	--gutter: 24px;
 	--hero-height: 750px;
 }
 
@@ -179,9 +103,10 @@
  * on it keeps 4.5:1. Every text pair passes WCAG AA. */
 @media (prefers-color-scheme: dark) {
 	:root {
-		--on-accent: #1f2124; /* white on orange is only 2.6:1 */
+		--on-accent: #1f2124; /* dark text and icons on orange in the dark theme (6.3:1) */
 		--accent-hover: #ec6c0c; /* lighter than the light theme's: dark text sits on them */
 		--accent-pressed: #e06d0c;
+		--plan-opportunity: #b0b4ba; /* the diagram's dark grey; black turns light with --ink */
 		--btn-light-hover: #2b2e32; /* the band's button is page grey here and darkens */
 		--btn-light-pressed: #1f2124;
 		--btn-light-text-active: var(--accent);
@@ -193,7 +118,13 @@
 		--bg-card: #45494f;
 		--bg-footer: #1b1d20;
 		--bg-nav: #1b1d20;
-		--shadow-card: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+		--pattern-dot: #4a4e54;
+		--pattern-ledger: #3a3d42;
+		--pattern-ledger-fine: #323539;
+		--pattern-sections: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='80' fill='%2342464b'%3E%3Cdefs%3E%3Cpath id='s' d='M-0.05 4.64Q-1.37 4.64 -2.4 4.15Q-3.44 3.67 -4.04 2.78Q-4.63 1.89 -4.67 0.68H-2.42Q-2.42 1.16 -2.16 1.66Q-1.91 2.16 -1.37 2.5Q-0.83 2.84 -0 2.84Q0.62 2.84 1.14 2.63Q1.65 2.42 1.96 1.99Q2.28 1.56 2.28 0.89Q2.28 0.03 1.78 -0.38Q1.29 -0.78 0.5 -1.05Q0.08 -1.19 -0.4 -1.34Q-0.89 -1.5 -1.43 -1.68Q-2.42 -2.04 -3.26 -2.54Q-4.09 -3.03 -4.59 -3.81Q-5.08 -4.58 -5.08 -5.75Q-5.08 -7.33 -3.96 -8.45Q-4.5 -9.22 -4.5 -10.32Q-4.52 -11.55 -3.92 -12.43Q-3.33 -13.3 -2.29 -13.77Q-1.25 -14.24 0.05 -14.24Q1.45 -14.24 2.48 -13.73Q3.51 -13.23 4.09 -12.34Q4.67 -11.45 4.68 -10.28H2.43Q2.42 -10.86 2.13 -11.36Q1.84 -11.85 1.31 -12.14Q0.78 -12.44 0 -12.44Q-0.96 -12.48 -1.62 -11.96Q-2.29 -11.45 -2.29 -10.49Q-2.29 -9.7 -1.8 -9.27Q-1.33 -8.84 -0.5 -8.57Q-0.08 -8.43 0.4 -8.27Q0.88 -8.11 1.44 -7.92Q1.96 -7.75 2.42 -7.54Q2.88 -7.33 3.29 -7.08Q3.71 -6.83 4.03 -6.52Q4.36 -6.2 4.6 -5.8Q5.09 -5.03 5.09 -3.85Q5.09 -3.48 5.02 -3.11Q4.96 -2.74 4.8 -2.4Q4.54 -1.68 3.96 -1.15Q4.5 -0.37 4.5 0.72Q4.52 1.96 3.9 2.84Q3.29 3.72 2.25 4.18Q1.22 4.64 -0.05 4.64ZM2.35 -2.38Q2.86 -2.91 2.86 -3.71Q2.86 -4.38 2.57 -4.81Q2.29 -5.24 1.81 -5.53Q1.33 -5.82 0.71 -6.03Q0.49 -6.12 0.12 -6.25Q-0.24 -6.37 -0.62 -6.5Q-1 -6.63 -1.3 -6.75Q-1.6 -6.86 -1.74 -6.92Q-1.89 -7 -2.05 -7.08Q-2.21 -7.15 -2.35 -7.22Q-2.85 -6.7 -2.85 -5.89Q-2.85 -5.21 -2.55 -4.77Q-2.25 -4.33 -1.75 -4.05Q-1.26 -3.78 -0.71 -3.58Q-0.33 -3.44 0.14 -3.27Q0.62 -3.1 1.07 -2.92Q1.53 -2.75 1.87 -2.6Q2.21 -2.46 2.35 -2.38Z'/%3E%3C/defs%3E%3Cuse href='%23s' transform='translate(26 26)'/%3E%3Cuse href='%23s' transform='translate(4 66)'/%3E%3Cuse href='%23s' transform='translate(48 66)'/%3E%3C/svg%3E");
+		--pattern-gallery: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='142' height='86' fill='none' stroke='%233d4045' stroke-width='1.5'%3E%3Crect x='.75' y='.75' width='130.5' height='74.5' rx='8'/%3E%3Ccircle cx='66' cy='32' r='11'/%3E%3Cpath d='M42 76c0-17 10-24 24-24s24 7 24 24'/%3E%3C/svg%3E");
+		--pattern-trail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='410' height='400' fill='none' stroke='%23454950' stroke-linecap='round'%3E%3Cpath d='M410 60C310 40 230 120 150 110S10 170 50 260S210 330 230 250S150 160 100 210S90 330 150 380' stroke-width='2.5' stroke-dasharray='10 10'/%3E%3Cpath d='M139 369l22 22m0-22l-22 22' stroke='%23fd7e14' stroke-width='3'/%3E%3C/svg%3E");
+		--shadow-card: 0 4px 16px 0 rgba(0, 0, 0, 0.3);
 	}
 }
 
@@ -220,9 +151,9 @@ html {
 body {
 	margin: 0;
 	font-family: var(--font);
-	font-size: 16px;
+	font-size: 17px;
 	font-weight: 400;
-	line-height: 1.8;
+	line-height: 1.65; /* 28px at 17px, the design system's body */
 	color: var(--text);
 	background: var(--bg);
 }
@@ -230,19 +161,19 @@ body {
 h1,
 h2,
 h3 {
-	margin: 0 0 0.5rem;
-	font-weight: 400;
-	line-height: 1.5;
+	margin: 0 0 8px;
+	font-weight: 500;
+	line-height: 1.4;
 	color: var(--heading);
 }
 
-h1 { font-size: 2.5rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.75rem; }
+h1 { font-size: 44px; }
+h2 { font-size: 35px; }
+h3 { font-size: 31px; }
 
 p,
 ul {
-	margin: 0 0 1rem;
+	margin: 0 0 12px;
 }
 
 a {
@@ -258,10 +189,16 @@ a:focus {
 
 /* Focus ring for keyboard users only (browsers skip :focus-visible on mouse clicks) */
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 3px solid var(--ink);
 	outline-offset: 2px;
 	transition: none; /* show the ring at once instead of fading it in with the link transition */
 }
+
+/* On the dark bars the ring takes their light text colour: the menu's (white on the phones' black
+ * bar) and white in the footer, where a black ring would vanish */
+.site-nav :focus-visible { outline-color: var(--nav-fg); }
+
+.site-footer :focus-visible { outline-color: #fff; }
 
 img {
 	vertical-align: middle;
@@ -294,7 +231,7 @@ button {
 .container {
 	width: 100%;
 	margin: 0 auto;
-	padding: 0 15px;
+	padding: 0 16px;
 }
 
 @media (width >= 576px) { .container { max-width: 540px; } }
@@ -302,55 +239,154 @@ button {
 @media (width >= 992px) { .container { max-width: 960px; } }
 @media (width >= 1200px) { .container { max-width: 1140px; } }
 
-/* Page section with vertical spacing; add .section--alt for the grey background */
+/* Page section with vertical spacing (the design system's 96px, 64px on tablets, 48px on phones);
+ * add .section--alt for the grey background */
 .section {
 	position: relative;
-	padding: 112px 0;
+	padding: 96px 0;
+}
+
+@media (width < 992px) {
+	.section { padding: 64px 0; }
 }
 
 @media (width < 768px) {
-	.section { padding: 96px 0; }
+	.section { padding: 48px 0; }
 }
 
 .section--alt {
 	background: var(--bg-alt);
 }
 
-/* First section of a page without a hero (legal and booking pages): the same 96px gap below the
- * menu bar at every width. From 992px the bar lies over the page, so its 82px height is added;
- * change it with the bar's height */
-.section--page-top {
-	padding-top: 96px;
+/* Background patterns from the design system, one per section, redrawn in CSS on its ::before
+ * behind the content (the section, positioned by .section, isolates them, so z-index -1 stays
+ * above its own background). Each sits in the top right corner and fades out toward the text. */
+.section--dots,
+.section--ledger,
+.section--sections,
+.section--gallery,
+.section--trail {
+	isolation: isolate;
 }
 
+/* The home page's two: half the section's width (at most 720px) and its full height */
+.section--dots::before,
+.section--ledger::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: -1;
+	width: min(50%, 720px);
+	height: 100%;
+	mask-image: radial-gradient(farthest-side at 100% 0, rgba(0, 0, 0, 0.8), transparent);
+	pointer-events: none;
+}
+
+/* Price point (the How section): a dot grid at half the design system's scale. Unlike the design
+ * system's, without the orange dot. */
+.section--dots::before {
+	background: radial-gradient(circle, var(--pattern-dot) 1.15px, transparent 1.7px) right 0 top 0 / 16px 16px;
+}
+
+/* Ledger (the What section): graph paper, a fine line every 30px and a heavier one every 150px,
+ * starting at the right edge like the dots. Unlike the design system's, without the orange trend
+ * line. */
+.section--ledger::before {
+	background:
+		linear-gradient(to left, var(--pattern-ledger) 1.5px, transparent 0) right top / 150px 150px,
+		linear-gradient(var(--pattern-ledger) 1.5px, transparent 0) right top / 150px 150px,
+		linear-gradient(to left, var(--pattern-ledger-fine) 1px, transparent 0) right top / 30px 30px,
+		linear-gradient(var(--pattern-ledger-fine) 1px, transparent 0) right top / 30px 30px;
+}
+
+/* The other pages' patterns: section signs on the legal pages, a video call's gallery view on the
+ * booking page and a footpath to a dead end on the 404 page. Lighter than the home page's patterns,
+ * and unlike the design system's without their orange detail (one sign, the speaker's frame),
+ * except the 404's orange cross, which the corner's fade softens. */
+.section--sections::before,
+.section--gallery::before,
+.section--trail::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: -1;
+	width: min(60%, 720px);
+	height: 480px;
+	mask-image: radial-gradient(farthest-side at 100% 0, #000 25%, transparent);
+	pointer-events: none;
+}
+
+/* Section signs: a § every 44px, every other row half a step to the left */
+.section--sections::before { background: var(--pattern-sections) right top / 44px 80px; }
+
+/* Gallery view: video tiles with a head and shoulders, the right column cut by the window's edge
+ * (three quarters the size on phones, where whole tiles looked heavy) */
+.section--gallery::before {
+	top: 24px;
+	background: var(--pattern-gallery) right -20px top / 142px 86px;
+}
+
+/* Dead end: one dashed path from the right edge that loops back and stops at an orange cross */
+.section--trail::before { background: var(--pattern-trail) right -8px top / 328px 320px no-repeat; }
+
+/* Below md the photo stands centred under the title, so the path moves right until its cross sits in
+ * the margin beside the photo instead of behind it; most of the path then runs off the edge */
+@media (width < 768px) {
+	.section--trail::before { background-position: right -152px top; }
+}
+
+@media (width < 576px) {
+	.section--gallery::before { background-position: right -15px top; background-size: 106.5px 64.5px; }
+	.section--trail::before { background-position: right -116px top; background-size: 246px 240px; }
+}
+
+/* First section of a page without a hero photo (legal, booking and 404 pages): the same gap below
+ * the menu bar and above the footer as a section's padding (96px, 64px on tablets, 48px on phones).
+ * From 992px the bar lies over the page, so its 75px height is added at the top; change it with the
+ * bar's height */
 @media (width >= 992px) {
-	.section--page-top { padding-top: calc(96px + 82px); }
+	.section--page-top { padding-top: calc(96px + 75px); }
 }
 
-/* A section's text: eyebrow, title and copy */
+/* A section's text: eyebrow, title and copy. Below its last paragraph's 12px it adds 8px, so the cards
+ * that follow look as far from the text as the next paragraph would: a paragraph's line height leaves
+ * about 8px above its capitals, which a card's edge doesn't have */
 .section-text {
 	display: flow-root;
-	margin-bottom: 3rem;
+	margin-bottom: 8px;
 }
 
-/* h1 on a page whose title sits in a section's text (404.html, quick-call/index.html) */
+/* A section's last block (and its own last child) adds no margin below it, so the padding alone
+ * sets the space at the bottom, as at the top. Rows of repeated items use a grid's row-gap instead
+ * of margins for the same reason */
+.section > .container > :last-child,
+.section > .container > :last-child > :last-child,
+.about_body > :last-child,
+.about_body > :last-child > :last-child {
+	margin-bottom: 0;
+}
+
+/* A section's title: the h2 on the home page, the h1 on a page whose title sits in a section's text
+ * (404.html, quick-call/index.html) */
 .section-text h1,
 .section-text h2 {
-	margin-bottom: 1.5rem;
-	font-size: 40px;
-	font-weight: 600;
+	margin-bottom: 20px;
+	font-size: 44px;
+	font-weight: 700;
 }
 
 @media (width < 768px) {
 	.section-text h1,
-	.section-text h2 { font-size: 28px; }
+	.section-text h2 { font-size: 31px; }
 }
 
 /* Small orange caps label above a section title */
 .eyebrow {
 	display: block;
-	margin-bottom: 5px;
-	font-size: 13px;
+	margin-bottom: 4px;
+	font-size: 14px;
 	font-weight: 700;
 	letter-spacing: 3px;
 	text-transform: uppercase;
@@ -363,8 +399,8 @@ button {
 /* Buttons: .btn plus a colour (.btn--primary, .btn--white) and optionally .btn--large */
 .btn {
 	display: inline-block;
-	padding: 0.375rem 0.75rem;
-	font-size: 14px;
+	padding: 4px 12px;
+	font-size: 15px;
 	font-weight: 500;
 	line-height: 1.5;
 	text-align: center;
@@ -372,31 +408,26 @@ button {
 	vertical-align: middle;
 	background: transparent;
 	border: 1px solid transparent;
-	border-radius: 5px;
-	box-shadow: 0 24px 36px -11px rgba(0, 0, 0, 0.09);
+	border-radius: 6px;
 	cursor: pointer;
 	user-select: none;
 	transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
 }
 
-/* Hover lifts the button with a darker fill; press sets it back down with the darkest fill */
+/* Hover lifts the button with a darker fill and the card shadow (the design system's only shadow);
+ * press sets it back down, without the shadow, with the darkest fill */
 .btn:hover {
-	box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.3);
+	box-shadow: var(--shadow-card);
 	transform: translateY(-1px);
 }
 
 .btn:active {
-	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+	box-shadow: none;
 	transform: translateY(1px);
 	transition-duration: 0.05s; /* a press should feel instant */
 }
 
-.btn:focus-visible {
-	outline-color: var(--ink); /* the orange ring would blend into an orange button */
-}
-
 .btn:disabled {
-	box-shadow: none;
 	transform: none;
 }
 
@@ -445,7 +476,7 @@ button {
 }
 
 .btn--large {
-	padding: 1rem 1.5rem;
+	padding: 16px 24px;
 }
 
 /* Inline Tabler outline icon, sized by font-size and coloured by color like an icon font:
@@ -493,20 +524,21 @@ button {
  */
 
 .site-nav {
-	--nav-fg: var(--ink); /* brand and link colour */
+	--nav-fg: var(--ink); /* logo and link colour */
 	position: absolute;
 	top: 0;
 	left: 0;
 	right: 0;
 	z-index: 3;
-	padding: 0.5rem 1rem;
+	padding: 0 16px;
+	line-height: 1.8; /* the bar is 75px tall on every page (.section--page-top) */
 }
 
 @media (width < 992px) {
 	.site-nav {
 		--nav-fg: #fff;
 		position: relative;
-		padding: 0 15px;
+		padding: 0 16px;
 		background: #000;
 	}
 }
@@ -521,7 +553,7 @@ button {
 @media (width >= 992px) and (prefers-color-scheme: light) {
 	.site-nav--shadow {
 		background: var(--bg-nav);
-		box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-card);
 	}
 }
 
@@ -529,9 +561,9 @@ button {
 	--nav-fg: var(--ink);
 	position: fixed;
 	margin-top: -130px;
-	padding: 0 15px;
+	padding: 0 16px;
 	background: var(--bg-nav);
-	box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+	box-shadow: var(--shadow-card);
 }
 
 /* Only the slide animates: colours switch at once, so the bar never fades from black to white */
@@ -562,29 +594,41 @@ button {
 
 .site-nav_brand {
 	display: inline-block;
-	margin-right: 1rem;
-	padding: 0.7rem 0;
+	margin-right: 16px;
+	padding: 16px 0; /* with the 24px font's 1.8 line height, sets the bar's 75px height: the same on every page, at every width, sticky or not */
 	font-size: 24px;
-	font-weight: 900;
-	text-transform: uppercase;
 	text-decoration: none;
 	white-space: nowrap;
 	color: var(--nav-fg);
 }
 
-.site-nav.is-sticky .site-nav_brand {
-	padding: 1rem 0;
+/* The Bar Wordmark without its tagline, inline so it takes the menu's colours: the name in the
+ * link colour, the bar orange. The margins lift it 2px to the bar's middle */
+.site-nav_logo {
+	display: inline-block;
+	width: auto;
+	height: 17px;
+	margin: -2px 0 2px;
+	vertical-align: middle;
+	fill: currentColor;
 }
+
+/* Narrow phones: a little smaller, so the logo and the menu button stay on one line at 320px */
+@media (width < 375px) {
+	.site-nav_logo { height: 15px; }
+}
+
+.site-nav_logo-bar { fill: var(--accent); }
 
 /* Hamburger button, mobile only */
 .site-nav_toggle {
-	padding: 0.25rem 0 0.25rem 0.75rem;
+	padding: 4px 0 4px 12px;
 	font-size: 16px;
 	line-height: 1;
 	color: rgba(255, 255, 255, 0.5);
 	background: transparent;
 	border: none;
-	border-radius: 0.25rem;
+	border-radius: 6px;
 }
 
 .site-nav_toggle .icon {
@@ -638,17 +682,13 @@ button {
 	list-style: none;
 }
 
-@media (width < 992px) {
-	.site-nav_list { padding-bottom: 20px; }
-}
-
 @media (width >= 992px) {
 	.site-nav_list { flex-direction: row; }
 }
 
 .site-nav_link {
 	display: block;
-	padding: 0.7rem 20px;
+	padding: 11.2px 20px;
 	font-size: 14px;
 	font-weight: 600;
 	text-transform: uppercase;
@@ -657,8 +697,10 @@ button {
 }
 
 @media (width < 992px) {
-	.site-nav_link { padding: 0 0 1rem; }
-	.site-nav.is-sticky .site-nav_link { padding-bottom: 20px; }
+	.site-nav_link { padding: 0 0 20px; }
+
+	/* The last link less the 2px under its word (for the underline): as much space below it as above the brand */
+	.site-nav_list li:last-child .site-nav_link { padding-bottom: 18px; }
 }
 
 /* Orange underline that grows in on hover */
@@ -670,6 +712,11 @@ button {
 
 @media (width < 1200px) {
 	.site-nav_link span { display: inline-block; }
+}
+
+/* Desktop: as much space above the word as the underline's below it, so it sits mid-bar like the brand */
+@media (width >= 992px) {
+	.site-nav_link span { padding-top: 2px; }
 }
 
 .site-nav_link span::before {
@@ -691,8 +738,7 @@ button {
 
 /* 6. Hero slider -----------------------------------------------------------
  * Each .slide is one screen. main.js wraps the slides in
- * .hero-slider_viewport > .hero-slider_track > .hero-slider_item
- * and adds the dots.
+ * .hero-slider_viewport > .hero-slider_track > .hero-slider_item.
  */
 
 .hero-slider {
@@ -730,51 +776,6 @@ button {
 	opacity: 1;
 }
 
-/* Dots: shown on touch screens only (below 992px) */
-.hero-slider_dots {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 40px;
-	text-align: center;
-}
-
-@media (width < 768px) {
-	.hero-slider_dots { bottom: 5px; }
-}
-
-@media (width >= 992px) {
-	.hero-slider_dots { display: none; }
-}
-
-.hero-slider_dot {
-	position: relative;
-	width: 10px;
-	height: 10px;
-	margin: 5px;
-	padding: 0;
-	background: rgba(255, 255, 255, 0.4);
-	border: none;
-	border-radius: 50%;
-	user-select: none;
-}
-
-.hero-slider_dot.is-active {
-	background: #fff;
-}
-
-/* Thin ring around each dot */
-.hero-slider_dot::after {
-	content: "";
-	position: absolute;
-	top: -2px;
-	left: -2px;
-	width: 14px;
-	height: 14px;
-	border: 1px solid rgba(255, 255, 255, 0.3);
-	border-radius: 50%;
-}
-
 /* One slide: photo on the right, text over the left */
 .slide {
 	position: relative;
@@ -797,23 +798,20 @@ button {
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
-	box-shadow: 20px -20px 69px -27px rgba(0, 0, 0, 0.16);
+	box-shadow: var(--shadow-card);
 }
 
+/* One column: the photo fills the slide. The person stands at 58% of the photos' width, right of
+ * centre, so put that point in the middle of the slide. Below 992px the photo fills the slide
+ * height, so it is drawn var(--hero-height) × 2600 / 1985 wide (the photos' pixel size), and a %
+ * offset can't do this at every width. max() stops at 100%, where the photo's right edge meets the
+ * slide's, so near 992px the person stays a little right of centre rather than the wall running out */
 @media (width < 992px) {
 	.slide_photo {
 		z-index: 0;
 		width: 100%;
+		background-position: max(100%, 50% - 0.08 * var(--hero-height) * 2600 / 1985) center;
 	}
-}
-
-/* One column: the person stands at 58% of the photos' width, right of centre, so put that point
- * in the middle of the slide. Below 992px the photo fills the slide height, so it is drawn
- * var(--hero-height) × 2600 / 1985 wide (the photos' pixel size), and a % offset can't do this
- * at every width. max() stops at 100%, where the photo's right edge meets the slide's,
- * so near 992px the person stays a little right of centre rather than the wall running out */
-@media (width < 992px) {
-	.slide_photo { background-position: max(100%, 50% - 0.08 * var(--hero-height) * 2600 / 1985) center; }
 }
 
 /* Slanted panels in the page colour along the photo's left edge */
@@ -858,20 +856,14 @@ button {
 	}
 }
 
+/* Below lg: over the photo, starting just below the neck (the photo fills the slide height up to
+ * 991px wide, so it's a fixed offset) */
 @media (width < 992px) {
 	.slide_content {
 		z-index: 1;
-		width: 100%;
-		padding: 16px;
-	}
-}
-
-/* Below lg: text starts just below the neck (the photo fills the slide height up to 991px wide,
- * so it's a fixed offset) */
-@media (width < 992px) {
-	.slide_content {
 		align-items: flex-start;
-		padding-top: 20rem;
+		width: 100%;
+		padding: 320px 16px 16px;
 	}
 }
 
@@ -889,14 +881,14 @@ button {
 		left: 0;
 		right: 0;
 		max-width: 60%;
-		padding-left: 45px;
+		padding-left: 44px;
 		padding-right: 48px;
 		transform: translateY(-50%);
 	}
 }
 
 .slide_eyebrow {
-	font-size: 14px;
+	font-size: 15px;
 	font-weight: 600;
 	letter-spacing: 3px;
 	text-transform: uppercase;
@@ -912,8 +904,8 @@ button {
 /* The title's <span> is the orange highlighted word. The first slide's title is the page's
  * <h1>; the others are <p>s with the same look (one <h1> per page, for search engines). */
 .slide_title {
-	margin: 1rem 0 1.5rem;
-	font-size: 55px;
+	margin: 12px 0 20px;
+	font-size: 61px;
 	font-weight: 800;
 	line-height: 1.2;
 	color: var(--ink);
@@ -926,26 +918,33 @@ button {
 /* Below lg the text sits on the photo, so it turns white */
 @media (width < 992px) {
 	.slide_title {
-		font-size: 50px;
+		font-size: 55px;
 		color: #fff;
 	}
 }
 
+/* Phones: the text starts below the tie knot, and the eyebrow, the title and the button are as far
+ * apart as the title's own lines (about 18px from baseline to the next capital letter) */
 @media (width < 768px) {
-	.slide_title { font-size: 34px; }
+	.slide_content { padding-top: 346px; }
+
+	.slide_title {
+		margin: 0 0 8px;
+		font-size: 37px;
+	}
 
 	.slide_title span { text-shadow: var(--shadow-text-on-photo); } /* the orange word crosses the orange tie */
 }
 
 .slide_text p:not(.slide_title) {
-	font-size: 20px;
+	font-size: 21px;
 	line-height: 1.5;
 	color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 
 @media (width < 992px) {
 	.slide_text p:not(.slide_title) {
-		font-size: 23px;
+		font-size: 24px;
 		color: rgba(255, 255, 255, 0.7);
 	}
 }
@@ -953,9 +952,12 @@ button {
 /* Light mode, wide screens: the photo fills the slide height up to ~1310px wide; past that
  * it's cropped top and bottom and the head runs under the menu bar. So keep the space above
  * the head, and from 1200px the photo stops widening with the page: its left edge (and the
- * chevron) follows the centred content, which keeps the crop small. */
+ * chevron) follows the centred content, which keeps the crop small. The photo sits 30px right of
+ * centre, so the person stands in the middle of the grey beside the chevron rather than left of it
+ * (more would cut off the elbow near 992px). Where the photo isn't cropped at the sides, this leaves
+ * a 30px strip at its left edge, hidden under the slanted panels. */
 @media (prefers-color-scheme: light) and (width >= 992px) {
-	.slide_photo { background-position: center 10%; }
+	.slide_photo { background-position: calc(50% + 30px) 10%; }
 }
 
 @media (prefers-color-scheme: light) and (width >= 1200px) {
@@ -969,7 +971,7 @@ button {
 @media (prefers-color-scheme: dark) and (width >= 992px) {
 	.slide_photo {
 		width: 60%;
-		height: calc(100% - 82px); /* starts under the 82px menu bar */
+		height: calc(100% - 75px); /* starts under the 75px menu bar */
 		background-position: 40% center;
 		box-shadow: none; /* it would draw a line along the photo's top edge on the grey */
 	}
@@ -982,7 +984,7 @@ button {
 
 	.slide_text { max-width: 480px; }
 
-	.slide_title { font-size: 44px; }
+	.slide_title { font-size: 48px; }
 }
 
 @media (prefers-color-scheme: dark) and (width >= 1200px) {
@@ -995,7 +997,7 @@ button {
 
 	.slide_text { max-width: 60%; }
 
-	.slide_title { font-size: 55px; }
+	.slide_title { font-size: 61px; }
 }
 
 
@@ -1006,9 +1008,28 @@ button {
 	/* Own stacking context and clip: removing them changes how the block is painted */
 	position: relative;
 	z-index: 0;
-	padding: 80px 0;
+	padding: 64px 0;
 	overflow-x: hidden;
 	background: var(--bg-alt);
+}
+
+/* Measure, from the design system's backgrounds: a ruler along the band's bottom edge, ticks every
+ * 8, 40 and 160px (6, 12 and 20px tall), fading in from the left. Behind the stats (z-index -1
+ * stays above the band's own background, which is its stacking context) */
+.stats::before {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: -1;
+	height: 20px;
+	background:
+		linear-gradient(to right, var(--pattern-ledger) 1.5px, transparent 0) 0 100% / 160px 20px repeat-x,
+		linear-gradient(to right, var(--pattern-ledger) 1.5px, transparent 0) 0 100% / 40px 12px repeat-x,
+		linear-gradient(to right, var(--pattern-ledger-fine) 1px, transparent 0) 0 100% / 8px 6px repeat-x;
+	mask-image: linear-gradient(to right, transparent, #000 60%);
+	pointer-events: none;
 }
 
 .stats_grid {
@@ -1024,20 +1045,12 @@ button {
 }
 
 @media (width < 768px) {
-	.stats_grid { padding-left: 15%; }
+	.stats_grid { padding-left: 15%; row-gap: 30px; }
 }
 
 /* One stat: round icon, with the number and label beside it */
 .stat {
 	display: flex;
-}
-
-@media (width < 992px) {
-	.stat { margin-bottom: 32px; }
-}
-
-@media (width < 768px) {
-	.stat { margin-bottom: 30px; }
 }
 
 .stat_icon {
@@ -1059,27 +1072,67 @@ button {
 
 .stat_text {
 	width: calc(100% - 60px);
-	padding-left: 15px;
+	padding-left: 16px;
 }
 
 .stat_number {
 	display: block;
 	margin-bottom: 4px;
-	font-size: 30px;
-	font-weight: 700;
+	font-size: 32px;
+	font-weight: 800;
 	line-height: 1;
 	color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 
 .stat_label {
-	font-size: 15px;
+	font-size: 16px;
 	font-weight: 600;
 	text-transform: uppercase;
 	color: var(--accent);
 }
 
-/* About: photo on the left, intro + details on the right from lg; one column below that
- * (the tight head-and-shoulders photo gets too narrow in two columns at md) */
+/* Four in a row on tablets left about 100px for the text, so every label broke onto two far-apart
+ * lines. Two by two instead, the pair of columns centred so the icons line up, each label on one
+ * line; circle, number and label a step smaller than desktop's, so the band stays low */
+@media (768px <= width < 992px) {
+	.stats_grid {
+		grid-template-columns: repeat(2, max-content);
+		justify-content: center;
+		column-gap: 80px;
+		row-gap: 24px;
+	}
+
+	.stat { align-items: center; }
+	.stat_icon { width: 50px; height: 50px; }
+	.stat_icon .icon { font-size: 25px; }
+	.stat_text { width: auto; }
+	.stat_number { font-size: 28px; }
+
+	.stat_label {
+		display: block;
+		font-size: 14px;
+		line-height: 1.25;
+		letter-spacing: 0.42px; /* 0.03em at 14px */
+		white-space: nowrap;
+	}
+}
+
+/* From lg the 960px container still leaves 138px for a label and "Projects Completed" needs 176px,
+ * so up to xl the stats stay two by two, now at full size; from 1200px all four fit on one line */
+@media (992px <= width < 1200px) {
+	.stats_grid {
+		grid-template-columns: repeat(2, max-content);
+		justify-content: center;
+		column-gap: 96px;
+		row-gap: 40px;
+	}
+
+	.stat_text { width: auto; }
+	.stat_label { white-space: nowrap; }
+}
+
+/* About: photo on the left, title, intro + details on the right from lg; one column below that, the
+ * photo under the title (the tight head-and-shoulders photo gets too narrow in two columns at md) */
 .about {
 	position: relative; /* affects paint order; removing it changes how the block is painted */
 }
@@ -1096,7 +1149,7 @@ button {
 	position: relative;
 	z-index: 0;
 	width: 100%;
-	box-shadow: -20px 20px 69px -27px rgba(0, 0, 0, 0.33);
+	box-shadow: var(--shadow-card);
 }
 
 /* A real <img> (so search engines index it), laid over the box like a cover background:
@@ -1118,17 +1171,49 @@ button {
 	.about_photo img { object-position: center top; } /* crop from the bottom, never the head */
 }
 
+/* From sm to lg the full width blows the photo up to fill a portrait tablet's screen: cap it at 400px
+ * (500px tall), centred */
+@media (576px <= width < 992px) {
+	.about_photo {
+		justify-self: center;
+		width: min(100%, 400px);
+	}
+}
+
 /* Dark mode: tone down the bright wall and white shirt a little next to the grey page */
 @media (prefers-color-scheme: dark) {
 	.about_photo { filter: brightness(0.9); }
 }
 
+/* The eyebrow and title are a block of their own (.about_head), so in one column the photo sits
+ * between the title and the text, 24px from each. From lg the head and the text stack in the right
+ * column beside the photo, spaced as one block */
+.about_head h1,
+.about_head h2 { margin-bottom: 24px; }
+
 .about_body {
-	padding: 3rem 0 4rem;
+	padding: 24px 0 40px;
+}
+
+@media (width < 992px) {
+	.about_head { padding-top: 40px; }
 }
 
 @media (width >= 992px) {
-	.about_body { padding: 6rem 0 7rem 3rem; }
+	.about_head {
+		grid-column: 2;
+		padding: 96px 0 0 48px;
+	}
+
+	.about_head h1,
+	.about_head h2 { margin-bottom: 20px; } /* the title's usual gap to the text below it */
+
+	.about_photo { grid-area: 1 / 1 / span 2; }
+
+	.about_body {
+		grid-column: 2;
+		padding: 0 0 96px 48px;
+	}
 }
 
 .about .section-text {
@@ -1137,13 +1222,13 @@ button {
 
 .about .section-text h1,
 .about .section-text h2 {
-	font-size: 34px;
+	font-size: 37px;
 }
 
-/* Label / value rows (Name, Location, ...) */
+/* Label / value rows (Name, HQ, ...) */
 .info-list {
-	margin: 2.5rem 0 0;
-	padding: 0 0.5rem;
+	margin: 32px 0 0;
+	padding: 0 8px;
 }
 
 @media (width >= 768px) {
@@ -1152,7 +1237,7 @@ button {
 
 .info-list > div {
 	display: flex;
-	margin-bottom: 10px;
+	margin-bottom: 8px;
 }
 
 .info-list dd {
@@ -1171,37 +1256,34 @@ button {
 	color: var(--accent);
 }
 
-/* Interests: round icon + label; 2 x 2, one row from lg */
+/* Interests: round icon + label; 2 x 2 on phones, one row from sm (a column is 127px wide at
+ * 576px, the widest interest 98px) */
 .interests {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	margin: 30px 0 0;
+	row-gap: 8px;
+	margin: 24px 0 0;
 	padding: 0;
 	list-style: none;
 }
 
-@media (width >= 992px) {
+@media (width >= 576px) {
 	.interests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* One column (below lg): the 2 x 2 block is centred, columns stay aligned */
-@media (width < 992px) {
+/* Phones: the 2 x 2 block is centred, columns stay aligned */
+@media (width < 576px) {
 	.interests {
 		grid-template-columns: repeat(2, auto);
 		justify-content: center;
-		column-gap: 40px;
+		column-gap: 32px;
 	}
 }
 
 .interest {
 	display: flex;
 	align-items: center;
-	margin-bottom: 10px;
-	padding-left: 10px;
-}
-
-@media (width >= 1200px) {
-	.interest { margin-bottom: 0; }
+	padding-left: 8px;
 }
 
 .interest_icon {
@@ -1216,12 +1298,12 @@ button {
 
 .interest_icon .icon {
 	font-size: 18px;
-	color: var(--icon-on-accent);
+	color: var(--on-accent);
 	stroke-width: 1.75;
 }
 
 .interest_label {
-	padding-left: 5px;
+	padding-left: 4px;
 	font-weight: 600;
 	color: var(--ink);
 }
@@ -1229,7 +1311,7 @@ button {
 /* Services: grid of cards, 1 / 2 / 4 per row; from md every card is as tall as the tallest */
 .services {
 	display: grid;
-	column-gap: var(--gutter);
+	gap: var(--gutter);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -1243,58 +1325,562 @@ button {
 	.services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* One card, with its round icon overlapping the top edge; turns orange on hover */
+/* One card, with its line icon in the top-left corner */
 .service-card {
-	margin-bottom: 60px;
-	padding: 30px;
+	padding: 24px;
 	background: var(--bg-card);
-	border-radius: 0.3rem;
+	border-radius: 12px;
 	box-shadow: var(--shadow-card);
-	transition: 0.3s;
 }
 
 .service-card_icon {
-	position: relative; /* paints the circle and its shadow above the card it overlaps */
 	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 80px;
-	height: 80px;
-	margin-top: -60px;
-	margin-bottom: 15px;
-	background: var(--accent);
-	border-radius: 50%;
-	box-shadow: var(--shadow-card);
-	transition: 0.3s;
+	margin: -4px 0 12px -4px; /* the icon's own blank edge (4px at 40px), so its lines align with the title */
 }
 
 .service-card_icon .icon {
 	font-size: 40px;
-	color: var(--icon-on-accent);
+	color: var(--accent);
 	stroke-width: 1.25;
 }
 
-.service-card h3 {
-	margin-bottom: 1rem;
-	font-size: 18px;
-	font-weight: 500;
+/* A number in place of the icon (the What carousel), spaced like one: the digits' ink starts at the
+ * card's padding and ends 16px above the title, as an icon's lines do */
+.service-card_number {
+	display: block;
+	margin: -4px 0 12px;
+	font-size: 32px;
+	font-weight: 400;
+	line-height: 32px;
+	font-variant-numeric: tabular-nums;
+	color: var(--accent);
 }
 
-.service-card:hover {
+.service-card h3 {
+	margin-bottom: 1px; /* the text follows at the paragraph's own line spacing (the 1px makes up for the title's smaller line height) */
+	font-size: 20px;
+	font-weight: 600;
+}
+
+@media (width < 768px) {
+	.service-card { padding: 16px; } /* the design system's card padding on small screens */
+}
+
+/* The card's text, a step (1px) smaller than the body text */
+.service-card p {
+	font-size: 16px;
+}
+
+/* The last block adds no margin, so the space below it is the padding alone, as at the sides */
+.service-card > :last-child {
+	margin-bottom: 0;
+}
+
+/* The wide card under a grid of cards (the How section's process): a full row, as far below the
+ * cards as they are apart */
+.service-card--wide {
+	margin-top: var(--gutter);
+}
+
+/* The How section's cards: two per row from md, instead of four from lg */
+@media (width >= 992px) {
+	.services--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Below md they are an accordion of small cards, 12px apart: a smaller icon on the left, the title
+ * beside it and the text under the title. main.js folds them (is-foldable): each shows only its
+ * icon and title until tapped (is-open), and its title becomes a button with a chevron. Without
+ * JavaScript every card shows in full. */
+@media (width < 768px) {
+	.services--two {
+		gap: 12px;
+	}
+
+	.services--two > .service-card {
+		display: grid;
+		grid-template-columns: 28px minmax(0, 1fr);
+		column-gap: 12px;
+		row-gap: 8px;
+	}
+
+	.services--two .service-card_icon {
+		margin: -2px 0 0; /* the 28px icon on the title's 24px line */
+	}
+
+	.services--two .service-card_icon .icon {
+		font-size: 28px;
+		stroke-width: 1.5;
+	}
+
+	.services--two h3 {
+		margin: 0;
+		font-size: 18px;
+		line-height: 24px;
+	}
+
+	.services--two p {
+		grid-column: 2;
+		font-size: 15px;
+		line-height: 1.6;
+	}
+
+	.services--two.is-foldable > .service-card { cursor: pointer; }
+
+	/* Folded: the title alone */
+	.services--two.is-foldable > .service-card:not(.is-open) p {
+		display: none;
+	}
+}
+
+/* The title's button in a folding card: the whole title line, with a chevron at its end that turns
+ * up while the row is open */
+.service-card_toggle {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 12px;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+}
+
+.service-card_toggle .icon {
+	flex: none;
+	margin-top: 2px;
+	font-size: 20px;
+	color: var(--text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.service-card_toggle .icon { transition: transform 0.25s ease; }
+}
+
+.service-card.is-open .service-card_toggle .icon {
+	transform: rotate(180deg);
+}
+
+/* Carousel (the What section's cards): one row that scrolls sideways, with the next card peeking
+ * in at the right edge (1.2 / 2.4 / 3.3 cards in view), and a progress bar under it.
+ * main.js adds copies of the cards on both sides for an endless loop, moves it on by one card at a
+ * time and lets a mouse drag it; touch, trackpads and Shift + wheel scroll it natively. Its padding
+ * leaves room for the cards' shadows, and the negative margins cancel it, so the cards line up with
+ * the container. Its width is the container's (it is the size container for cqi) */
+.carousel {
+	margin: -16px -16px -24px;
+	padding: 16px 16px 24px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain; /* a swipe past the end doesn't go back a page */
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: 16px;
+	scrollbar-width: none;
+	container-type: inline-size;
+	cursor: grab;
+	/* Cards sliding past the edges fade out over the padding instead of being cut off */
+	mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+}
+
+.carousel::-webkit-scrollbar {
+	display: none;
+}
+
+/* While main.js moves it or a mouse drags it, snapping would pull it back at every frame */
+.carousel.is-animating,
+.carousel.is-dragging {
+	scroll-snap-type: none;
+}
+
+.carousel.is-dragging {
+	cursor: grabbing;
+	user-select: none;
+}
+
+/* Card widths leave part of the next card in view: 84% of the row on phones, and from md 2.4 and
+ * from lg 3.3 cards with all the gaps between them; the cards are a gutter apart, as in the grid */
+.services.services--carousel {
+	grid-auto-flow: column;
+	grid-template-columns: none;
+	grid-auto-columns: 84cqi;
+	grid-auto-rows: auto; /* one row: every card is as tall as the tallest */
+}
+
+@media (width >= 768px) {
+	.services.services--carousel { grid-auto-columns: calc((100cqi - 2 * var(--gutter)) / 2.4); }
+}
+
+@media (width >= 992px) {
+	.services.services--carousel { grid-auto-columns: calc((100cqi - 3 * var(--gutter)) / 3.3); }
+}
+
+.services--carousel > li {
+	scroll-snap-align: start;
+}
+
+/* Below md the cards are compact, like the How rows: the number, smaller, on the title's line,
+ * and the text at 15px */
+@media (width < 768px) {
+	.services--carousel > .service-card {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		column-gap: 8px;
+		align-items: baseline;
+	}
+
+	.services--carousel .service-card_number {
+		margin: 0;
+		font-size: 20px;
+		line-height: 28px;
+	}
+
+	.services--carousel h3 {
+		margin: 0 0 4px;
+		font-size: 18px;
+		line-height: 28px;
+	}
+
+	.services--carousel p {
+		grid-column: 1 / -1;
+		align-self: start;
+		font-size: 15px;
+		line-height: 1.6;
+	}
+}
+
+/* Under the carousel: a thin track whose orange part covers the cards in view and moves with them
+ * (main.js sets it; past the last card it continues at the start, as the loop does) */
+.carousel-progress {
+	margin-top: 24px;
+}
+
+.carousel-progress_track {
+	position: relative;
+	height: 3px;
+	border-radius: 2px;
+	background: color-mix(in srgb, var(--ink) 12%, transparent);
+	overflow: hidden;
+}
+
+.carousel-progress_thumb {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 0;
+	border-radius: 2px;
 	background: var(--accent);
 }
 
-.service-card:hover .service-card_icon {
-	margin-left: 20px;
-	background: #fff;
+/* Process (in the wide card under the How cards): six stages on a timeline, then three engagements as bars that cover
+ * the stages each one includes. From md the stages are six columns, with the bars stacked under them,
+ * each carrying its engagement's name and length; on phones the stages are a vertical timeline and each
+ * engagement shows the six stage numbers in a row, filled in its colour for the stages it covers */
+.process {
+	--process-gap: 20px; /* between the six columns; the bars use the same grid, so they line up */
+	--dot: 32px; /* the numbered circles on the timeline */
+	margin-top: 24px; /* below the card's title */
 }
 
-.service-card:hover h3 {
+.process h4 {
+	margin: 0;
+}
+
+.process p {
+	margin: 0;
+	font-size: 16px;
+}
+
+.process_stages,
+.process_bars,
+.process_plans {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.process_stage {
+	position: relative;
+}
+
+/* The stage's number in an orange circle on the timeline, like the cards' icons */
+.process_number {
+	position: absolute;
+	left: 0;
+	z-index: 1; /* above the line */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--dot);
+	height: var(--dot);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1;
 	color: var(--on-accent);
+	background: var(--accent);
+	border-radius: 50%;
 }
 
-.service-card:hover p {
-	color: color-mix(in srgb, var(--on-accent) 80%, transparent);
+.process_stage h4 {
+	margin: 0 0 1px; /* the text follows at the same spacing as in the cards */
+	font-size: 20px; /* the cards' title size and weight */
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--ink);
+}
+
+/* An engagement as a bar with its name and length inside: white text on grey, orange and black,
+ * dark text on their lighter dark-mode shades */
+.process_bar {
+	display: flex;
+	align-items: center;
+	gap: 4.5px; /* 0.3em at 15px */
+	height: 28px;
+	padding: 0 16px;
+	font-size: 15px;
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--bg-card);
+	border-radius: 999px; /* the design system's radius-pill */
+}
+
+/* The length in brackets inside the bar ("(4–6 weeks)"); brackets from CSS, so it can also stand outside */
+.process_bar-time::before { content: "("; }
+.process_bar-time::after { content: ")"; }
+
+.process_bar strong {
+	font-weight: 700;
+}
+
+.process_bar--opportunity { background: var(--plan-opportunity); }
+.process_bar--launch { background: var(--plan-launch); color: var(--on-accent); }
+
+/* The pricing cycle never ends: its bar runs to the edge and finishes in a point */
+.process_bar--cycle {
+	background: var(--plan-cycle);
+	border-radius: 999px 0 0 999px;
+	clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+}
+
+.process_plan h4 {
+	margin-bottom: 4px;
+	font-size: 20px; /* the cards' title size and weight */
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.process_plan--opportunity h4 { color: var(--plan-opportunity); }
+.process_plan--launch h4 { color: var(--plan-launch); }
+.process_plan--cycle h4 { color: var(--plan-cycle); }
+
+.process .process_time {
+	margin-top: 4px;
+	font-weight: 600;
+	color: var(--ink);
+}
+
+@media (width >= 768px) {
+	.process_stages,
+	.process_bars {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		column-gap: var(--process-gap);
+	}
+
+	/* The line and the circles run along the top, each stage's title right under its number */
+	.process_stages {
+		position: relative;
+	}
+
+	.process_stage {
+		padding-top: calc(var(--dot) + 8px);
+		padding-right: 4px;
+	}
+
+	.process_number {
+		top: 0;
+	}
+
+	.process_stages::after {
+		content: "";
+		position: absolute;
+		left: calc(var(--dot) / 2);
+		right: 1px; /* inside the arrowhead's tip */
+		top: calc(var(--dot) / 2 - 1px); /* through the circles' centres */
+		height: 2px;
+		background: var(--accent);
+	}
+
+	/* The arrowhead at the line's end: two sides of a square, turned to point right */
+	.process_stages::before {
+		content: "";
+		position: absolute;
+		right: 2px;
+		top: calc(var(--dot) / 2 - 5px);
+		width: 10px;
+		height: 10px;
+		border-top: 2px solid var(--accent);
+		border-right: 2px solid var(--accent);
+		box-sizing: border-box;
+		transform: rotate(45deg);
+	}
+
+	.process_bars {
+		row-gap: 8px;
+		margin-top: 16px;
+	}
+
+	.process_bars .process_bar--opportunity { grid-column: 1 / span 2; }
+	.process_bars .process_bar--launch { grid-column: 1 / span 5; }
+	.process_bars .process_bar--cycle { grid-column: 1 / -1; }
+
+	.process_plans { display: none; } /* the bars carry the engagements here */
+}
+
+/* Tablets: six columns of 95px; the stage text a step smaller so a word rarely stands alone. The
+ * opportunity definition's two-column bar only fits its name, so its length stands just after the bar,
+ * without brackets, in the bar's colour */
+@media (768px <= width < 992px) {
+	.process { --process-gap: 14px; }
+	.process_stage h4 { font-size: 15px; }
+	.process_stage p { font-size: 15px; }
+
+	.process_bar--opportunity { position: relative; }
+
+	.process_bar--opportunity .process_bar-time {
+		position: absolute;
+		left: calc(100% + 10px);
+		color: var(--plan-opportunity);
+	}
+
+	.process_bar--opportunity .process_bar-time::before,
+	.process_bar--opportunity .process_bar-time::after { content: none; }
+}
+
+/* Phones: a vertical timeline, the line joining the circles down the left */
+@media (width < 768px) {
+	.process_bars { display: none; } /* each engagement shows its stages as dots instead (.process_plans) */
+
+	.process_stages {
+		display: grid;
+		row-gap: 16px;
+	}
+
+	.process_stage {
+		min-height: var(--dot);
+		padding-left: calc(var(--dot) + 16px);
+	}
+
+	.process_number {
+		top: 0;
+	}
+
+	.process_stage h4 {
+		margin-top: calc((var(--dot) - 28px) / 2); /* its first line (20px × 1.4) level with the circle */
+	}
+
+	.process_stage::before {
+		content: "";
+		position: absolute;
+		left: calc(var(--dot) / 2 - 1px);
+		top: var(--dot);
+		bottom: -16px; /* down to the next stage's circle */
+		width: 2px;
+		background: var(--accent);
+	}
+
+	/* After the last stage the line runs on past its text, as it runs past 06 on wider screens */
+	.process_stage:last-child::before {
+		bottom: 1px; /* inside the arrowhead's tip */
+	}
+
+	/* The arrowhead at the line's end, pointing down */
+	.process_stage:last-child::after {
+		content: "";
+		position: absolute;
+		left: calc(var(--dot) / 2 - 5px);
+		bottom: 2px;
+		width: 10px;
+		height: 10px;
+		border-top: 2px solid var(--accent);
+		border-right: 2px solid var(--accent);
+		box-sizing: border-box;
+		transform: rotate(135deg);
+	}
+
+	.process_plans {
+		display: grid;
+		row-gap: 24px;
+		margin-top: 40px;
+		container-type: inline-size; /* the titles' size follows its width (cqi) */
+	}
+
+	/* The title on a line of its own, never wrapped: on narrow phones all three shrink together so the
+	 * longest, the complete cycle's (16.6 times its font size), still fits. Below it the dots, with
+	 * the length at the right end of their row; where that doesn't fit, the length wraps under them */
+	.process_plan {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: 8px;
+	}
+
+	.process_plan h4 {
+		flex-basis: 100%;
+		margin-bottom: 0;
+		font-size: min(20px, 6cqi);
+		white-space: nowrap;
+	}
+
+	.process .process_plan .process_time {
+		margin: 8px 0 0 auto;
+		font-size: 15px;
+		white-space: nowrap;
+	}
+
+	/* The six stage numbers in small circles under the title: filled in the engagement's colour for
+	 * the stages it covers, outlined for the rest; the cycle's row ends in an arrow, like its bar */
+	.process_dots {
+		--plan: var(--plan-opportunity);
+		--on-plan: var(--bg);
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		margin-top: 8px;
+	}
+
+	.process_plan--launch .process_dots { --plan: var(--plan-launch); --on-plan: var(--on-accent); }
+	.process_plan--cycle .process_dots { --plan: var(--plan-cycle); }
+
+	.process_dots span {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		height: 20px;
+		font-size: 11px;
+		font-weight: 700;
+		line-height: 1;
+		color: var(--text);
+		border: 1.5px solid color-mix(in srgb, var(--text) 45%, transparent);
+		border-radius: 50%;
+	}
+
+	.process_plan--opportunity .process_dots span:nth-child(-n + 2),
+	.process_plan--launch .process_dots span:nth-child(-n + 5),
+	.process_plan--cycle .process_dots span {
+		color: var(--on-plan);
+		background: var(--plan);
+		border-color: var(--plan);
+	}
+
+	.process_dots .icon {
+		font-size: 18px;
+		color: var(--plan);
+		stroke-width: 2;
+	}
 }
 
 /* Diagram floated beside the text of a .section-text--with-figure */
@@ -1312,7 +1898,7 @@ button {
 		float: none;
 		width: 288px;
 		height: auto;
-		margin-bottom: 1rem;
+		margin-bottom: 16px;
 		order: 1;
 	}
 
@@ -1335,8 +1921,8 @@ button {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
 	align-items: center;
-	gap: 3rem var(--gutter);
-	margin: 0;
+	gap: 40px var(--gutter);
+	margin: 40px 0 0; /* below the section title, which has no paragraph under it (collapses with the text's 8px) */
 	padding: 0;
 	list-style: none;
 }
@@ -1371,15 +1957,15 @@ button {
 
 /* Phones: 2 + 2, each logo nudged a different way, sideways only inwards so a wide logo never
  * sticks out of the column (UKG stays above 40px tall: its brand guide allows this drawing only from there) */
-.client--eightfold { --w: 148px; }
-.client--kyriba { --w: 128px; }
-.client--ukg { --w: 106px; }
-.client--mistral { --w: 160px; }
+.client--eightfold { --w: 126px; }
+.client--kyriba { --w: 108px; }
+.client--ukg { --w: 90px; }
+.client--mistral { --w: 136px; }
 
-.client:nth-child(1) { --y: -0.75rem; }
-.client:nth-child(2) { --y: 1rem; }
-.client:nth-child(3) { --x: 0.75rem; --y: 0.25rem; }
-.client:nth-child(4) { --x: -0.5rem; --y: 1.75rem; }
+.client:nth-child(1) { --y: -12px; }
+.client:nth-child(2) { --y: 16px; }
+.client:nth-child(3) { --x: 12px; --y: 4px; }
+.client:nth-child(4) { --x: -8px; --y: 28px; }
 
 /* From md: four spots on a 12-column grid that line up neither in rows nor in columns: low on
  * the left, high in the middle, low left of centre, and the right-hand one rising halfway into the
@@ -1387,8 +1973,8 @@ button {
 @media (width >= 768px) {
 	.clients {
 		grid-template-columns: repeat(12, 1fr);
-		row-gap: 4.5rem;
-		padding-top: 1rem;
+		row-gap: 56px;
+		padding-top: 16px;
 	}
 
 	.client--eightfold { --w: 222px; }
@@ -1396,18 +1982,18 @@ button {
 	.client--ukg { --w: 140px; }
 	.client--mistral { --w: 244px; }
 
-	.client:nth-child(1) { --x: 0; --y: 2.25rem; grid-area: 1 / 1 / 2 / 6; }
-	.client:nth-child(2) { --x: 0; --y: -1.25rem; grid-area: 1 / 6 / 2 / 11; }
-	.client:nth-child(3) { --x: 0; --y: 1.25rem; grid-area: 2 / 4 / 3 / 9; }
-	.client:nth-child(4) { --x: 0; --y: -1.75rem; grid-area: 2 / 9 / 3 / 13; }
+	.client:nth-child(1) { --x: 0; --y: 36px; grid-area: 1 / 1 / 2 / 6; }
+	.client:nth-child(2) { --x: 0; --y: -20px; grid-area: 1 / 6 / 2 / 11; }
+	.client:nth-child(3) { --x: 0; --y: 20px; grid-area: 2 / 4 / 3 / 9; }
+	.client:nth-child(4) { --x: 0; --y: -28px; grid-area: 2 / 9 / 3 / 13; }
 }
 
 /* From lg there's room to nudge sideways too; on tablets a wide logo in a right-hand spot would
  * stick out past the container */
 @media (width >= 992px) {
-	.client:nth-child(1) { --x: 0.75rem; }
-	.client:nth-child(2) { --x: 2rem; }
-	.client:nth-child(3) { --x: -1.5rem; }
+	.client:nth-child(1) { --x: 12px; }
+	.client:nth-child(2) { --x: 32px; }
+	.client:nth-child(3) { --x: -24px; }
 }
 
 /* Each logo drifts slowly: up and down with `transform`, side to side with `translate`. The two
@@ -1436,8 +2022,8 @@ button {
 }
 
 .clients_more {
-	margin: 4.5rem 0 0;
-	font-size: 15px;
+	margin: 56px 0 0;
+	font-size: 16px;
 }
 
 /* Call to action: orange band with text and photo */
@@ -1447,17 +2033,17 @@ button {
 }
 
 .cta :focus-visible {
-	outline-color: var(--focus-on-accent); /* the default orange ring would vanish on the orange band; dark keeps 6.3:1 */
+	outline-color: var(--focus-on-accent); /* dark in both themes: dark mode's light --ink ring would be faint on orange; this keeps 6.3:1 */
 }
 
 .cta h2 {
-	font-size: 34px;
-	font-weight: 600;
+	font-size: 37px;
+	font-weight: 700;
 	color: var(--on-accent);
 }
 
 @media (width < 768px) {
-	.cta h2 { font-size: 28px; }
+	.cta h2 { font-size: 31px; }
 }
 
 /* Text 8/12 + photo 4/12 with a gutter between them; on phones the photo goes under the text */
@@ -1474,7 +2060,7 @@ button {
 .cta_text {
 	align-self: center;
 	width: 100%;
-	padding: 1.5rem 0;
+	padding: 20px 0;
 }
 
 .cta_text p:last-child {
@@ -1491,7 +2077,7 @@ button {
 }
 
 @media (width >= 992px) {
-	.cta_photo { margin-top: -90px; }
+	.cta_photo { margin-top: -96px; }
 }
 
 /* Phones: photo under the text, pulled up so the head sits level with the button, to its right */
@@ -1508,20 +2094,31 @@ button {
  * cropped from the bottom when there's less room, so the head always shows */
 .not-found .about_photo img { object-position: center top; }
 
+/* The button sits as far below the text as a next paragraph would: the paragraph's 12px plus the
+ * 8px a line's height leaves above its capitals, which the button's edge doesn't have */
+.not-found .btn { margin-top: 8px; }
+
 /* One column: a little wider crop than About's 4:5, and smaller than the full width and centred, so
- * the photo doesn't fill half the screen. The 96px gap below the menu bar comes from .section--page-top */
+ * the photo doesn't fill half the screen; the button centred under the text, like the photo above
+ * it. The gap below the menu bar comes from .section--page-top */
 @media (width < 992px) {
+	.not-found_action { text-align: center; }
+
+	.not-found .about_head { padding-top: 0; }
+
 	.not-found .about_photo {
 		justify-self: center;
 		width: min(66%, 320px);
 		aspect-ratio: 1 / 1;
 	}
+
+	.not-found .about_body { padding-bottom: 0; } /* the section's padding is the gap above the footer */
 }
 
-/* From lg the section fills the window below the 82px menu bar (which lies over the page),
+/* From lg the section fills the window below the 75px menu bar (which lies over the page),
  * with the photo and text centred vertically in it. The photo is as tall as the whole picture
  * (the 5/12 column's width × 1918 / 1400) if the window has room for it, else as tall as
- * --room, the space between menu bar and 57px footer, but never shorter than the text beside it */
+ * --room, the space between the menu bar and the 52.75px footer, but never shorter than the text beside it */
 @media (width >= 992px) {
 	.page-fill main:has(> .not-found) {
 		display: flex;
@@ -1529,18 +2126,28 @@ button {
 	}
 
 	.not-found {
-		--room: calc(100dvh - 82px - 57px);
+		--room: calc(100dvh - 75px - 52.75px);
 		display: flex;
 		flex: 1;
 		align-items: center;
-		padding-top: 82px; /* overrides .section--page-top: here the text is centred in the window instead */
+		padding: 75px 0 0; /* overrides .section--page-top: here the text is centred in the window instead */
 	}
 
 	.not-found .about_photo { min-height: min(531px, var(--room)); }
 
+	/* The head and the text sit in the middle rows, the empty rows around them share what's left */
+	.not-found .about_grid { grid-template-rows: 1fr auto auto 1fr; }
+
+	.not-found .about_photo { grid-row: 1 / -1; }
+
+	.not-found .about_head {
+		grid-row: 2;
+		padding: 32px 0 0 48px; /* even top and bottom with the text's, so the block sits in the middle */
+	}
+
 	.not-found .about_body {
-		align-self: center;
-		padding: 2rem 0 2rem 3rem; /* even top and bottom, so the text sits in the middle */
+		grid-row: 3;
+		padding: 0 0 32px 48px;
 	}
 }
 
@@ -1549,7 +2156,7 @@ button {
 }
 
 /* Put on <body> of the pages that can be shorter than the window (404.html, impressum/index.html,
- * privacy/index.html): keeps the footer at the bottom of the window however little content there is */
+ * privacy/index.html, quick-call/index.html): keeps the footer at the bottom of the window however little content there is */
 .page-fill {
 	display: flex;
 	flex-direction: column;
@@ -1560,29 +2167,25 @@ button {
 	flex: 1;
 }
 
-/* Legal pages (impressum/index.html, privacy/index.html): a narrower column of plain text.
- * On the children, so the text still starts in line with the navbar */
-.legal .container > * {
-	max-width: 800px;
-}
-
+/* Legal pages (impressum/index.html, privacy/index.html): plain text across the container's width,
+ * like the home page's sections */
 .legal h1 {
-	margin-bottom: 1.5rem;
-	font-weight: 600;
+	margin-bottom: 20px;
+	font-weight: 700;
 }
 
 .legal h2 {
-	margin: 2.5rem 0 0.75rem;
-	font-size: 22px;
-	font-weight: 600;
+	margin: 32px 0 12px;
+	font-size: 24px;
+	font-weight: 700;
 }
 
 @media (width < 768px) {
-	.legal h1 { font-size: 28px; }
+	.legal h1 { font-size: 31px; }
 }
 
 .legal li {
-	margin-bottom: 0.5rem;
+	margin-bottom: 8px;
 }
 
 .legal strong {
@@ -1594,7 +2197,7 @@ button {
 }
 
 .legal_details div {
-	margin-bottom: 1rem;
+	margin-bottom: 12px;
 }
 
 .legal_details dt {
@@ -1629,9 +2232,9 @@ button {
 	/* Own stacking context: removing it changes how the footer is painted */
 	position: relative;
 	z-index: 0;
-	padding: 16px 0;
+	padding: 14px 0;
 	/* Shrinks on the narrowest phones, so the line still fits at 320px */
-	font-size: clamp(12px, 3.75vw, 14px);
+	font-size: clamp(13px, 4vw, 15px);
 	color: rgba(255, 255, 255, 0.7);
 	background: var(--bg-footer);
 }
@@ -1644,6 +2247,22 @@ button {
 
 .site-footer p {
 	margin: 0;
+}
+
+/* The Lapel icon from the design system, in one colour (the footer text's), before the copyright.
+ * 31px tall: the 52.75px bar less about 11px above and below. The negative margins keep it from
+ * making the bar taller. Hidden on phones, where the line needs the room */
+.site-footer_icon {
+	display: inline-block;
+	width: auto;
+	height: 31px;
+	margin: -7px 10px -4px 0; /* uneven, to sit in the bar's middle */
+	vertical-align: middle;
+	fill: currentColor;
+}
+
+@media (width < 576px) {
+	.site-footer_icon { display: none; }
 }
 
 .site-footer_links {
@@ -1710,9 +2329,8 @@ button {
 	color: var(--accent);
 }
 
-/* Keyboard focus: a white ring, rounded over the notch (the orange one would vanish on the orange band) */
+/* Keyboard focus: the footer's white ring, rounded over the notch */
 .site-footer_top:focus-visible {
-	outline-color: #fff;
 	border-radius: 24px 24px 4px 4px;
 }
 
@@ -1734,8 +2352,8 @@ html:has(.contact-modal[open]) {
 	color: var(--text);
 	background: var(--bg-card);
 	border: none;
-	border-radius: 0.3rem;
-	box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.25);
+	border-radius: 12px;
+	box-shadow: var(--shadow-card);
 	overflow-y: auto;
 	overscroll-behavior: contain;
 }
@@ -1774,7 +2392,7 @@ html:has(.contact-modal[open]) {
 
 .contact-modal_card {
 	position: relative;
-	padding: 40px;
+	padding: 36px;
 }
 
 @media (width < 576px) {
@@ -1805,7 +2423,7 @@ html:has(.contact-modal[open]) {
 	background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
-/* Keyboard focus: a grey ring instead of the orange one, which looked loud on this small button */
+/* Keyboard focus: a grey ring instead of the full --ink one, which looked loud on this small button */
 .contact-modal_close:focus-visible {
 	outline-color: color-mix(in srgb, var(--ink) 45%, transparent);
 }
@@ -1816,14 +2434,14 @@ html:has(.contact-modal[open]) {
 }
 
 .contact-modal h2 {
-	margin-bottom: 0.75rem;
+	margin-bottom: 12px;
 	padding-right: 40px; /* clear of the close button */
-	font-size: 30px;
-	font-weight: 600;
+	font-size: 33px;
+	font-weight: 700;
 }
 
 @media (width < 576px) {
-	.contact-modal h2 { font-size: 26px; }
+	.contact-modal h2 { font-size: 29px; }
 }
 
 .contact-modal h2:focus {
@@ -1832,7 +2450,7 @@ html:has(.contact-modal[open]) {
 
 /* Thank-you panel shown after the message is sent */
 .contact-done p {
-	margin-bottom: 1.5rem;
+	margin-bottom: 24px;
 }
 
 .contact-form_trap {
@@ -1841,13 +2459,13 @@ html:has(.contact-modal[open]) {
 
 /* Label above a full-width input */
 .contact-form_field {
-	margin-bottom: 1.25rem;
+	margin-bottom: 16px;
 }
 
 .contact-form_field label {
 	display: block;
-	margin-bottom: 0.35rem;
-	font-size: 14px;
+	margin-bottom: 5.6px;
+	font-size: 15px;
 	font-weight: 600;
 	color: var(--ink);
 }
@@ -1857,21 +2475,21 @@ html:has(.contact-modal[open]) {
 	display: block;
 	width: 100%;
 	margin: 0;
-	padding: 0.75rem 1rem;
+	padding: 12px 16px;
 	font-family: inherit;
-	font-size: 16px; /* 16px or more, so iPhones don't zoom in on focus */
+	font-size: 17px; /* 16px or more, so iPhones don't zoom in on focus */
 	line-height: 1.5;
 	color: var(--ink);
 	background: var(--bg);
 	border: 1px solid color-mix(in srgb, var(--text) 40%, transparent);
-	border-radius: 5px;
+	border-radius: 6px;
 	transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
 /* Shrinks on short screens (phones, tablets in landscape) so the whole form fits without scrolling;
- * 42rem is roughly everything else in the modal. */
+ * 672px is roughly everything else in the modal. */
 .contact-form_field textarea {
-	height: clamp(7rem, 100dvh - 42rem, 13.5rem);
+	height: clamp(112px, 100dvh - 672px, 216px);
 	resize: vertical;
 }
 
@@ -1883,12 +2501,12 @@ html:has(.contact-modal[open]) {
 }
 
 .contact-form_error {
-	padding: 0.75rem 1rem;
-	font-size: 14px;
+	padding: 12px 16px;
+	font-size: 15px;
 	color: var(--ink);
 	background: color-mix(in srgb, var(--danger) 12%, transparent);
 	border-left: 3px solid var(--danger);
-	border-radius: 5px;
+	border-radius: 6px;
 }
 
 .contact-form_error a {
@@ -1903,5 +2521,4 @@ html:has(.contact-modal[open]) {
 /* Phones: full-width buttons and tighter fields */
 @media (width < 576px) {
 	.contact-modal .btn { width: 100%; }
-	.contact-form_field { margin-bottom: 1rem; }
 }
