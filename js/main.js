@@ -1,7 +1,7 @@
 /*
  * Your Pricing Pro — site behaviour (no dependencies)
  *
- * Each module finds its elements by a data- attribute or class in index.html:
+ * Each module finds its elements by a data- attribute or class, on any page that has them:
  *   1. Helpers
  *   2. Hero slider        [data-slider]
  *   3. Mobile menu        [data-nav-toggle]
@@ -248,7 +248,7 @@
 		const SHOW = 350;
 		const bar = $('[data-nav]');
 		if (!bar) return;
-		const mobile = matchMedia('(width < 992px)'); // style.css keeps the bar in the page flow below lg
+		const mobile = window.matchMedia('(width < 992px)'); // style.css keeps the bar in the page flow below lg
 
 		// Fix or release the bar. On mobile the bar is part of the page flow: keep its space while
 		// it is fixed, so the content doesn't jump up (and anchor links land below the bar)
@@ -573,30 +573,38 @@
 		let timer = null;
 		let idleTimer = null;
 
-		// The progress bar
 		const progress = $('[data-carousel-progress]', root.parentElement);
 		const thumbs = progress ? $$('.carousel-progress_thumb', progress) : [];
-		const track = () => {
+
+		// Sizes that change only with the carousel's width: measure() runs at the start and on every
+		// resize, rather than at every scroll frame
+		let step = 0; // px from one card to the next; item i is at rest at scrollLeft = i * step
+		let inView = 1; // whole cards in view
+		const measure = () => {
+			step = items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
 			if (!progress) return;
 			const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
 			const width = root.clientWidth - parseFloat(getComputedStyle(root).paddingLeft) * 2;
-			const inView = Math.max(1, Math.floor((width + gap) / step() + 0.05));
-			const at = (((root.scrollLeft / step() - count) % count) + count) % count; // 0 … count, fractional mid-move
+			inView = Math.max(1, Math.floor((width + gap) / step + 0.05));
+		};
+
+		// Move the progress bar's orange part over the cards in view
+		const updateProgress = () => {
+			if (!progress) return;
+			const at = (((root.scrollLeft / step - count) % count) + count) % count; // 0 … count, fractional mid-move
 			thumbs[0].style.left = (at / count * 100) + '%';
 			thumbs[0].style.width = (Math.min(inView, count - at) / count * 100) + '%';
 			thumbs[1].style.width = (Math.max(0, at + inView - count) / count * 100) + '%';
 		};
 
-		// Distance from one card to the next; item i is at rest at scrollLeft = i * step()
-		const step = () => items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
-		const nearest = () => Math.round(root.scrollLeft / step());
+		const nearest = () => Math.round(root.scrollLeft / step);
 
 		// At rest on a copy: jump to the matching original
 		const normalize = () => {
 			pos = nearest();
 			if (pos < count) pos += count;
 			else if (pos >= 2 * count) pos -= count;
-			root.scrollLeft = pos * step();
+			root.scrollLeft = pos * step;
 		};
 
 		const stop = () => {
@@ -626,7 +634,7 @@
 		const glideTo = (i) => {
 			stop();
 			const from = root.scrollLeft;
-			const to = i * step();
+			const to = i * step;
 			if (reduce.matches || Math.abs(to - from) < 1) {
 				root.scrollLeft = to;
 				settle();
@@ -652,7 +660,7 @@
 
 		// Scrolled by hand (touch, trackpad, wheel, keys): settle once it stops
 		const onScroll = () => {
-			track();
+			updateProgress();
 			if (raf || drag) return;
 			clearTimeout(idleTimer);
 			idleTimer = setTimeout(() => { if (!touching) settle(); }, IDLE);
@@ -681,7 +689,7 @@
 		const dragEnd = (e) => {
 			if (!drag) return;
 			const moved = e.clientX - drag.x;
-			const at = root.scrollLeft / step();
+			const at = root.scrollLeft / step;
 			drag = null;
 			if (moved < -DRAG_MIN) glideTo(Math.ceil(at));
 			else if (moved > DRAG_MIN) glideTo(Math.floor(at));
@@ -701,12 +709,14 @@
 		// A new width changes the cards' size: keep the same card in place
 		new ResizeObserver(() => {
 			stop();
-			root.scrollLeft = pos * step();
-			track();
+			measure();
+			root.scrollLeft = pos * step;
+			updateProgress();
 		}).observe(root);
 
-		root.scrollLeft = pos * step();
-		track();
+		measure();
+		root.scrollLeft = pos * step;
+		updateProgress();
 		play();
 	};
 	$$('[data-carousel]').forEach(carousel);
