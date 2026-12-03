@@ -13,7 +13,7 @@
  *   4. Components: buttons, icons, reveal animation
  *   5. Navigation
  *   6. Hero slider
- *   7. Page sections: stats, about, services, folding rows, carousel, process, illustration, clients, call to action, 404, legal pages, booking page, footer
+ *   7. Page sections: stats, about, services, folding cards, carousel, process, illustration, clients, call to action, 404, legal pages, booking page, footer
  *   8. Contact modal
  */
 
@@ -1308,34 +1308,24 @@ button {
 	.services--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Below md they are rows of one card instead: a smaller icon on the left, title and text beside it,
- * a thin line between rows. main.js folds the rows (is-foldable): each shows its title and the
- * first line of its text until tapped (is-open), and its title becomes a button with a chevron.
- * Without JavaScript every row shows in full. */
+/* Below md they are an accordion of small cards, 12px apart: a smaller icon on the left, the title
+ * beside it and the text under the title. main.js folds them (is-foldable): each shows only its
+ * icon and title until tapped (is-open), and its title becomes a button with a chevron. Without
+ * JavaScript every card shows in full. */
 @media (width < 768px) {
 	.services--two {
-		gap: 0;
-		background: var(--bg-card);
-		border-radius: 12px;
-		box-shadow: var(--shadow-card);
+		gap: 12px;
 	}
 
 	.services--two > .service-card {
 		display: grid;
 		grid-template-columns: 28px minmax(0, 1fr);
 		column-gap: 12px;
-		border-radius: 0;
-		background: none;
-		box-shadow: none;
-	}
-
-	.services--two > .service-card + .service-card {
-		border-top: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+		row-gap: 8px;
 	}
 
 	.services--two .service-card_icon {
-		grid-row: span 2;
-		margin: 0;
+		margin: -2px 0 0; /* the 28px icon on the title's 24px line */
 	}
 
 	.services--two .service-card_icon .icon {
@@ -1346,27 +1336,24 @@ button {
 	.services--two h3 {
 		margin: 0;
 		font-size: 18px;
-		line-height: 28px;
+		line-height: 24px;
 	}
 
 	.services--two p {
+		grid-column: 2;
 		font-size: 15px;
 		line-height: 1.6;
 	}
 
 	.services--two.is-foldable > .service-card { cursor: pointer; }
 
-	/* Folded: the text's first line, cut off with an ellipsis */
+	/* Folded: the title alone */
 	.services--two.is-foldable > .service-card:not(.is-open) p {
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 1;
-		line-clamp: 1;
-		overflow: hidden;
+		display: none;
 	}
 }
 
-/* The title's button in a folding row: the whole title line, with a chevron at its end that turns
+/* The title's button in a folding card: the whole title line, with a chevron at its end that turns
  * up while the row is open */
 .service-card_toggle {
 	display: flex;
@@ -1385,7 +1372,7 @@ button {
 
 .service-card_toggle .icon {
 	flex: none;
-	margin-top: 4px;
+	margin-top: 2px;
 	font-size: 20px;
 	color: var(--text);
 }

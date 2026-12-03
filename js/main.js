@@ -14,7 +14,7 @@
  *  10. Footer year        [data-year]
  *  11. Back to top        [data-to-top]
  *  12. Carousel           [data-carousel]
- *  13. Folding rows       [data-fold]
+ *  13. Folding cards      [data-fold]
  */
 
 (() => {
@@ -712,10 +712,10 @@
 	$$('[data-carousel]').forEach(carousel);
 
 
-	/* 13. Folding rows ----------------------------------------------------
-	 * Below md, style.css shows the cards of a [data-fold] list (the How section's) as rows of one
-	 * card. Here they fold: each row shows its title and the first line of its text until tapped,
-	 * and opening one closes the one open before. Each title becomes a button for the keyboard and
+	/* 13. Folding cards ---------------------------------------------------
+	 * Below md, style.css shows the cards of a [data-fold] list (the How section's) as small cards.
+	 * Here they fold into an accordion: each card shows only its icon and title until tapped, and
+	 * opening one closes the one open before. Each title becomes a button for the keyboard and
 	 * screen readers; from md the titles are plain again and every card shows in full.
 	 */
 
@@ -752,7 +752,7 @@
 			});
 		};
 
-		// A tap anywhere on a row toggles it (the button's own clicks bubble up here too)
+		// A tap anywhere on a card toggles it (the button's own clicks bubble up here too)
 		list.addEventListener('click', (e) => {
 			const card = e.target.closest('li');
 			if (!list.classList.contains('is-foldable') || !card) return;
