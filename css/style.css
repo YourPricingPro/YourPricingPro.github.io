@@ -1108,15 +1108,44 @@ button {
 	color: var(--accent);
 }
 
-/* Four in a row on tablets leaves 75px for a number; "$200M+" is 122px at 30px and ran into
- * the next icon. A smaller circle, gap and number make room for it, and the label shrinks with it */
+/* Four in a row on tablets left about 100px for the text, so every label broke onto two far-apart
+ * lines. Two by two instead, the pair of columns centred so the icons line up, each label on one
+ * line; circle, number and label a step smaller than desktop's, so the band stays low */
 @media (768px <= width < 992px) {
-	.stats_grid { column-gap: 13px; }
+	.stats_grid {
+		grid-template-columns: repeat(2, max-content);
+		justify-content: center;
+		column-gap: 80px;
+		row-gap: 24px;
+	}
+
+	.stat { align-items: center; }
 	.stat_icon { width: 50px; height: 50px; }
 	.stat_icon .icon { font-size: 25px; }
-	.stat_text { width: calc(100% - 50px); padding-left: 10px; }
-	.stat_number { font-size: 26px; }
-	.stat_label { font-size: 15px; } /* a step down with the number */
+	.stat_text { width: auto; }
+	.stat_number { font-size: 28px; }
+
+	.stat_label {
+		display: block;
+		font-size: 14px;
+		line-height: 1.25;
+		letter-spacing: 0.03em;
+		white-space: nowrap;
+	}
+}
+
+/* From lg the 960px container still leaves 138px for a label and "Projects Completed" needs 176px,
+ * so up to xl the stats stay two by two, now at full size; from 1200px all four fit on one line */
+@media (992px <= width < 1200px) {
+	.stats_grid {
+		grid-template-columns: repeat(2, max-content);
+		justify-content: center;
+		column-gap: 96px;
+		row-gap: 40px;
+	}
+
+	.stat_text { width: auto; }
+	.stat_label { white-space: nowrap; }
 }
 
 /* About: photo on the left, title, intro + details on the right from lg; one column below that, the
