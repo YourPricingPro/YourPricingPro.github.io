@@ -1140,20 +1140,15 @@ button {
 	.about_photo { filter: brightness(0.9); }
 }
 
-.about_body {
-	padding: 40px 0;
-}
-
-@media (width >= 992px) {
-	.about_body { padding: 6rem 0 6rem 3rem; }
-}
-
-/* Home page: the eyebrow and title are a block of their own (.about_head), so in one column the photo
- * sits between the title and the text, 24px from each. From lg the head and the text stack in the right
+/* The eyebrow and title are a block of their own (.about_head), so in one column the photo sits
+ * between the title and the text, 24px from each. From lg the head and the text stack in the right
  * column beside the photo, spaced as one block */
+.about_head h1,
 .about_head h2 { margin-bottom: 24px; }
 
-.about_head ~ .about_body { padding-top: 24px; }
+.about_body {
+	padding: 24px 0 40px;
+}
 
 @media (width < 992px) {
 	.about_head { padding-top: 40px; }
@@ -1165,13 +1160,14 @@ button {
 		padding: 6rem 0 0 3rem;
 	}
 
+	.about_head h1,
 	.about_head h2 { margin-bottom: 20px; } /* the title's usual gap to the text below it */
 
-	.about_head ~ .about_photo { grid-area: 1 / 1 / span 2; }
+	.about_photo { grid-area: 1 / 1 / span 2; }
 
-	.about_head ~ .about_body {
+	.about_body {
 		grid-column: 2;
-		padding-top: 0;
+		padding: 0 0 6rem 3rem;
 	}
 }
 
@@ -2053,16 +2049,27 @@ button {
  * cropped from the bottom when there's less room, so the head always shows */
 .not-found .about_photo img { object-position: center top; }
 
-/* One column: a little wider crop than About's 4:5, and smaller than the full width and centred, so
- * the photo doesn't fill half the screen. The 77px gap below the menu bar comes from .section--page-top */
+/* The button sits as far below the text as a next paragraph would: the paragraph's 12px plus the
+ * 8px a line's height leaves above its capitals, which the button's edge doesn't have */
+.not-found .btn { margin-top: 8px; }
+
+/* One column: the button is centred under the text, like the photo above it */
 @media (width < 992px) {
+	.not-found_action { text-align: center; }
+}
+
+/* One column: a little wider crop than About's 4:5, and smaller than the full width and centred, so
+ * the photo doesn't fill half the screen. The gap below the menu bar comes from .section--page-top */
+@media (width < 992px) {
+	.not-found .about_head { padding-top: 0; }
+
 	.not-found .about_photo {
 		justify-self: center;
 		width: min(66%, 320px);
 		aspect-ratio: 1 / 1;
 	}
 
-	.not-found .about_body { padding-bottom: 0; } /* .section--page-top's 77px is the gap above the footer */
+	.not-found .about_body { padding-bottom: 0; } /* the section's padding is the gap above the footer */
 }
 
 /* From lg the section fills the window below the 75px menu bar (which lies over the page),
@@ -2085,9 +2092,19 @@ button {
 
 	.not-found .about_photo { min-height: min(531px, var(--room)); }
 
+	/* The head and the text sit in the middle rows, the empty rows around them share what's left */
+	.not-found .about_grid { grid-template-rows: 1fr auto auto 1fr; }
+
+	.not-found .about_photo { grid-row: 1 / -1; }
+
+	.not-found .about_head {
+		grid-row: 2;
+		padding: 2rem 0 0 3rem; /* even top and bottom with the text's, so the block sits in the middle */
+	}
+
 	.not-found .about_body {
-		align-self: center;
-		padding: 2rem 0 2rem 3rem; /* even top and bottom, so the text sits in the middle */
+		grid-row: 3;
+		padding: 0 0 2rem 3rem;
 	}
 }
 

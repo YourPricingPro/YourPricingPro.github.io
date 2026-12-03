@@ -295,7 +295,7 @@ There is no test suite. Before calling a change done, check it in the built-in b
 
 - Widths on both sides of each breakpoint (e.g. 375, 767/768, 991/992, 1199/1200 and 1440px), in light and dark mode, and once with "reduce motion" on.
 - The slider (autoplay, swipe), the What carousel (autoplay, the loop, drag, swipe, sideways wheel, arrow keys, pause on hover), the How accordion on phones (tap, keyboard, one open at a time, back to cards from 768px), the sticky navbar, the mobile menu, the counters, the reveal animations and the contact dialog (open, Esc, send).
-- `404.html` (from 992px the photo and text centred between menu bar and footer, the head never cropped, also in a short window; below that the smaller square photo, centred, under the same gap as the other pages), `impressum/index.html`, `privacy/index.html` and `quick-call/index.html` (the calendar loads, in both themes), and that the console shows no errors and no request returns 404.
+- `404.html` (from 992px the photo and text centred between menu bar and footer, the head never cropped, also in a short window; below that the title, then the smaller square photo, centred, then the text, under the same gap as the other pages, as the About section puts its photo under its title), `impressum/index.html`, `privacy/index.html` and `quick-call/index.html` (the calendar loads, in both themes), and that the console shows no errors and no request returns 404.
 - For a change that touches painting, stacking or transforms, compare screenshots before and after.
 
 Report what you checked, and anything you couldn't.
