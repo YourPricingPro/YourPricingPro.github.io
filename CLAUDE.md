@@ -196,7 +196,7 @@ Pages that can be shorter than the window (`404.html`, `impressum/index.html`, `
 The What section's cards sit in one row that moves on by one card every 3 seconds, sliding right to left, in an endless loop, all as tall as the tallest card. The next card always peeks in at the right edge, so it's clear there are more: 3.3 cards in view from 992px (wide cards: three whole ones and part of the fourth), 2.4 from 768px, and on phones one card at 84% of the row; the cards are a gutter (24px) apart, as in the grid. A progress bar under the row shows where the cards in view sit among all eight (see below). Each card shows its number (`01` to `08`, `service-card_number`, 32px orange at weight 400, the font's lightest, to match the How icons' thin lines, on a 32px line so the digits sit 24px from the card's top and 16px above the title, like an icon's lines; hidden from screen readers) where the other cards have their icon; a new card takes the next number. Below 768px the cards are compact, like the How cards: the number (20px) on the title's line, the title at 18px and the text at 15px. To reorder the cards, renumber them and put the services in the same order in the JSON-LD, `index.html.md` and `llms.txt` (see "Copies to keep in sync").
 
 ```html
-<div class="carousel" data-carousel role="region" aria-label="Services" tabindex="0">
+<div class="carousel reveal" data-carousel role="region" aria-label="Services" tabindex="0">
 	<ul class="services services--carousel">
 		<li class="service-card">
 			<span class="service-card_number" aria-hidden="true">01</span>
@@ -205,7 +205,7 @@ The What section's cards sit in one row that moves on by one card every 3 second
 		</li>
 	</ul>
 </div>
-<div class="carousel-progress" data-carousel-progress aria-hidden="true">
+<div class="carousel-progress reveal" data-carousel-progress aria-hidden="true">
 	<div class="carousel-progress_track"><span class="carousel-progress_thumb"></span><span class="carousel-progress_thumb"></span></div>
 </div>
 ```
@@ -218,7 +218,7 @@ The What section's cards sit in one row that moves on by one card every 3 second
 
 ### How card
 
-The How section uses the same service cards, each with its own icon (the What cards have numbers instead), in `<ul class="services services--two" data-fold>`: two per row from 768px instead of four from 992px. Add one with the service-card markup above; the title is the point's first sentence, without the full stop. Keep the list in step with `index.html.md` (see "Copies to keep in sync").
+The How section uses the same service cards, each with its own icon (the What cards have numbers instead), in `<ul class="services services--two" data-fold>`: two per row from 768px instead of four from 992px. Add one with the service-card markup above, plus `reveal` on its `<li>` (`service-card reveal`), so it fades up with the others; the title is the point's first sentence, without the full stop. Keep the list in step with `index.html.md` (see "Copies to keep in sync").
 
 Below 768px, so a phone doesn't scroll through six tall cards, the list becomes an accordion of small cards, 12px apart: a 28px icon on the left, the title (18px) beside it and the text (15px) under the title. `data-fold` makes the cards fold: each shows only its icon and title until tapped anywhere (`is-open`), and opening one closes the one open before. `main.js` turns each title into a button (`service-card_toggle`, with `aria-expanded` and a chevron that turns up while open) and back into plain text from 768px. The folded text stays in the page, so search engines get all of it. Without JavaScript the cards stay open.
 
@@ -259,7 +259,7 @@ Don't mix in icons from other sets (Font Awesome, Flaticon, …): that's how the
 | `data-slider` | Hero slider |
 | `data-nav` | Navbar becomes fixed after 150px of scrolling, slides in after 350px, slides out when scrolling back up |
 | `data-nav-toggle` | Mobile menu button; animates the menu named by its `aria-controls` open/closed and closes it when one of its links is followed |
-| `.reveal` | Fades the element up when it scrolls into view (staggered by 50ms) |
+| `.reveal` | Fades the element up when it scrolls into view (staggered by 50ms). The What carousel and its progress bar fade up as whole blocks, not card by card: a card would be clipped by the sideways scroller as it rose, and the trigger, which only looks at height, would fire for the cards and copies out of view too. In the orange contact band only the text and button fade up; the photo stays put |
 | `data-shuffle` | Puts the element's children in a random order on every page load (the client logos) |
 | `data-counters` / `data-count` / `data-count-done` | Counts numbers up over 7s when the section scrolls into view; a `data-count-done` element beside the number (the `+` in `$200M+`) appears when the count has finished |
 | `data-contact` | Opens the contact form in a modal dialog instead of following the `mailto:` link (which stays as the fallback without JavaScript); the form posts to web3forms. Links to `#contact-section` (the menu's Contact) also open it, once the scroll to the contact band has stopped, and so does arriving at the page with that hash |
