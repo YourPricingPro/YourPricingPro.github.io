@@ -50,11 +50,10 @@
 
 	/* Accent (orange) and the colours used on it */
 	--accent: #fd7e14;
-	--on-accent: #fff; /* text on orange: white by choice in the light theme, though only 2.6:1 (the design system allows it) */
+	--on-accent: #fff; /* text and line icons on orange: white by choice in the light theme, though only 2.6:1 (the design system allows it) */
 	--accent-hover: #d9640a; /* buttons: hover and press darken the fill a step each */
 	--accent-pressed: #a24a01;
 	--focus-on-accent: #1f2124; /* focus ring on the orange band */
-	--icon-on-accent: #fff; /* line icons in the orange circles */
 
 	/* The How section's engagements, each bar in the colour of its title: grey, orange and black,
 	 * like the pricing cycle diagram (images/pricing-cycle.svg) */
@@ -104,10 +103,9 @@
  * on it keeps 4.5:1. Every text pair passes WCAG AA. */
 @media (prefers-color-scheme: dark) {
 	:root {
-		--on-accent: #1f2124; /* dark text on orange in the dark theme (6.3:1) */
+		--on-accent: #1f2124; /* dark text and icons on orange in the dark theme (6.3:1) */
 		--accent-hover: #ec6c0c; /* lighter than the light theme's: dark text sits on them */
 		--accent-pressed: #e06d0c;
-		--icon-on-accent: #000;
 		--plan-opportunity: #b0b4ba; /* the diagram's dark grey; black turns light with --ink */
 		--btn-light-hover: #2b2e32; /* the band's button is page grey here and darkens */
 		--btn-light-pressed: #1f2124;
@@ -1300,7 +1298,7 @@ button {
 
 .interest_icon .icon {
 	font-size: 18px;
-	color: var(--icon-on-accent);
+	color: var(--on-accent);
 	stroke-width: 1.75;
 }
 
@@ -1620,7 +1618,7 @@ button {
 	font-size: 15px;
 	font-weight: 700;
 	line-height: 1;
-	color: var(--icon-on-accent);
+	color: var(--on-accent);
 	background: var(--accent);
 	border-radius: 50%;
 }
@@ -1853,7 +1851,7 @@ button {
 		margin-top: 8px;
 	}
 
-	.process_plan--launch .process_dots { --plan: var(--plan-launch); --on-plan: var(--icon-on-accent); }
+	.process_plan--launch .process_dots { --plan: var(--plan-launch); --on-plan: var(--on-accent); }
 	.process_plan--cycle .process_dots { --plan: var(--plan-cycle); }
 
 	.process_dots span {
