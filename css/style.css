@@ -325,10 +325,12 @@ button {
 	.section--page-top { padding-top: calc(96px + 75px); }
 }
 
-/* A section's text: eyebrow, title and copy */
+/* A section's text: eyebrow, title and copy. Below its last paragraph's 12px it adds 8px, so the cards
+ * that follow look as far from the text as the next paragraph would: a paragraph's line height leaves
+ * about 8px above its capitals, which a card's edge doesn't have */
 .section-text {
 	display: flow-root;
-	margin-bottom: 40px;
+	margin-bottom: 8px;
 }
 
 /* A section's last block (and its own last child) adds no margin below it, so the padding alone
@@ -1843,7 +1845,7 @@ button {
 	grid-template-columns: repeat(2, 1fr);
 	align-items: center;
 	gap: 40px var(--gutter);
-	margin: 0;
+	margin: 40px 0 0; /* below the section title, which has no paragraph under it (collapses with the text's 8px) */
 	padding: 0;
 	list-style: none;
 }
