@@ -1878,10 +1878,10 @@ button {
 
 /* Phones: 2 + 2, each logo nudged a different way, sideways only inwards so a wide logo never
  * sticks out of the column (UKG stays above 40px tall: its brand guide allows this drawing only from there) */
-.client--eightfold { --w: 148px; }
-.client--kyriba { --w: 128px; }
-.client--ukg { --w: 106px; }
-.client--mistral { --w: 160px; }
+.client--eightfold { --w: 126px; }
+.client--kyriba { --w: 108px; }
+.client--ukg { --w: 90px; }
+.client--mistral { --w: 136px; }
 
 .client:nth-child(1) { --y: -0.75rem; }
 .client:nth-child(2) { --y: 1rem; }
