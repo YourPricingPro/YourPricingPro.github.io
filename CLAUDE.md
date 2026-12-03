@@ -159,7 +159,7 @@ Below 992px the photo fills the full width, and `style.css` shifts it so the per
 
 ### Footer
 
-Every page has the same footer, on one line at every width: the copyright on the left, the legal links on the right. Before the copyright sits the Lapel icon from the design system (the shirt V with the tie cut out, in one colour: the footer text's), 31px tall, about 11px clear of the bar's top and bottom; its uneven negative margins keep the bar 53.5px tall and the icon in its middle. Below 576px it's hidden, so the line still fits. Its `viewBox` is cropped to the artwork, so the height is the icon's own. Below 375px the text shrinks a little (to 13px at 325px wide and below) so the line still fits.
+Every page has the same footer, on one line at every width: the copyright on the left, the legal links on the right. Before the copyright sits the Lapel icon from the design system (the shirt V with the tie cut out, in one colour: the footer text's), 31px tall, about 11px clear of the bar's top and bottom; its uneven negative margins keep the bar 52.75px tall and the icon in its middle. Below 576px it's hidden, so the line still fits. Its `viewBox` is cropped to the artwork, so the height is the icon's own. Below 375px the text shrinks a little (to 13px at 325px wide and below) so the line still fits.
 
 ```html
 <footer class="site-footer">

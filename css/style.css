@@ -2120,7 +2120,7 @@ button {
 /* From lg the section fills the window below the 75px menu bar (which lies over the page),
  * with the photo and text centred vertically in it. The photo is as tall as the whole picture
  * (the 5/12 column's width × 1918 / 1400) if the window has room for it, else as tall as
- * --room, the space between menu bar and 57px footer, but never shorter than the text beside it */
+ * --room, the space between the menu bar and the 52.75px footer, but never shorter than the text beside it */
 @media (width >= 992px) {
 	.page-fill main:has(> .not-found) {
 		display: flex;
@@ -2128,7 +2128,7 @@ button {
 	}
 
 	.not-found {
-		--room: calc(100dvh - 75px - 57px);
+		--room: calc(100dvh - 75px - 52.75px);
 		display: flex;
 		flex: 1;
 		align-items: center;
@@ -2252,7 +2252,7 @@ button {
 }
 
 /* The Lapel icon from the design system, in one colour (the footer text's), before the copyright.
- * 31px tall: the 53.5px bar less about 11px above and below. The negative margins keep it from
+ * 31px tall: the 52.75px bar less about 11px above and below. The negative margins keep it from
  * making the bar taller. Hidden on phones, where the line needs the room */
 .site-footer_icon {
 	display: inline-block;
