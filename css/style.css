@@ -1586,7 +1586,7 @@ button {
 	margin-top: 24px; /* below the card's title */
 }
 
-.process h3 {
+.process h4 {
 	margin: 0;
 }
 
@@ -1625,7 +1625,7 @@ button {
 	border-radius: 50%;
 }
 
-.process_stage h3 {
+.process_stage h4 {
 	margin: 0 0 1px; /* the text follows at the same spacing as in the cards */
 	font-size: 20px; /* the cards' title size and weight */
 	font-weight: 600;
@@ -1649,8 +1649,8 @@ button {
 }
 
 /* The length in brackets inside the bar ("(4–6 weeks)"); brackets from CSS, so it can also stand outside */
-.process_bar_time::before { content: "("; }
-.process_bar_time::after { content: ")"; }
+.process_bar-time::before { content: "("; }
+.process_bar-time::after { content: ")"; }
 
 .process_bar strong {
 	font-weight: 700;
@@ -1666,15 +1666,16 @@ button {
 	clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
 }
 
-.process_plan h3 {
+.process_plan h4 {
 	margin-bottom: 4px;
 	font-size: 20px; /* the cards' title size and weight */
 	font-weight: 600;
+	line-height: 1.4;
 }
 
-.process_plan--opportunity h3 { color: var(--plan-opportunity); }
-.process_plan--launch h3 { color: var(--plan-launch); }
-.process_plan--cycle h3 { color: var(--plan-cycle); }
+.process_plan--opportunity h4 { color: var(--plan-opportunity); }
+.process_plan--launch h4 { color: var(--plan-launch); }
+.process_plan--cycle h4 { color: var(--plan-cycle); }
 
 .process .process_time {
 	margin-top: 4px;
@@ -1745,19 +1746,19 @@ button {
  * without brackets, in the bar's colour */
 @media (768px <= width < 992px) {
 	.process { --process-gap: 14px; }
-	.process_stage h3 { font-size: 15px; }
+	.process_stage h4 { font-size: 15px; }
 	.process_stage p { font-size: 15px; }
 
 	.process_bar--opportunity { position: relative; }
 
-	.process_bar--opportunity .process_bar_time {
+	.process_bar--opportunity .process_bar-time {
 		position: absolute;
 		left: calc(100% + 10px);
 		color: var(--plan-opportunity);
 	}
 
-	.process_bar--opportunity .process_bar_time::before,
-	.process_bar--opportunity .process_bar_time::after { content: none; }
+	.process_bar--opportunity .process_bar-time::before,
+	.process_bar--opportunity .process_bar-time::after { content: none; }
 }
 
 /* Phones: a vertical timeline, the line joining the circles down the left */
@@ -1778,8 +1779,8 @@ button {
 		top: 0;
 	}
 
-	.process_stage h3 {
-		margin-top: calc((var(--dot) - 1.4em) / 2); /* its first line level with the circle */
+	.process_stage h4 {
+		margin-top: calc((var(--dot) - 28px) / 2); /* its first line (20px × 1.4) level with the circle */
 	}
 
 	.process_stage::before {
@@ -1828,7 +1829,7 @@ button {
 		column-gap: 8px;
 	}
 
-	.process_plan h3 {
+	.process_plan h4 {
 		flex-basis: 100%;
 		margin-bottom: 0;
 		font-size: min(20px, 6cqi);
