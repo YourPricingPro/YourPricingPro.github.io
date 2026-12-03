@@ -32,7 +32,7 @@ Core services:
 - [About](https://yourpricing.pro/#about-section): Background and quick facts (location, contact).
 - [What I do](https://yourpricing.pro/#what-section): Full list of pricing services.
 - [Why work with me](https://yourpricing.pro/#why-section): Approach, methods, and ideal-client fit.
-- [How I approach a pricing project](https://yourpricing.pro/#how-section): How engagements run: built around the client's business model and use cases, grounded in their data, tested against real deals, done inside their team, fully transparent, and handed over with training and a playbook.
+- [How I approach a pricing project](https://yourpricing.pro/#how-section): How engagements are run so the pricing holds up after launch (in real deals, with the sales team, on checked data): built around the client's business model and use cases, grounded in their data, tested against real deals, done inside their team, fully transparent, and handed over with training and a playbook.
 - [Clients](https://yourpricing.pro/#clients-section): Companies helped, including Eightfold AI, Kyriba, UKG, and Mistral AI, plus a dozen small startups.
 - [Contact](https://yourpricing.pro/#contact-section): How to get in touch.
 - [Impressum](https://yourpricing.pro/impressum/): Legal notice.

@@ -73,6 +73,8 @@ The strategic pricing cycle: **Price → Measure → Iterate**.
 
 ## How I Approach a Pricing Project
 
+Most pricing projects don't fail on paper. They fail later: in a real deal, with a sales team that doesn't believe in the new pricing, or on data nobody checked. Here's how I make sure yours succeeds:
+
 - **Built around your business model.** I start with how you sell: your products, your buyers, their use cases and your go-to-market motion.
 - **Grounded in your data.** I build the data foundation first, from your deals, usage and customers. Every recommendation rests on evidence, and the same data predicts how a change will land.
 - **Tested against real deals.** I check every idea against how your sales team actually sells. I've owned pricing and packaging and lived with the outcome, so I know where pricing breaks in a deal.
@@ -80,7 +82,7 @@ The strategic pricing cycle: **Price → Measure → Iterate**.
 - **Out in the open.** You see everything as I build it: raw data, working models, templates and recordings. All of it is editable, lives in your systems and stays yours.
 - **Made to be handed over.** I train your team as we go and leave them the playbook, so pricing keeps working after I'm gone.
 
-### The roadmap
+### Battle-tested roadmap
 
 1. **Explore**: map where your value lies.
 2. **Diagnose**: find the money left on the table.
