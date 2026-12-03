@@ -972,9 +972,12 @@ button {
 /* Light mode, wide screens: the photo fills the slide height up to ~1310px wide; past that
  * it's cropped top and bottom and the head runs under the menu bar. So keep the space above
  * the head, and from 1200px the photo stops widening with the page: its left edge (and the
- * chevron) follows the centred content, which keeps the crop small. */
+ * chevron) follows the centred content, which keeps the crop small. The photo sits 30px right of
+ * centre, so the person stands in the middle of the grey beside the chevron rather than left of it
+ * (more would cut off the elbow near 992px). Where the photo isn't cropped at the sides, this leaves
+ * a 30px strip at its left edge, hidden under the slanted panels. */
 @media (prefers-color-scheme: light) and (width >= 992px) {
-	.slide_photo { background-position: center 10%; }
+	.slide_photo { background-position: calc(50% + 30px) 10%; }
 }
 
 @media (prefers-color-scheme: light) and (width >= 1200px) {
