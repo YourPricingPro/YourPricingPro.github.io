@@ -15,6 +15,7 @@
  *  11. Back to top        [data-to-top]
  *  12. Carousel           [data-carousel]
  *  13. Folding cards      [data-fold]
+ *  14. Photo lift         [data-lift], [data-lift-clear]
  */
 
 (() => {
@@ -774,5 +775,36 @@
 		apply();
 	};
 	$$('[data-fold]').forEach(fold);
+
+
+	/* 14. Photo lift ------------------------------------------------------
+	 * Below md, style.css puts the contact band's photo under its text, the head level with the
+	 * button. Where the paragraph above ([data-lift-clear]) ends in a short line, left of the head,
+	 * that leaves a wide gap above the head, so the photo ([data-lift]) gets is-lifted, which
+	 * style.css turns into half the gap. Where the line runs on above the head, the photo stays
+	 * put. Re-checked whenever the text rewraps (a resize, the font loading).
+	 */
+
+	const lift = (photo) => {
+		const HEAD_LEFT = 0.31; // where the head starts, as a share of the photo's width (cta.webp)
+		const CLEAR = 12; // px the line must end left of the head
+		const phone = window.matchMedia('(width < 768px)');
+		const text = $('[data-lift-clear]', photo.parentElement);
+		if (!text) return;
+
+		const update = () => {
+			const range = document.createRange();
+			range.selectNodeContents(text);
+			const lines = range.getClientRects();
+			const last = lines[lines.length - 1];
+			const box = photo.getBoundingClientRect();
+			const fits = !!last && last.right <= box.left + box.width * HEAD_LEFT - CLEAR;
+			photo.classList.toggle('is-lifted', phone.matches && fits);
+		};
+		new ResizeObserver(update).observe(text);
+		phone.addEventListener('change', update);
+		document.fonts?.ready.then(update);
+	};
+	$$('[data-lift]').forEach(lift);
 
 })();

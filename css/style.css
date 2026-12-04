@@ -2088,6 +2088,9 @@ button {
 		margin-top: -100px; /* 55px button + 24px text padding + 21px transparent space above the head */
 		pointer-events: none; /* its transparent corner overlaps the button; keep the button clickable */
 	}
+
+	/* Where the text's last line ends left of the head, main.js lifts the photo, halving the gap above the head */
+	.cta_photo.is-lifted { margin-top: -120px; }
 }
 
 /* 404 page (404.html): the About layout (photo left, text right from lg) with its own photo,
