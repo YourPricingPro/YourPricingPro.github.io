@@ -139,7 +139,7 @@ Along the band's bottom edge runs a ruler, the design system's Measure backgroun
 
 ### Client logo
 
-Add an `<li>` inside `.clients`. Logos are made from the companies' official files (sources and brand rules in `src/clients/SOURCES.md`), cropped to the artwork in `images/clients/`. Each logo is one SVG that carries its own dark colours in a `<style>` block, like `pricing-cycle.svg`:
+Add an `<li>` inside `.clients`. Logos are made from the companies' official files (sources and brand rules in `src/clients/SOURCES.md`), cropped to the artwork in `images/clients/`. Each logo is one SVG that carries its own dark colours in a `<style>` block, like `pricing-cycle.svg`. Use only plain paths and gradients, with no embedded images, masks or patterns: a logo built that way once showed a black square in place of its symbol. If an official file has them, redraw that part:
 
 ```html
 <li class="client client--acme reveal">
