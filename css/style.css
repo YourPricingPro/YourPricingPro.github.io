@@ -2172,6 +2172,10 @@ button {
 
 /* Legal pages (impressum/index.html, privacy/index.html): plain text across the container's width,
  * like the home page's sections */
+.legal {
+	font-variant-ligatures: no-common-ligatures; /* the font draws "(1)" as a circled 1, wrong in "Art. 6(1)(b)" */
+}
+
 .legal h1 {
 	margin-bottom: 20px;
 	font-weight: 700;
